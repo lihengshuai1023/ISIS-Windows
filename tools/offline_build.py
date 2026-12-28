@@ -40,6 +40,7 @@ def main():
     p.add_argument('--prepare',action='store_true',help='Extract, generate and verify prerequisites only')
     p.add_argument('--with-tests',action='store_true',help='Additionally link the upstream GoogleTest runner')
     p.add_argument('--with-objects',action='store_true',help='Also compile the separate original unitTest programs')
+    p.add_argument('--use-checked-in',action='store_true',help='Build existing C++ units from windows-src instead of reapplying patches')
     opt=p.parse_args()
     if os.name!='posix' or sys.version_info<(3,14) or not __debug__:raise RuntimeError('Require Linux, Python 3.14+, assertions enabled')
     root=opt.work.resolve()
@@ -52,6 +53,7 @@ def main():
     elif digest(archive)!=(root/'inputs.sha256').read_text().strip():
         raise ValueError('Use a separate directory for different inputs')
     env=environment(root)
+    env['ISIS_USE_CHECKED_IN']='1' if opt.use_checked_in else '0'
     sdk=root/'inputs'
     def run(*args):subprocess.run(args,cwd=root,env=env,check=True)
     def recipe(name,*args):run(sys.executable,'-B',tools/(name+'.py'),*args)

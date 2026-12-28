@@ -2,6 +2,12 @@
 
 代码仓库只包含移植层。上游、宿主工具和目标依赖来自匹配的 Developer-Assets，不能只靠 git clone 离线编译。从 [Preview 1](https://github.com/lihengshuai1023/ISIS-Windows/releases/tag/v10.0.0-win64-preview1) 下载 Build-inputs.zip、Notices.zip、Win64-SDK.zip，按 ASSETS.sha256 核对。不要将它们提交到 Git。
 
+## 选择源码
+
+要编译仓库中 [windows-src](windows-src/) 的修改，请在下方 **每一条** `offline_build.py` 命令末尾追加 `--use-checked-in`，包括准备和正式编译。不要修改临时 build/stage。建议两种模式使用不同的构建目录。
+
+不加此参数时，维持 Preview 1 原流程：从固定上游版本自动适配，不读取 windows-src。两种模式都需要 Build-inputs.zip。现有单元的替换、Qt 和文件清单限制见 [源码指南](windows-src/README.md)。
+
 ## 1. Linux 主机
 
 验证准备环境为 Ubuntu 26.04 x86_64、Python 3.14、dpkg-deb、GNU 工具，需能加载 libclang-cpp.so.21.1 和 libLLVM.so.21.1。保留 Python 断言，使用不含空格的路径，至少预留 25 GB。将 Developer-Assets 与仓库并排。以下命令从仓库根目录运行：

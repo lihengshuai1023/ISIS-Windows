@@ -21,6 +21,8 @@ def sym(file,target):
     file.symlink_to(target,target_is_directory=target.is_dir())
 
 def stage_all():
+    checked_in=os.environ.get('ISIS_USE_CHECKED_IN')=='1'
+    if checked_in:print('Using checked-in C++ units from',a/'windows-src',flush=True)
     dirs=[d for folder in ('apps','objs') for d in sorted((src/'src').glob('*/'+folder+'/*')) if d.is_dir()]
     dirs+=[src/'src/core/src',src/'src/core/include',src.parent/'SensorUtilities/src',src.parent/'SensorUtilities/include']
     plugins=defaultdict(list)
@@ -52,7 +54,11 @@ def stage_all():
                 forms.append(f)
                 continue
             text=raw.decode('utf-8','surrogateescape')
-            edited=patch(str(rel),text)
+            if checked_in:
+                # Already adapted: never apply Windows edits a second time.
+                edited=(a/'windows-src'/rel).read_bytes().decode('utf-8','surrogateescape')
+            else:
+                edited=patch(str(rel),text)
             if text!=edited:modified.append(str(rel))
             dest=stage/rel
             update(dest,edited.encode('utf-8','surrogateescape'))

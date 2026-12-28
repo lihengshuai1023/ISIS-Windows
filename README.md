@@ -4,6 +4,12 @@ Independent native Windows port of ISIS 10.0.0 (asp_4). Unofficial community pre
 
 这是一个独立 Windows 移植工程，面向 Windows 10/11 x64。固定的上游提交为 `4f24a9ac5e51c736ba8822f9e3402ea26c721405`。核心使用 Clang 21、LLD 和 UCRT。无需在 Windows 上安装 Linux 或 WSL。
 
+## 浏览与修改 C++ 源码
+
+[全部 367 个应用索引](windows-src/APPLICATIONS.md) · [Windows 源码树](windows-src/) · [最初适配的 238 个文件](windows-src/PORT-CHANGES.md)
+
+例如 [spiceinit](windows-src/isis/src/base/apps/spiceinit/spiceinit.cpp)、[campt](windows-src/isis/src/base/apps/campt/campt.cpp)、[qview](windows-src/isis/src/qisis/apps/qview/main.cpp) 和 [Camera](windows-src/isis/src/base/objs/Camera/Camera.cpp)。编辑后按 [构建说明](BUILD.md) 使用 `--use-checked-in`，否则默认流程会从上游归档重新生成构建副本。
+
 ## 试用
 
 从 [Releases](https://github.com/lihengshuai1023/ISIS-Windows/releases/tag/v10.0.0-win64-preview1) 下载并完整解压 ISIS-Windows-x64-preview1.zip，在可写位置运行 Self-Test.cmd。它用 1 至 100 生成临时影像，调用 raw2isis 和 stats，预期平均值 50.5。Open-Qview.cmd 打开图形查看器，Open-ISIS.cmd 打开独立命令行。参见 [使用说明](portable/START-HERE.txt)。
