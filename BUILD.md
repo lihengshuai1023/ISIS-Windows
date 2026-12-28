@@ -1,6 +1,6 @@
 # 构建 Windows x64
 
-代码仓库只包含移植层。上游、宿主工具和目标依赖来自匹配的 Developer-Assets，不能只靠 git clone 离线编译。先向维护者取得与 ASSETS.sha256 匹配的附件。不要将它们提交到 Git。
+代码仓库只包含移植层。上游、宿主工具和目标依赖来自匹配的 Developer-Assets，不能只靠 git clone 离线编译。从 [Preview 1](https://github.com/lihengshuai1023/ISIS-Windows/releases/tag/v10.0.0-win64-preview1) 下载 Build-inputs.zip、Notices.zip、Win64-SDK.zip，按 ASSETS.sha256 核对。不要将它们提交到 Git。
 
 ## 1. Linux 主机
 
