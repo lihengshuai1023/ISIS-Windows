@@ -1,0 +1,422 @@
+{
+ "E-ascii2isis-badfile-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+End\\s+of\\s+file\\s+reached\\.\\s+There\\s+is\\s+not\\s+enough\\s+data\\s+in\\s+\\[input[\\\\/]ascii2isis_input\\.txt\\]\\s+to\\s+fill\\s+the\\s+output\\s+cube\\."
+ },
+ "E-ascii2isis-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Could\\s+not\\s+extract\\s+non\\-numerical\\s+data\\s+\\[99\\]\\s+at\\s+byte\\s+position\\s+\\[27\\]\\.\\s+Please\\s+make\\s+sure\\s+to\\s+skip\\s+any\\s+header\\s+data\\s+in\\s+\\[input[\\\\/]input\\.txt\\]\\."
+ },
+ "E-autoregtemplate-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Invalid\\s+value\\s+for\\s+\\[ALGORITHM\\]\\s+entered\\s+\\[MaxCor\\]\\.\\s+Must\\s+be\\s+one\\s+of\\s+\\[AdaptiveGruen,\\s+MaximumCorrelation,\\s+MinimumDifference\\]\\."
+ },
+ "E-autoregtemplate-errors-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Invalid\\s+value\\s+for\\s+\\[REDUCTIONFACTOR\\]\\s+entered\\s+\\[0\\]\\.\\s+Must\\s+be\\s+greater\\s+than\\s+or\\s+equal\\s+to\\s+1\\s+\\(Default\\s+=\\s+1\\)\\."
+ },
+ "E-autoregtemplate-errors-03": {
+  "success": true,
+  "required": [
+   "output/autoregtemplateTruth.txt"
+  ]
+ },
+ "E-autoregtemplate-errors-04": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Value\\s+of\\s+\\[INTERP\\]\\s+must\\s+be\\s+one\\s+of\\s+\\[NEARESTNEIGHBORTYPE,\\s+BILINEARTYPE,\\s+CUBICCONVOLUTIONTYPE\\]\\."
+ },
+ "E-autoregtemplate-errors-05": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+The\\s+Pattern\\s+Chip\\s+must\\s+be\\s+smaller\\s+than\\s+the\\s+Search\\s+Chip\\."
+ },
+ "E-autoregtemplate-errors-06": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+The\\s+Pattern\\s+Chip\\s+must\\s+span\\s+at\\s+least\\s+a\\s+3x3\\s+window\\s+in\\s+the\\s+Search\\s+Chip\\."
+ },
+ "E-autoregtemplate-errors-07": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Invalid\\s+value\\s+for\\s+\\[MINIMUMZSCORE\\]\\s+entered\\s+\\[0\\.0\\]\\.\\s+Must\\s+be\\s+greater\\s+than\\s+0\\.0\\s+\\(Default\\s+=\\s+1\\.0\\)\\."
+ },
+ "E-autoregtemplate-errors-08": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Invalid\\s+value\\s+for\\s+\\[PVALIDPERCENT\\]\\s+entered\\s+\\[0\\.0\\]\\.\\s+Must\\s+be\\s+greater\\s+than\\s+0\\.0\\s+and\\s+less\\s+than\\s+or\\s+equal\\s+to\\s+100\\.0\\s+\\(Default\\s+=\\s+50\\.0\\)\\."
+ },
+ "E-autoregtemplate-errors-09": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Invalid\\s+value\\s+for\\s+\\[SSUBCHIPVALIDPERCENT\\]\\s+entered\\s+\\[0\\.0\\]\\.\\s+Must\\s+be\\s+greater\\s+than\\s+0\\.0\\s+and\\s+less\\s+than\\s+or\\s+equal\\s+to\\s+100\\.0\\s+\\(Default\\s+=\\s+50\\.0\\)\\."
+ },
+ "E-autoregtemplate-errors-10": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Invalid\\s+value\\s+for\\s+\\[DISTANCETOLERANCE\\]\\s+entered\\s+\\[0\\.0\\]\\.\\s+Must\\s+be\\s+greater\\s+than\\s+0\\.0\\s+\\(Default\\s+=\\s+1\\.5\\)\\."
+ },
+ "E-autoregtemplate-errors-11": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Parameter\\s+\\[WINDOWSIZE\\]\\s+must\\s+be\\s+greater\\s+than\\s+or\\s+equal\\s+to\\s+\\[5\\]\\."
+ },
+ "E-autoregtemplate-errors-12": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Invalid\\s+value\\s+for\\s+\\[WINDOWSIZE\\]\\s+entered\\s+\\[6\\]\\.\\s+Must\\s+be\\s+an\\s+odd\\s+number\\s+\\(Default\\s+=\\s+5\\)\\."
+ },
+ "E-autoregtemplate-errors-13": {
+  "success": true,
+  "required": [
+   "output/autoregtemplateTruth.txt"
+  ]
+ },
+ "E-autoregtemplate-errors-14": {
+  "success": true,
+  "required": [
+   "output/autoregtemplateTruth.txt"
+  ]
+ },
+ "E-cam2map-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+The\\s+TargetName:\\s+\\[VESTA\\]\\s+of\\s+the\\s+input\\s+cube:\\s+\\[input[\\\\/]vesta\\.cub\\]\\s+does\\s+not\\s+match\\s+the\\s+TargetName:\\s+\\[MARS\\]\\s+of\\s+the\\s+map\\s+file:\\s+\\[input[\\\\/]marsEquirectangular\\.map\\]\\."
+ },
+ "E-cam2map-errors-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+The\\s+TargetName:\\s+\\[VESTA\\]\\s+of\\s+the\\s+input\\s+cube:\\s+\\[input[\\\\/]vesta\\.cub\\]\\s+does\\s+not\\s+match\\s+the\\s+TargetName:\\s+\\[MARS\\]\\s+of\\s+the\\s+map\\s+file:\\s+\\[input[\\\\/]marsEquirectangular\\.map\\]\\."
+ },
+ "E-camtrim-lev2-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Input\\s+cube\\s+\\[input[\\\\/]ab102401_lev2\\.cub\\]\\s+is\\s+level\\s+2\\s+\\(projected\\)\\.\\s+This\\s+application\\s+is\\s+only\\s+designed\\s+to\\s+operate\\s+on\\s+level\\s+1\\s+\\(non\\-projected\\)\\s+cubes\\.\\s+Please\\s+use\\s+maptrim\\s+instead\\."
+ },
+ "E-cropspecial-error-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+There\\s+are\\s+no\\s+valid\\s+pixels\\s+in\\s+the\\s+\\[FROM\\]\\s+cube\\."
+ },
+ "E-cubeit-badinputs-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Spatial\\s+dimensions\\s+of\\s+cube\\s+\\[input[\\\\/]f319b18\\.cub\\]\\s+does\\s+not\\s+match\\s+other\\s+cubes\\s+in\\s+list\\."
+ },
+ "E-cubeit-badinputs-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Only\\s+TRACKING\\s+bands\\s+supplied\\s+in\\s+\\[output[\\\\/]tracking\\.lis\\]\\."
+ },
+ "E-cubeit-badinputs-03": {
+  "exit": 2,
+  "pattern": "\\*\\*ERROR\\*\\*\\s+The\\s+BandBin\\s+group\\s+of\\s+a\\s+cube\\s+with\\s+tracking\\s+information\\s+\\[input[\\\\/]broken\\.cub\\]\\s+does\\s+not\\s+have\\s+a\\s+FilterName\\s+or\\s+a\\s+FilterNumber\\."
+ },
+ "E-ddd2isis-badBandBit-01": {
+  "exit": 3,
+  "pattern": "\\*\\*PROGRAMMER\\s+ERROR\\*\\*\\s+The\\s+value\\s+totalBandBits\\s+\\[1\\]\\s+does\\s+not\\s+map\\s+to\\s+any\\s+byte\\s+size\\s+in\\s+the\\s+dataTypes\\s+table\\."
+ },
+ "E-ddd2isis-badBandBit-02": {
+  "exit": 4,
+  "pattern": "\\*\\*I/O\\s+ERROR\\*\\*\\s+Cannot\\s+open\\s+input\\s+file\\s+\\[input[\\\\/]bad_flat\\.cub\\]\\."
+ },
+ "E-ddd2isis-errors-01": {
+  "exit": 4,
+  "pattern": "\\*\\*I/O\\s+ERROR\\*\\*\\s+Cannot\\s+open\\s+input\\s+file\\s+\\[input[\\\\/]vis1flat\\.ddd\\]\\."
+ },
+ "E-ddd2isis-errors-02": {
+  "exit": 4,
+  "pattern": "\\*\\*I/O\\s+ERROR\\*\\*\\s+Input\\s+file\\s+\\[input[\\\\/]vis1flat\\.cub\\]\\s+does\\s+not\\s+appear\\s+to\\s+be\\s+in\\s+ddd\\s+format\\."
+ },
+ "E-gradient-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Value\\s+of\\s+\\[GRADTYPE\\]\\s+must\\s+be\\s+one\\s+of\\s+\\[SOBEL,\\s+ROBERTS\\]\\.",
+  "absent": [
+   "output/error.cub"
+  ]
+ },
+ "E-gradient-errors-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Value\\s+of\\s+\\[METHOD\\]\\s+must\\s+be\\s+one\\s+of\\s+\\[APPROXIMATE,\\s+EXACT\\]\\.",
+  "absent": [
+   "output/error.cub"
+  ]
+ },
+ "E-maptemplate-errors-01": {
+  "exit": 1,
+  "pattern": "\\*\\*ERROR\\*\\*\\s+Unable\\s+to\\s+find\\s+target\\s+radii\\s+automatically\\.\\s+User\\s+must\\s+provide\\s+EQRADIUS\\s+and\\s+POLRADIUS\\s+values\\s+for\\s+this\\s+target\\."
+ },
+ "E-pixel2map-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+File\\s+\\[output[\\\\/]emptyList\\.lis\\]\\s+contains\\s+no\\s+data\\."
+ },
+ "E-pixel2map-errors-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+The\\s+image\\s+\\[input[\\\\/]targetsky\\.cub\\]\\s+is\\s+targeting\\s+the\\s+sky,\\s+use\\s+skymap\\s+instead\\."
+ },
+ "E-pixel2map-errors-03": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+The\\s+Band\\s+numbers\\s+for\\s+all\\s+the\\s+files\\s+do\\s+not\\s+match\\."
+ },
+ "E-pixel2map-errors-04": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+The\\s+image\\s+\\[input[\\\\/]VIR_b75_lv1\\.cub\\]\\s+crosses\\s+the\\s+longitude\\s+seam\\."
+ },
+ "E-ringsmappt-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Flat\\s+file\\s+must\\s+have\\s+a\\s+name\\."
+ },
+ "E-ringsmappt-errors-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Filename\\s+\\[input[\\\\/]W1591159850_1_cal\\.cub\\]\\s+does\\s+not\\s+exist\\."
+ },
+ "E-ringspt-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Flat\\s+file\\s+must\\s+have\\s+a\\s+name\\."
+ },
+ "E-ringspt-errors-02": {
+  "exit": 1,
+  "pattern": "\\*\\*ERROR\\*\\*\\s+Requested\\s+position\\s+does\\s+not\\s+project\\s+in\\s+camera\\s+model;\\s+not\\s+inside\\s+cube\\."
+ },
+ "E-ringspt-errors-03": {
+  "exit": 1,
+  "pattern": "\\*\\*ERROR\\*\\*\\s+Requested\\s+position\\s+does\\s+not\\s+project\\s+in\\s+camera\\s+model;\\s+no\\s+surface\\s+intersection\\."
+ },
+ "E-trackextract-noTrackBand-01": {
+  "exit": 3,
+  "pattern": "\\*\\*PROGRAMMER\\s+ERROR\\*\\*\\s+The\\s+input\\s+cube\\s+\\[input[\\\\/]mosaic\\.cub\\]\\s+does\\s+not\\s+have\\s+a\\s+tracking\\s+band\\.\\s+If\\s+you\\s+want\\s+to\\s+create\\s+a\\s+tracking\\s+cube,\\s+run\\s+a\\s+mosaic\\s+program\\."
+ },
+ "E-cisscal-badCisscalImage-01": {
+  "exit": 1,
+  "pattern": "is\\s+outside\\s+of\\s+domain\\s+=\\s+\\[0\\.0,\\s+1200\\.0\\]"
+ },
+ "E-cnet2dem-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Must\\s+enter\\s+a\\s+control\\s+net\\s+inc\\s+CNET\\s+or\\s+a\\s+list\\s+in\\s+CNETLIST\\."
+ },
+ "E-cnet2dem-errors-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Must\\s+enter\\s+a\\s+control\\s+net\\s+inc\\s+CNET\\s+or\\s+a\\s+list\\s+in\\s+CNETLIST\\."
+ },
+ "E-cnet2dem-errors-03": {
+  "exit": 1,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Algorithm\\s+\"someAlgorithm\"\\s+was\\s+not\\s+found!\\."
+ },
+ "E-cnetmerge-error-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Networks\\s+contained\\s+duplicate\\s+points\\.\\s+See\\s+log\\s+file\\s+\\[report\\.txt\\]\\s+for\\s+details\\.\\s+Set\\s+DUPLICATEPOINTS=MERGE\\s+to\\s+merge\\s+conflicting\\s+Control\\s+Points\\."
+ },
+ "E-cnetmerge-error-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Add\\s+network\\s+\\[testNet2\\.ctl\\]\\s+contains\\s+Control\\s+Point\\s+with\\s+ID\\s+\\[1001\\]\\s+already\\s+contained\\s+within\\s+source\\s+network\\s+\\[testNet1\\.ctl\\]\\.\\s+Set\\s+DUPLICATEPOINTS=MERGE\\s+to\\s+merge\\s+conflicting\\s+Control\\s+Points\\."
+ },
+ "E-cnetmerge-error-03": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Parameter\\s+\\[BASE\\]\\s+must\\s+be\\s+entered\\s+if\\s+parameter\\s+\\[INPUTTYPE\\]\\s+is\\s+equal\\s+to\\s+\\[CNETS\\]\\."
+ },
+ "E-cnetnewradii-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+No\\s+valid\\s+radii\\s+can\\s+be\\s+calculated\\.\\s+Verify\\s+that\\s+the\\s+DEM\\s+\\[input[\\\\/]ldem_8ppd_LATneg15to0_LON140to180\\.cub\\]\\s+is\\s+valid\\."
+ },
+ "E-cnetsplit-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+The\\s+number\\s+of\\s+output\\s+files\\s+is\\s+greater\\s+than\\s+total\\s+number\\s+of\\s+Control\\s+Points\\s+in\\s+the\\s+given\\s+Control\\s+Network\\s+\\[input[\\\\/]controlNet\\.net\\]\\."
+ },
+ "E-mat2cnet-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Invalid\\s+input\\s+file\\s+number\\s+of\\s+lines\\.\\s+The\\s+ISIS2\\s+file\\s+list\\s+\\[input[\\\\/]cub2\\.lis\\]\\s+must\\s+contain\\s+the\\s+same\\s+number\\s+of\\s+lines\\s+as\\s+the\\s+ISIS\\s+file\\s+list\\s+\\[output[\\\\/]cub3\\.lis\\]\\."
+ },
+ "E-mat2cnet-errors-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Invalid\\s+match\\s+point\\s+file\\s+header\\s+for\\s+\\[input[\\\\/]match_noMatchptKeywd\\.mat\\]\\.\\s+First\\s+line\\s+does\\s+not\\s+contain\\s+number\\s+of\\s+measurements\\."
+ },
+ "E-mat2cnet-errors-03": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Invalid\\s+match\\s+point\\s+file\\s+header\\s+for\\s+\\[input[\\\\/]match_noColumnLabels\\.mat\\]\\.\\s+Second\\s+line\\s+does\\s+not\\s+contain\\s+proper\\s+non\\-numerical\\s+column\\s+labels\\."
+ },
+ "E-mat2cnet-errors-04": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+\"Matchpoint\\s+total\"\\s+keyword\\s+at\\s+the\\s+top\\s+of\\s+the\\s+match\\s+point\\s+file\\s+\\[input[\\\\/]match_invalidKeyword\\.mat\\]\\s+equals\\s+\\[16\\]\\s+and\\s+is\\s+likely\\s+incorrect\\.\\s+Number\\s+of\\s+measures\\s+in\\s+match\\s+point\\s+file\\s+exceeds\\s+this\\s+value\\s+at\\s+line\\s+\\[19\\]\\."
+ },
+ "E-mat2cnet-errors-05": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Unknown\\s+measurment\\s+type\\s+\\[X\\]\\s+in\\s+match\\s+point\\s+file\\s+\\[input[\\\\/]match_invalidMeasType\\.mat\\]\\s+at\\s+line\\s+\\[5\\]\\."
+ },
+ "E-mat2cnet-errors-06": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Invalid\\s+match\\s+point\\s+file\\s+\\[input[\\\\/]match_repeatedPointID\\.mat\\]\\.\\s+Repeated\\s+PointID/FSC\\s+combination\\s+\\[1001,\\s+1467454094\\]\\s+in\\s+match\\s+point\\s+file\\s+at\\s+line\\s+\\[6\\]\\."
+ },
+ "E-mat2cnet-errors-07": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Invalid\\s+value\\(s\\)\\s+in\\s+match\\s+point\\s+file\\s+\\[input[\\\\/]match_invalidLineSamp\\.mat\\]\\s+at\\s+line\\s+\\[4\\]\\.\\s+Verify\\s+line,\\s+sample,\\s+diameter\\s+values\\s+are\\s+doubles\\."
+ },
+ "E-mat2cnet-errors-08": {
+  "exit": 3,
+  "pattern": "\\*\\*PROGRAMMER\\s+ERROR\\*\\*\\s+RAND\\s+PPP\\s+file\\s+may\\s+not\\s+be\\s+valid\\.\\s+Line\\s+count\\s+calculated\\s+\\[7\\]\\s+for\\s+RAND\\s+PPP\\s+file\\s+\\[input[\\\\/]rand_invalidLineCount\\.ppp\\]\\s+appears\\s+invalid\\s+at\\s+line\\s+\\[8\\]\\."
+ },
+ "E-mat2cnet-errors-09": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Invalid\\s+value\\(s\\)\\s+in\\s+RAND\\s+PPP\\s+file\\s+\\[input[\\\\/]rand_invalidLatLonRad\\.ppp\\]\\s+at\\s+line\\s+\\[1\\]\\.\\s+Verify\\s+longitude\\s+value\\s+is\\s+a\\s+double\\."
+ },
+ "E-seedgrid-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+A\\s+target\\s+must\\s+be\\s+specified\\s+either\\s+by\\s+the\\s+\\[TARGET\\]\\s+parameter\\s+or\\s+included\\s+as\\s+a\\s+value\\s+for\\s+keyword\\s+\\[TargetName\\]\\s+in\\s+the\\s+projection\\s+file\\s+\\[MAP\\]\\."
+ },
+ "E-seedgrid-errors-02": {
+  "exit": 1,
+  "pattern": "\\*\\*ERROR\\*\\*\\s+Unable\\s+to\\s+get\\s+target\\s+radii\\s+values\\s+from\\s+the\\s+given\\s+target\\s+\\[R2D2\\]\\.\\s+User\\s+must\\s+add\\s+EquatorialRadius\\s+and\\s+PolarRadius\\s+values\\s+to\\s+the\\s+input\\s+MAP\\s+file\\."
+ },
+ "E-seedgrid-errors-03": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+MINLAT\\s+\\[40\\.0\\]\\s+is\\s+greater\\s+than\\s+MAXLAT\\s+\\[10\\.0\\]\\."
+ },
+ "E-seedgrid-errors-04": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+MINLAT\\s+\\[\\-140\\.0\\]\\s+is\\s+less\\s+than\\s+\\-90\\."
+ },
+ "E-seedgrid-errors-05": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+MAXLAT\\s+\\[100\\.0\\]\\s+is\\s+greater\\s+than\\s+90\\."
+ },
+ "E-seedgrid-errors-06": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+MINLON\\s+\\[280\\.0\\]\\s+is\\s+greater\\s+than\\s+MAXLON\\s+\\[90\\.0\\]\\.\\s+If\\s+you\\s+meant\\s+to\\s+wrap\\s+around\\s+the\\s+\\[360\\]\\s+longitude\\s+boundary,\\s+use\\s+a\\s+MAXLON\\s+of\\s+\\[450\\.0\\]\\."
+ },
+ "E-seedgrid-errors-07": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+MINLON\\s+\\[\\-280\\.0\\]\\s+is\\s+less\\s+than\\s+\\[360\\]\\s+domain\\s+minimum\\s+\\[0\\]\\."
+ },
+ "E-seedgrid-errors-08": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+The\\s+specified\\s+longitude\\s+range\\s+\\[280\\.0\\]\\s+to\\s+\\[1290\\.0\\]\\s+seeds\\s+that\\s+same\\s+area\\s+of\\s+the\\s+target\\s+\\[3\\]\\s+times\\."
+ },
+ "E-seedgrid-invalidrange-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+MINLAT\\s+\\[\\-10\\.0\\]\\s+is\\s+greater\\s+than\\s+MAXLAT\\s+\\[\\-20\\.0\\]\\."
+ },
+ "E-seedgrid-invalidrange-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+MINLON\\s+\\[14\\.3\\]\\s+is\\s+greater\\s+than\\s+MAXLON\\s+\\[10\\.0\\]\\.\\s+If\\s+you\\s+meant\\s+to\\s+wrap\\s+around\\s+the\\s+\\[360\\]\\s+longitude\\s+boundary,\\s+use\\s+a\\s+MAXLON\\s+of\\s+\\[370\\.0\\]\\."
+ },
+ "E-seedgrid-notarget-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Parameter\\s+\\[TARGET\\]\\s+must\\s+be\\s+entered\\s+if\\s+parameter\\s+\\[SPACING\\]\\s+is\\s+equal\\s+to\\s+\\[LATLON\\]\\."
+ },
+ "E-gllnims2isis-corrupt-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Input\\s+file\\s+\\[input[\\\\/]32i001cr\\.qub\\]\\s+is\\s+not\\s+a\\s+valid\\s+PVL\\s+file\\."
+ },
+ "E-hyb2onc2isis-errors-01": {
+  "exit": 1,
+  "pattern": "\\*\\*ERROR\\*\\*\\s+Input\\s+file\\s+\\[input[\\\\/]badInst\\.fit\\]\\s+does\\s+not\\s+appear\\s+to\\s+be\\s+a\\s+Hayabusa2/ONC\\s+label\\s+file\\."
+ },
+ "E-hyb2onc2isis-errors-02": {
+  "exit": 1,
+  "pattern": "\\*\\*ERROR\\*\\*\\s+Input\\s+file\\s+\\[input[\\\\/]badSpc\\.fit\\]\\s+does\\s+not\\s+appear\\s+to\\s+be\\s+a\\s+Hayabusa2\\s+label\\s+file\\."
+ },
+ "E-hyb2onc2isis-errors-03": {
+  "exit": 4,
+  "pattern": "\\*\\*I/O\\s+ERROR\\*\\*\\s+Unable\\s+to\\s+read\\s+instrument\\s+ID,\\s+\\[INSTRUME\\],\\s+or\\s+spacecraft\\s+ID,\\s+\\[SPCECRFT\\],\\s+from\\s+input\\s+file\\s+\\[input[\\\\/]noInst\\.fit\\]\\."
+ },
+ "E-hyb2onc2isis-errors-04": {
+  "exit": 4,
+  "pattern": "\\*\\*I/O\\s+ERROR\\*\\*\\s+Unable\\s+to\\s+read\\s+instrument\\s+ID,\\s+\\[INSTRUME\\],\\s+or\\s+spacecraft\\s+ID,\\s+\\[SPCECRFT\\],\\s+from\\s+input\\s+file\\s+\\[input[\\\\/]noSpc\\.fit\\]\\."
+ },
+ "E-hyb2onc2isis-errors-05": {
+  "exit": 1,
+  "pattern": "\\*\\*ERROR\\*\\*\\s+Input\\s+file\\s+\\[input[\\\\/]lor_0030710290_0x633_sci_1\\.fit\\]\\s+does\\s+not\\s+appear\\s+to\\s+be\\s+a\\s+Hayabusa2/ONC\\s+label\\s+file\\."
+ },
+ "E-hyb2onccal-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+ONC\\s+images\\s+may\\s+only\\s+contain\\s+one\\s+band\\."
+ },
+ "E-hyb2onccal-errors-02": {
+  "exit": 4,
+  "pattern": "\\*\\*I/O\\s+ERROR\\*\\*\\s+Unable\\s+to\\s+read\\s+\\[ExposureDuration\\]\\s+keyword\\s+in\\s+the\\s+Instrument\\s+group\\s+from\\s+input\\s+file\\s+\\[input[\\\\/]noExposureDuration\\.cub\\]\\."
+ },
+ "E-hyb2onccal-errors-03": {
+  "exit": 4,
+  "pattern": "\\*\\*I/O\\s+ERROR\\*\\*\\s+Unable\\s+to\\s+read\\s+\\[ONCTCCDTemperature\\]\\s+keyword\\s+in\\s+the\\s+Instrument\\s+group\\s+from\\s+input\\s+file\\s+\\[input[\\\\/]noCcdTemperature\\.cub\\]\\."
+ },
+ "E-mdiscal-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+MDIS\\s+images\\s+may\\s+only\\s+contain\\s+one\\s+band\\."
+ },
+ "E-mdiscal-errors-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Unable\\s+to\\s+obtain\\s+dark\\s+current\\s+data\\.\\s+Expected\\s+a\\s+sample\\s+dimension\\s+of\\s+at\\s+least\\s+3\\."
+ },
+ "E-mdiscal-errors-03": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Calibration\\s+can\\s+only\\s+be\\s+performed\\s+on\\s+unlutted\\s+data\\."
+ },
+ "E-hideal2pds-errors-01": {
+  "exit": 1,
+  "pattern": "\\*\\*ERROR\\*\\*\\s+The\\s+AlphaCube\\s+group\\s+values\\s+of\\s+the\\s+input\\s+Isis\\s+cube\\s+indicate\\s+that\\s+this\\s+cube\\s+has\\s+been\\s+scaled\\.\\s+Unable\\s+to\\s+export\\s+scaled\\s+cubes\\s+to\\s+PDS\\s+using\\s+hideal2pds\\."
+ },
+ "E-hideal2pds-errors-02": {
+  "exit": 1,
+  "pattern": "\\*\\*ERROR\\*\\*\\s+The\\s+AlphaCube\\s+group\\s+values\\s+of\\s+the\\s+input\\s+Isis\\s+cube\\s+indicate\\s+that\\s+this\\s+cube\\s+has\\s+been\\s+scaled\\.\\s+Unable\\s+to\\s+export\\s+scaled\\s+cubes\\s+to\\s+PDS\\s+using\\s+hideal2pds\\."
+ },
+ "E-hideal2pds-errors-03": {
+  "exit": 1,
+  "pattern": "\\*\\*ERROR\\*\\*\\s+The\\s+AlphaCube\\s+group\\s+values\\s+of\\s+the\\s+input\\s+Isis\\s+cube\\s+indicate\\s+that\\s+this\\s+cube\\s+has\\s+been\\s+scaled\\.\\s+Unable\\s+to\\s+export\\s+scaled\\s+cubes\\s+to\\s+PDS\\s+using\\s+hideal2pds\\."
+ },
+ "E-hideal2pds-errors-04": {
+  "exit": 1,
+  "pattern": "\\*\\*ERROR\\*\\*\\s+The\\s+AlphaCube\\s+group\\s+values\\s+of\\s+the\\s+input\\s+Isis\\s+cube\\s+indicate\\s+that\\s+this\\s+cube\\s+has\\s+been\\s+scaled\\.\\s+Unable\\s+to\\s+export\\s+scaled\\s+cubes\\s+to\\s+PDS\\s+using\\s+hideal2pds\\."
+ },
+ "E-hideal2pds-errors-05": {
+  "exit": 4,
+  "pattern": "\\*\\*I/O\\s+ERROR\\*\\*\\s+Input\\s+cube\\s+must\\s+from\\s+a\\s+HiRise\\s+image\\.\\s+The\\s+target\\s+=\\s+\\[Invalid\\]\\s+is\\s+unsupported\\s+by\\s+hideal2pds\\."
+ },
+ "E-hideal2pds-errors-06": {
+  "exit": 4,
+  "pattern": "\\*\\*I/O\\s+ERROR\\*\\*\\s+Input\\s+cube\\s+must\\s+be\\s+IdealCamera\\.\\s+InstrumentId\\s+=\\s+\\[HIRISE\\]\\s+is\\s+unsupported\\s+by\\s+hideal2pds\\."
+ },
+ "E-hideal2pds-errors-07": {
+  "exit": 4,
+  "pattern": "\\*\\*I/O\\s+ERROR\\*\\*\\s+Input\\s+cube\\s+must\\s+from\\s+a\\s+HiRISE\\s+image\\.\\s+The\\s+original\\s+InstrumentId\\s+=\\s+\\[Invalid\\]\\s+is\\s+unsupported\\s+by\\s+hideal2pds\\."
+ },
+ "E-pds2hideal-errors-01": {
+  "exit": 4,
+  "pattern": "\\*\\*I/O\\s+ERROR\\*\\*\\s+Invalid\\s+PDS\\s+label\\s+\\[input[\\\\/]invalidInstrumentId\\.lbl\\]\\.\\s+The\\s+PDS\\s+product\\s+must\\s+be\\s+from\\s+an\\s+Ideal\\s+camera\\s+model\\s+derived\\s+from\\s+a\\s+HiRISE\\s+image\\.\\s+The\\s+INSTRUMENT_ID\\s+=\\s+\\[HIRISE\\]\\s+is\\s+unsupported\\s+by\\s+pds2hideal\\."
+ },
+ "E-thmnoseam-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+This\\s+program\\s+is\\s+intended\\s+for\\s+use\\s+on\\s+THEMIS\\s+VIS\\s+images\\s+only\\s+\\[input[\\\\/]I00831002RDR\\.cropped\\.cub\\]\\s+does\\s+not\\s+appear\\s+to\\s+be\\s+a\\s+THEMIS\\s+VIS\\s+image\\."
+ },
+ "E-thmnoseam-errors-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+This\\s+program\\s+is\\s+intended\\s+for\\s+use\\s+on\\s+THEMIS\\s+VIS\\s+images\\s+only\\s+\\[input[\\\\/]I00831002RDR\\.cropped\\.cub\\]\\s+does\\s+not\\s+appear\\s+to\\s+be\\s+a\\s+THEMIS\\s+VIS\\s+image\\."
+ },
+ "E-thmnoseam-errors-03": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+The\\s+image\\s+\\[input[\\\\/]V06944003RDR\\.odd\\.cub\\]\\s+does\\s+not\\s+appear\\s+to\\s+contain\\s+the\\s+EVEN\\s+framelets\\s+of\\s+a\\s+Themis\\s+VIS\\s+cube\\."
+ },
+ "E-thmnoseam-errors-04": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+The\\s+image\\s+\\[input[\\\\/]V06944003RDR\\.even\\.cub\\]\\s+does\\s+not\\s+appear\\s+to\\s+contain\\s+the\\s+ODD\\s+framelets\\s+of\\s+a\\s+Themis\\s+VIS\\s+cube\\."
+ },
+ "E-thmproc-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+You\\s+must\\s+pick\\s+one\\s+of\\s+\\[INGESTION,MAPPING\\]\\."
+ },
+ "E-thmproc-errors-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Please\\s+provide\\s+a\\s+valid\\s+PCK\\s+preference\\s+file\\."
+ },
+ "E-thmproc-errors-03": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Please\\s+provide\\s+a\\s+valid\\s+CK\\s+preference\\s+file\\."
+ },
+ "E-thmproc-errors-04": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Please\\s+provide\\s+a\\s+valid\\s+SPK\\s+preference\\s+file\\."
+ },
+ "E-thmproc-errors-05": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Please\\s+provide\\s+a\\s+valid\\s+MAP\\s+preference\\s+file\\."
+ },
+ "E-thmproc-errors-06": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Please\\s+provide\\s+a\\s+valid\\s+MODEL\\s+preference\\s+file\\."
+ },
+ "E-thmvistrim-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+This\\s+program\\s+is\\s+intended\\s+for\\s+use\\s+on\\s+THEMIS\\s+VIS\\s+images\\s+only\\.\\s+\\[input[\\\\/]I00831002RDR\\.cropped\\.cub\\]\\s+does\\s+not\\s+appear\\s+to\\s+be\\s+a\\s+THEMIS\\s+VIS\\s+image\\."
+ },
+ "E-tgocassisrdrgen-errors-01": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Input\\s+file\\s+\\[input[\\\\/]NonCube\\.xml\\]\\s+does\\s+not\\s+appear\\s+to\\s+be\\s+a\\s+cube\\."
+ },
+ "E-tgocassisrdrgen-errors-02": {
+  "exit": 2,
+  "pattern": "\\*\\*USER\\s+ERROR\\*\\*\\s+Input\\s+file\\s+\\[input[\\\\/]InstrumentError\\.cub\\]\\s+does\\s+not\\s+appear\\s+to\\s+be\\s+a\\s+CaSSIS\\s+RDR\\s+product\\.\\s+The\\s+imageinstrument\\s+is\\s+not\\s+the\\s+CaSSIS\\s+instrument\\."
+ }
+}

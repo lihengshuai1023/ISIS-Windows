@@ -1,0 +1,272 @@
+{
+ "base/dems/MSGR_DEM_USG_EQ_I_V02_prep.cub": {
+  "bytes": 531052027,
+  "etag": "bd27d01158470300ae9ff7c2edd15488-64",
+  "sha256": "5acbf0f80cba98c3361ec2df28c5cc3037e61a78cb015de2a941ea4504b5e986"
+ },
+ "base/kernels/spk/sat425.bsp": {
+  "bytes": 254218240,
+  "etag": "642342d0d71f1b8c7526d8eb540ac8ea-31",
+  "sha256": "2120505b93fe2c70f52a399f770a4e75dbb35fb44922ede48a18de71abb2d574"
+ },
+ "cassini/kernels/ck/06357_06362ra.bc": {
+  "bytes": 6922240,
+  "etag": "4038b1c458129a0a98a50fc23206a543",
+  "sha256": "7d2b9b902289c194fac396a173e6a87dfafbcb7f002cb89992b4df0655c261c2"
+ },
+ "cassini/kernels/fk/cas_v40_usgs.tf": {
+  "bytes": 181497,
+  "etag": "889d80672b86cafec30f111dc1641f41",
+  "sha256": "9721e3f09a14a66d9dde053274accee6ad0998a358ea291fdf053abafbb4fc63"
+ },
+ "cassini/kernels/fk/kernels.0003.db": {
+  "bytes": 503,
+  "etag": "e0560dce30d7655b9051d9846cc18a72",
+  "sha256": "4b99aae3d3c3c150ec10fefd90cafabe5b39bd3946556cf5a3a67043a9296c51"
+ },
+ "cassini/kernels/spk/070208R_SCPSE_06356_07008.bsp": {
+  "bytes": 2772992,
+  "etag": "1b548d13503607f40ca89bae50f807d6",
+  "sha256": "200f5843f4bf957c5d83438325d9b7e3e62f80bc37623f938508d3f26f93e6b1"
+ },
+ "clementine1/kernels/ck/clem_2mn.bck": {
+  "bytes": 261120,
+  "etag": "d5b715b09dca649bd277fdb1c3d5b5dd",
+  "sha256": "e1a0d08ac50f154742fc5d069f408725c6a28ca92629e0bca9a2791a26997a4e"
+ },
+ "clementine1/kernels/ck/clem_5sc.bck": {
+  "bytes": 34306048,
+  "etag": "012cf2347549ddbe0549eec266d7d4ae-5",
+  "sha256": "ba0a753173e0ac98d3b0d6d47c6f615073c0d39112c482e7c2ef1c629262fa84"
+ },
+ "clementine1/kernels/ck/clem_ulcn2005_1mn.bc": {
+  "bytes": 2950144,
+  "etag": "0db15c25e2ad13c423e5dee9c4c4d9d8",
+  "sha256": "26d1bce92fdfe061acc89e0b63b4091c9a0b4a9abad884500b48f1a6a9eb1857"
+ },
+ "clementine1/kernels/ck/clem_ulcn2005_type2_1sc.bc": {
+  "bytes": 3520512,
+  "etag": "2393619c9c4f51dd2d59c4587edbfc7a",
+  "sha256": "ceafc926c3e8c8f38dc68b65f3b994f5e9472b5f8f00b881be4c3b9afd79c0b0"
+ },
+ "clementine1/kernels/ck/kernels.0007.db": {
+  "bytes": 2376,
+  "etag": "72b372246644fb3e8766ce09cb933924",
+  "sha256": "203562b855cd1abfef1fe901677835f91ec7763838526333f9a9c1c087f60ab6"
+ },
+ "clementine1/kernels/spk/SPKMERGE_940219_940504_CLEMV001b.bsp": {
+  "bytes": 15320064,
+  "etag": "4316535b41cd00b35cf5e75f4818782c-2",
+  "sha256": "26b85bbbd7894e70fb56e8b930623486c219bcfbb1684691fb3b912affd76946"
+ },
+ "clementine1/kernels/spk/kernels.0002.db": {
+  "bytes": 372,
+  "etag": "907abd9511dbb141f89a087b90b18ccf",
+  "sha256": "aeb06832c0e5a1a1e6232d4d31a4b33b4c1969eb9d9c2e801f244111beed9fd1"
+ },
+ "lro/kernels/ck/lrolc_2009181_2009213_v10.bc": {
+  "bytes": 15762432,
+  "etag": "b68c4ea6c7efe0f2269ee84478e80985-2",
+  "sha256": "199156be0e3a6f104b76a39db54eb9d19e11e3aa9c19015659641e817494b929"
+ },
+ "lro/kernels/ck/moc42r_2009181_2009213_v14.bc": {
+  "bytes": 1661766656,
+  "etag": "b50b372a205f0251ec03440a113fbc01-199",
+  "sha256": "f1f680984845e99b913db4c6d1155016dd89e4d0c5ecc39959b88b12984e048b"
+ },
+ "lro/kernels/spk/fdf29r_2009182_2009213_v01.bsp": {
+  "bytes": 2676736,
+  "etag": "3db271dde788ec45485860e5766fcd5b",
+  "sha256": "0129a83c182739f2c41c51c974139701fe9fee90a0a273c42809804664002e8a"
+ },
+ "mgs/kernels/spk/mgs_map5.bsp": {
+  "bytes": 51957760,
+  "etag": "4f7adc4419704eb2d71185b80be46a9b-7",
+  "sha256": "b7cc2179fe5226414789a72c4d8792c96d478c66fa973c40b356703e3842dcd8"
+ },
+ "mro/kernels/ck/mro_crm_psp_080101_080131.bc": {
+  "bytes": 141298688,
+  "etag": "2ff065993f2015a5a6ecb7f96824d607-17",
+  "sha256": "36066e9ab932555a06719b1dd3514afa4b9b9dbffaed78b0dfd606c09350277c"
+ },
+ "mro/kernels/ck/mro_crm_psp_110223_101128.bc": {
+  "bytes": 9368576,
+  "etag": "39c1deccad22e6caaa435b118ebba845-2",
+  "sha256": "ac358bc6030b7af7771dabe94dd9c8c26b5af69daeb4911f8b4430d2ff0fa155"
+ },
+ "mro/kernels/ck/mro_sc_psp_070220_070226.bc": {
+  "bytes": 208616448,
+  "etag": "2aa4846a200751d5cdf56627c652323b-25",
+  "sha256": "da0cac79d242e4371333200a2bbcf7614d3a29f4eaabd3cfb01b4b1ef840aa69"
+ },
+ "mro/kernels/ck/mro_sc_psp_080108_080114.bc": {
+  "bytes": 212766720,
+  "etag": "ba37d483df1c9c36b96ace9f85141717-26",
+  "sha256": "e87a3aba7e72845ae9b7bcf171e8773948d97b5f623de0dedebf24e25c888310"
+ },
+ "mro/kernels/ck/mro_sc_psp_110222_110228.bc": {
+  "bytes": 235943936,
+  "etag": "06b7a978325304599957ad2feb1227d7-29",
+  "sha256": "a4438e1f539bc74b021f9c6327532b744c86897d6e22af4e0d62b47c170f9481"
+ },
+ "mro/kernels/spk/mro_psp18.bsp": {
+  "bytes": 126990336,
+  "sha256": "badfedd5ec014c374e915b3d99e1e69eaceedb56409f537361dfebe08cbf3a58",
+  "url": "https://naif.jpl.nasa.gov/pub/naif/MRO/kernels/spk/mro_psp18.bsp"
+ },
+ "mro/kernels/spk/mro_psp2.bsp": {
+  "bytes": 132249600,
+  "sha256": "dc1af1a691e33ed588cd3ddf4be0c128afdb7af9e94c36c157ceed42b8b6b4dd",
+  "url": "https://naif.jpl.nasa.gov/pub/naif/MRO/kernels/spk/mro_psp2.bsp"
+ },
+ "mro/kernels/spk/mro_psp6_ssd_mro110c.bsp": {
+  "bytes": 44215296,
+  "sha256": "72f15db48965d0cf701fdd71aef64e3dee30c63a4fa896ecc2c6b854ccbab892",
+  "url": "https://naif.jpl.nasa.gov/pub/naif/MRO/kernels/spk/mro_psp6_ssd_mro110c.bsp"
+ },
+ "osirisrex/kernels/ck/orx_sc_rel_190218_190224_v02.bc": {
+  "bytes": 51643392,
+  "etag": "8ba2196dcab0c8ac2a2aac7feba703bc-7",
+  "sha256": "caf0be14be4648485e48202a42694848c5a42554972d01c0eb373c1b7ff6da6c"
+ },
+ "osirisrex/kernels/ck/orx_sc_rel_190325_190331_v02.bc": {
+  "bytes": 52955136,
+  "etag": "4e3493ce33c1e272a0c4f99b21861c77-7",
+  "sha256": "0fef4afbb511ab0e8f17e59f9e3aadcb0e037a4a6d20393cdbf8f2480c229ac4"
+ },
+ "osirisrex/kernels/ck/orx_sc_rel_200302_200308_v01.bc": {
+  "bytes": 52748288,
+  "etag": "604e097a91918988e899cc8d9561dc92-7",
+  "sha256": "71fa730b99be9516c64b24af823574d44f2749ff5d79f1cfd3c7c654d24c831e"
+ },
+ "osirisrex/kernels/ck/orx_sc_rel_200810_200816_v01.bc": {
+  "bytes": 74378240,
+  "etag": "aa0efec123ac9ffce51d22a63c1f3bdd-9",
+  "sha256": "ae1c920f7dac9f6d8ee3b0e7a62cb9cdb55ddfc9ec5a6facc8fa97d4b7bf246c"
+ },
+ "osirisrex/kernels/ck/orx_sc_rel_201019_201025_v01.bc": {
+  "bytes": 61524992,
+  "sha256": "57bacb4e34fa416805167e064d047729d3ababad68974d004898424eeddf8c51",
+  "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/ck/orx_sc_rel_201019_201025_v01.bc"
+ },
+ "osirisrex/kernels/ck/orx_struct_mapcam_v01.bc": {
+  "bytes": 9216,
+  "etag": "4f39a4efa894d519001577c3685060ad",
+  "sha256": "360fde63e861f6314a6a17d3854c54ed8c3949e0d968907fe14cfa74a71a7486"
+ },
+ "osirisrex/kernels/ck/orx_struct_polycam_v01.bc": {
+  "bytes": 9216,
+  "etag": "01fd2d0cf693dae38728fdf532d5b028",
+  "sha256": "848fb6a0f8e6f3ecfe1d0ea075cf15071528900d38183b7cfc8706f816fd2664"
+ },
+ "osirisrex/kernels/fk/orx_struct_mapcam_v01.bc": {
+  "bytes": 9216,
+  "etag": "4f39a4efa894d519001577c3685060ad",
+  "sha256": "360fde63e861f6314a6a17d3854c54ed8c3949e0d968907fe14cfa74a71a7486"
+ },
+ "osirisrex/kernels/fk/orx_struct_polycam_v01.bc": {
+  "bytes": 9216,
+  "etag": "01fd2d0cf693dae38728fdf532d5b028",
+  "sha256": "848fb6a0f8e6f3ecfe1d0ea075cf15071528900d38183b7cfc8706f816fd2664"
+ },
+ "osirisrex/kernels/pck/bennu_v17.tpc": {
+  "bytes": 18460,
+  "sha256": "cdb4bc04f2869d32503db87bddd5a9ab8ea59b6ae91a39cd144e5d9e93339a0a",
+  "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/pck/bennu_v17.tpc"
+ },
+ "osirisrex/kernels/spk/orx_190201_190327_190315_od110_v1.bsp": {
+  "bytes": 34686976,
+  "etag": "e9caed6ffb6974a9b1063d7c4898486e-5",
+  "sha256": "9dee340df08206484c2f9922bcbdf43a0cb590c6ace2a2b930fcebe171173308"
+ },
+ "osirisrex/kernels/spk/orx_190301_190424_190412_od125_v1.bsp": {
+  "bytes": 34612224,
+  "etag": "f0ddb394f9888a56553ac9de9699c72f-5",
+  "sha256": "74a81804c0493de0e5e202137de59020cac1b001bd45a197e03baa23849bb01e"
+ },
+ "osirisrex/kernels/spk/orx_200127_200324_200311_od232_v1.bsp": {
+  "bytes": 27633664,
+  "etag": "bb2737563640b657d19abcaad94ba340-4",
+  "sha256": "feb806fbc0a284a0ef2b78cf6485343bbae09010ee21630dfb71da9f0fb90d5a"
+ },
+ "osirisrex/kernels/spk/orx_200709_200814_200814_od276_v1.bsp": {
+  "bytes": 13732864,
+  "etag": "0c41702877b9ef648e700b8d21ac6472-2",
+  "sha256": "edc07dce866f48d9c20bac2686565ea5c08ec311068415fdda1460e9f04d781d"
+ },
+ "osirisrex/kernels/spk/orx_200827_201020_201020_od294_v1.bsp": {
+  "bytes": 20256768,
+  "sha256": "30814e9a24b641fd1d1f560b3e6f9d1c72f33ec437950e598c7dba6be023e21b",
+  "url": "https://naif.jpl.nasa.gov/pub/naif/pds/pds4/orex/orex_spice/spice_kernels/spk/orx_200827_201020_201020_od294_v1.bsp"
+ },
+ "osirisrex/kernels/spk/orx_struct_v04.bsp": {
+  "bytes": 21504,
+  "etag": "732a653b1bf5831800f47a7fde45ee60",
+  "sha256": "513d3b5026c32f9e0a735a86d42d7b1e2f46afcb77a8c772cb8014aeda54946a"
+ },
+ "osirisrex/kernels/tspk/bennu_refdrmc_v1.bsp": {
+  "bytes": 25600,
+  "etag": "1c1b36831546de7434af83602756b962",
+  "sha256": "0d7696d9f6623d1aefb9f9fd1eef4a1151bb4c7e03f3e2181ed293a2895cedb2"
+ },
+ "osirisrex/kernels/tspk/de424.bsp": {
+  "bytes": 6547456,
+  "etag": "d4d7d539aaa9dfcbfd98c42ac79d1e7a",
+  "sha256": "b8121a6e7f893816e4f0e847b66ed215cb9baf5d2be38c8a3c050dfcd8798af9"
+ },
+ "osirisrex/kernels/tspk/kernels.0003.db": {
+  "bytes": 605,
+  "etag": "9c3aab0a81f60eb2647ad1ab3d1bd74d",
+  "sha256": "e2ec0882d1d955a3d0860cdaecbdbca7d8b444984bcd22bd9e5abfe55f708c8b"
+ },
+ "osirisrex/kernels/tspk/orx_struct_v04.bsp": {
+  "bytes": 21504,
+  "etag": "732a653b1bf5831800f47a7fde45ee60",
+  "sha256": "513d3b5026c32f9e0a735a86d42d7b1e2f46afcb77a8c772cb8014aeda54946a"
+ },
+ "osirisrex/kernels/tspk/sb-101955-76.bsp": {
+  "bytes": 25600,
+  "etag": "8c981503b06e8d8f75a02dbd368d8243",
+  "sha256": "379ebdfc11e723e19915f3ab5a05276bb71c072545922994d9f4acc32fc496e7"
+ },
+ "tgo/kernels/ck/em16_tgo_cassis_tel_20160407_20221231_s20220402_v01.bc": {
+  "bytes": 1295360,
+  "etag": "8028618f57572fcddb99575b0cd00861",
+  "sha256": "d6d95a06f26e71e1b138a9601c38f1b691acc25b9b3f6c8613e92ac24e3bc33d"
+ },
+ "tgo/kernels/ck/em16_tgo_sc_spm_20161101_20170301_s20191109_v01.bc": {
+  "bytes": 165950464,
+  "etag": "672b963db4fbed421684a7aca9e0a2d7-20",
+  "sha256": "8fbeb3d30fb25b50d4bba3497bf2329dcb26403c55c7495bc43da7d36b891690"
+ },
+ "tgo/kernels/ck/em16_tgo_sc_ssm_20180501_20180601_s20180321_v01.bc": {
+  "bytes": 43908096,
+  "etag": "4e10c9403dd9d66ec6c8f848b98336c7-6",
+  "sha256": "250b3bcd9e89213aa75c11f2d2ad68e11cbe5b2a312f70a3864b99617fa3134f"
+ },
+ "tgo/kernels/ck/kernels.0003.conf": {
+  "bytes": 315,
+  "etag": "938e34984ad7213c2e4ac8a8adcc3adb",
+  "sha256": "6c26036cfa9fe238ee0da84367dd58beefb8931aafadb3492688bfd58e5fd998"
+ },
+ "tgo/kernels/spk/em16_tgo_fsp_048_01_20160314_20181231_v03.bsp": {
+  "bytes": 192556032,
+  "etag": "c14bb94d47f8ab6964dbaddb7e762265-23",
+  "sha256": "291887431296ad9af4aac980e92f84b6a33b38b153aa309a0db20e1319f27ca7"
+ },
+ "tgo/kernels/tspk/de432s.bsp": {
+  "bytes": 10895360,
+  "etag": "7d433bd4df974bd48551269ee4f808ad-2",
+  "sha256": "363f32e14f5255359ac32c4d38080cf28ab55564a5e16696a75f63394b666e9b"
+ },
+ "tgo/kernels/tspk/kernels.0002.db": {
+  "bytes": 158,
+  "etag": "ce9bb72b3d5e536f97d081bad999c388",
+  "sha256": "317840fe17cfe2c1cc9cb8b0b9d8a7eaa68bdd9ceda3d127e13291f0dbf6b5a9"
+ },
+ "tgo/kernels/tspk/mar097.bsp": {
+  "bytes": 469902336,
+  "etag": "b69c38756d2ffd94dc9e0ff05afe9151-57",
+  "sha256": "18af4611f536b1bccc07be6bce304b47cf8a829536023972e90097b5cefd902c"
+ }
+}

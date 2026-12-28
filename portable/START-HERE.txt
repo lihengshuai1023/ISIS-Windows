@@ -1,0 +1,21 @@
+ISIS Windows x64 | 10.0.0 asp_4 | 独立移植预览版 1
+Windows 10 / 11 x64。请先完整解压到可写目录，例如 D:\ISIS。无需安装 Python、WSL 或虚拟机。
+1. 双击 Self-Test.cmd。程序将 100 个合成像元写入 CUB 并统计，平均值应为 50.5。无须联网。
+2. 双击 Open-Qview.cmd，选择本地 CUB 影像。双击 Open-ISIS.cmd 进入命令行，当前目录为 work。
+   stats -help
+   stats from="D:\Images\example.cub"
+   用 exit 退出。COMMANDS.txt 列出 367 个程序。请勿只复制 bin。
+
+任务数据 | 默认仅基础模式，未附带轨道核、标定数据或 DEM。相机、spiceinit 和投影流程需要匹配的任务数据。
+在本目录打开 cmd，传入独立数据根目录（其中应有 base\kernels 和任务子目录）。
+   Open-ISIS.cmd "D:\ISIS_DATA"
+首次会建立用户级 SpiceQL 索引。更新数据后运行 Index-Data.cmd "D:\ISIS_DATA"。
+下载前可在 ISIS 命令行运行 downloadIsisData --help 查看选项和数据量，避免直接下载 all。
+不要把数据放进程序的 data 占位目录。用户索引位于 %LOCALAPPDATA%\ISIS\SpiceQL。
+可将数据根目录拖到 Open-ISIS.cmd。结果写到自选目录；运行程序可能在用户目录生成偏好设置。
+
+这是独立移植预览版，并非上游官方 Windows 发行版。请使用原始影像的副本。
+HiRISE 抖动校正、地形与相机统计、拼接边界仍有对照差异。科研使用前请与所用 Linux 基准核对。
+第三方声明见 Notices.zip。按组件核实再分发条件后再对外发布。
+EN: Extract to a writable folder. Run Self-Test.cmd, Open-Qview.cmd or Open-ISIS.cmd.
+Mission data is separate. Pass its root as the first argument to Open-ISIS.cmd.

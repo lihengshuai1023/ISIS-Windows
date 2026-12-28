@@ -1,0 +1,37 @@
+# 构建 Windows x64
+
+代码仓库只包含移植层。上游、宿主工具和目标依赖来自匹配的 Developer-Assets，不能只靠 git clone 离线编译。先向维护者取得与 ASSETS.sha256 匹配的附件。不要将它们提交到 Git。
+
+## 1. Linux 主机
+
+验证准备环境为 Ubuntu 26.04 x86_64、Python 3.14、dpkg-deb、GNU 工具，需能加载 libclang-cpp.so.21.1 和 libLLVM.so.21.1。保留 Python 断言，使用不含空格的路径，至少预留 25 GB。将 Developer-Assets 与仓库并排。以下命令从仓库根目录运行：
+
+```bash
+set -e
+src="$PWD"
+assets="$(realpath ../Developer-Assets)"
+export ISIS_PORT_BUILD="$HOME/isis-win64-preview1"
+(cd "$assets" && sha256sum -c "$src/ASSETS.sha256")
+python3 -B tools/offline_build.py "$assets/Build-inputs.zip" "$ISIS_PORT_BUILD" --prepare
+python3 -B tools/check_delivery.py
+```
+
+首次使用空目录。--prepare 核验归档清单，解包上游和工具，生成构建文件和部分库；成功标志为 Prepared Windows sources and build tools。它不完成所有链接。若版本变化，使用新构建目录。完整构建不加 --prepare：
+
+```bash
+python3 -B tools/offline_build.py "$assets/Build-inputs.zip" "$ISIS_PORT_BUILD" --jobs 3
+python3 -B portable/package.py "$ISIS_PORT_BUILD/install" "$assets/Notices.zip" "$PWD/out/ISIS-Windows"
+python3 -m zipfile -c out/ISIS-Windows-x64.zip out/ISIS-Windows
+```
+
+构建成功应有 367 个入口。可选 --with-tests --with-objects 构建上游测试程序；不会创建 Linux 对照影像。打包输出目录必须不存在。也可以把第一项参数换成现有匹配版本的 ISIS-Full-Test 路径，仅提取运行时。若改动了第三方库，必须同步更新 Notices.zip。缺少输入时请检查 ASSETS.sha256 和环境，勿跳过校验。
+
+## 2. Windows 本机二次开发
+
+解压 Win64-SDK.zip 到短路径，双击 Build-Examples.cmd，在 out 中生成 stats、spiceinit、campt。见 [SDK 说明](sdk/README.txt)。该路径使用 GCC 16.2 和已有 isis.dll，只重编应用入口。SDK 的影像回归脚本还需原测试包；精简版没有 samples 和配套测试索引。未验证用 MSVC 重编核心。
+
+## 3. 验收
+
+将压缩包解压到一台无 ISIS 安装的 Windows x64 电脑。运行 Self-Test.cmd --quiet，检查退出码为 0、100 个有效像元、平均值 50.5。再检查 Qview 打开本地 CUB、外部数据目录索引、选核和投影。修改数值算法时还应核对同一套数据的 Linux 输出。
+
+本次仅验证新目录的 --prepare 与 61 项交付检查。发布预览包使用第四轮现有原生二进制重新封装，未在本轮从零完成全部重编。

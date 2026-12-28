@@ -1,0 +1,14 @@
+{
+ "mingw-w64-ucrt-x86_64-binutils-2.47-5-any.pkg.tar.zst": {
+  "bytes": 6625711,
+  "sha256": "5a7d1127df76c2a06e37659cee57b18a3e4a59b2714e71469aa90049831a667d"
+ },
+ "mingw-w64-ucrt-x86_64-isl-0.28-1-any.pkg.tar.zst": {
+  "bytes": 1540719,
+  "sha256": "8594e01a253d5a72646c586cf5a1626c1b1c2be7c30060fe67abd9bebe3fe223"
+ },
+ "mingw-w64-ucrt-x86_64-mpc-1.4.1-1-any.pkg.tar.zst": {
+  "bytes": 139585,
+  "sha256": "f06556e811c711ce91609484e31d358e4f495811ba29813bf2284a3b236d82ce"
+ }
+}
