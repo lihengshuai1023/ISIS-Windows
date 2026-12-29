@@ -4,6 +4,12 @@ Independent native Windows port of ISIS 10.0.0 (asp_4). Unofficial community pre
 
 这是一个独立 Windows 移植工程，面向 Windows 10/11 x64。固定的上游提交为 `4f24a9ac5e51c736ba8822f9e3402ea26c721405`。核心使用 Clang 21、LLD 和 UCRT。无需在 Windows 上安装 Linux 或 WSL。
 
+## Windows 移植说明
+
+**[在线阅读（含流程图）](docs/PORTING.md)** · **[下载 Word 版（6 页）](https://github.com/lihengshuai1023/ISIS-Windows/raw/refs/heads/main/docs/PORTING.docx)**
+
+以 `spiceinit` 为例，介绍如何在 Linux 上交叉编译原生 Windows 程序、处理依赖和跨平台差异，并用四轮 Windows 实测说明哪些结果已经验证、哪些精度问题仍待复核。
+
 ## 浏览与修改 C++ 源码
 
 [全部 367 个应用索引](windows-src/APPLICATIONS.md) · [Windows 源码树](windows-src/) · [最初适配的 238 个文件](windows-src/PORT-CHANGES.md)
