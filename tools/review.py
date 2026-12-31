@@ -125,6 +125,20 @@ def readrun(path,plan,expected_hash,release=None,preflight=None,public=None,kit=
     from cpp_records import summary as cpp_summary
     cpp=cpp_summary(plan,records.values())
     if cpp and meta.get('cpp')!=cpp:check.append('Inconsistent C++ totals')
+    if plan.get('diagnosis') and meta.get('finished') and set(selected).intersection(plan['review_ids']):
+        from diagnosis import evaluate
+        extra,sheet=evaluate(plan,records.values())
+        if 'science_checks' in plan['diagnosis']:
+            from science_review import TESTS,verify_control
+            for key in TESTS.keys() & records.keys() & extra['rows'].keys():
+                if extra['rows'][key]['control']=='MATCH':
+                    try:verify_control(plan,records[key],path/'logs')
+                    except (ValueError,OSError,TypeError,KeyError) as err:
+                        check.append('Incomplete supplementary GoogleTest for '+key+': '+str(err)[:120])
+        file=path/'diagnosis.tsv'
+        if (not file.is_file() or file.is_symlink() or file.stat().st_size!=len(sheet) or
+                file.read_bytes()!=sheet or meta.get('diagnosis')!=extra):
+            check.append('Diagnostic controls or table do not agree with the journal')
     from application_report import check as check_commands
     if meta.get('finished') and not check_commands(path,plan,records.values(),meta.get('command_report')):
         check.append('Per-command results do not match the journal')
@@ -186,7 +200,34 @@ def readrun(path,plan,expected_hash,release=None,preflight=None,public=None,kit=
     confirmed=check_date(kit,records)
     note=records.get(date_key,{}).get('details',{}).get('date_only')
     if kit and note is not None and note!=confirmed:check.append('Invalid XML date explanation')
-    return dict(pds4_modification_date=confirmed,help_parameters=meta.get('help_parameters'),forms=meta.get('forms'),numerics=meta.get('numerics'),official_files=meta.get('official_files'),public_text=meta.get('public_text'),file_outputs=meta.get('file_outputs'),public_images=meta.get('public_images'),public_comparison=external,navigation=navigation,raster_baselines=relations(plan,records),preflight_comparison=delta,id=path.name,release=meta.get('release'),platform=meta.get('platform'),
+    terrain={}
+    if plan.get('terrain_controls') and meta.get('finished'):
+        from terrain_review import IDS,assess
+        import csv,io
+        summary=collections.Counter()
+        content=io.StringIO(newline='')
+        writer=csv.writer(content,delimiter='\t',lineterminator='\r\n')
+        writer.writerow(['用例','原标准','独立核验','说明'])
+        for key in IDS:
+            if key not in selected:continue
+            row=records.get(key,{})
+            try:
+                if not kit:raise ValueError('需要本机原始发行包')
+                message=assess(kit,plan,cases[key],row,path/'logs')
+                outcome='MATCH'
+            except Exception as err:
+                outcome='CHECK'
+                message=type(err).__name__+' '+str(err)[:240]
+            terrain[key]=dict(status=outcome,detail=message)
+            writer.writerow([key,row.get('status','NOT_RUN'),outcome,message])
+            summary[outcome]+=1
+        if terrain:
+            expected=content.getvalue().encode('utf-8-sig')
+            item=path/'terrain.tsv'
+            if (dict(summary)!=meta.get('terrain') or not item.is_file() or item.is_symlink() or
+                    item.stat().st_size!=len(expected) or item.read_bytes()!=expected):
+                check.append('Terrain or memory controls disagree with the journal or original logs')
+    return dict(terrain=terrain,pds4_modification_date=confirmed,help_parameters=meta.get('help_parameters'),forms=meta.get('forms'),numerics=meta.get('numerics'),official_files=meta.get('official_files'),public_text=meta.get('public_text'),file_outputs=meta.get('file_outputs'),public_images=meta.get('public_images'),public_comparison=external,navigation=navigation,raster_baselines=relations(plan,records),preflight_comparison=delta,id=path.name,release=meta.get('release'),platform=meta.get('platform'),
         total=len(cases),reported=len(records),selected=len(selected),counts=dict(counts),consistency=check,missing=missing,retest=meta.get('retest'),
         pending=pending,unselected=unselected,offline=meta.get('offline'),finished=meta.get('finished'),
         resumed_from=meta.get('resumed_from'),reused_ids=reused,

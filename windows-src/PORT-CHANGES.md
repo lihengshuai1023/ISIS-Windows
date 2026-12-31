@@ -1,6 +1,6 @@
-# Preview 1 · 与上游不同的 238 个 C++ 文件
+# Preview 2 · 与上游不同的 245 个 C++ 文件
 
-以固定提交 4f24a9ac5e51c736ba8822f9e3402ea26c721405 为基准。这里记录首次导入的差异，不随之后的人工编辑更新。
+以固定提交 `4f24a9ac5e51c736ba8822f9e3402ea26c721405` 为基准。清单来自本版自动适配构建的 inventory.json。移植层另见 [src](../src/) 和 [tools](../tools/)。
 
 - [SensorUtilities/src/MathUtils.cpp](SensorUtilities/src/MathUtils.cpp)
 - [isis/src/apollo/apps/apollofindrx/apollofindrx.cpp](isis/src/apollo/apps/apollofindrx/apollofindrx.cpp)
@@ -14,6 +14,7 @@
 - [isis/src/base/apps/caminfo/caminfo.cpp](isis/src/base/apps/caminfo/caminfo.cpp)
 - [isis/src/base/apps/campt/campt.cpp](isis/src/base/apps/campt/campt.cpp)
 - [isis/src/base/apps/camstats/camstats.cpp](isis/src/base/apps/camstats/camstats.cpp)
+- [isis/src/base/apps/camstats/main.cpp](isis/src/base/apps/camstats/main.cpp)
 - [isis/src/base/apps/ckwriter/CkKernelWriter.cpp](isis/src/base/apps/ckwriter/CkKernelWriter.cpp)
 - [isis/src/base/apps/ckwriter/ckwriter.cpp](isis/src/base/apps/ckwriter/ckwriter.cpp)
 - [isis/src/base/apps/csminit/csminit.cpp](isis/src/base/apps/csminit/csminit.cpp)
@@ -55,6 +56,7 @@
 - [isis/src/base/apps/skypt/skypt.cpp](isis/src/base/apps/skypt/skypt.cpp)
 - [isis/src/base/apps/spicefit/main.cpp](isis/src/base/apps/spicefit/main.cpp)
 - [isis/src/base/apps/spiceinit/SpiceClient.cpp](isis/src/base/apps/spiceinit/SpiceClient.cpp)
+- [isis/src/base/apps/spiceinit/main.cpp](isis/src/base/apps/spiceinit/main.cpp)
 - [isis/src/base/apps/spiceserver/spiceserver.cpp](isis/src/base/apps/spiceserver/spiceserver.cpp)
 - [isis/src/base/apps/spkwriter/spkwriter.cpp](isis/src/base/apps/spkwriter/spkwriter.cpp)
 - [isis/src/base/apps/stats/stats.cpp](isis/src/base/apps/stats/stats.cpp)
@@ -73,8 +75,10 @@
 - [isis/src/base/objs/EmbreeShapeModel/EmbreeShapeModel.h](isis/src/base/objs/EmbreeShapeModel/EmbreeShapeModel.h)
 - [isis/src/base/objs/EmbreeTargetShape/EmbreeTargetShape.cpp](isis/src/base/objs/EmbreeTargetShape/EmbreeTargetShape.cpp)
 - [isis/src/base/objs/EmbreeTargetShape/EmbreeTargetShape.h](isis/src/base/objs/EmbreeTargetShape/EmbreeTargetShape.h)
+- [isis/src/base/objs/EquatorialCylindricalShape/EquatorialCylindricalShape.cpp](isis/src/base/objs/EquatorialCylindricalShape/EquatorialCylindricalShape.cpp)
 - [isis/src/base/objs/FileList/FileList.cpp](isis/src/base/objs/FileList/FileList.cpp)
 - [isis/src/base/objs/FitsToJson/FitsToJson.cpp](isis/src/base/objs/FitsToJson/FitsToJson.cpp)
+- [isis/src/base/objs/GisGeometry/GisGeometry.cpp](isis/src/base/objs/GisGeometry/GisGeometry.cpp)
 - [isis/src/base/objs/GroundGrid/GroundGrid.cpp](isis/src/base/objs/GroundGrid/GroundGrid.cpp)
 - [isis/src/base/objs/GroundGrid/GroundGrid.h](isis/src/base/objs/GroundGrid/GroundGrid.h)
 - [isis/src/base/objs/Gui/Gui.cpp](isis/src/base/objs/Gui/Gui.cpp)
@@ -89,6 +93,7 @@
 - [isis/src/base/objs/NaifDskPlateModel/NaifDskPlateModel.cpp](isis/src/base/objs/NaifDskPlateModel/NaifDskPlateModel.cpp)
 - [isis/src/base/objs/Pipeline/PipelineApplication.h](isis/src/base/objs/Pipeline/PipelineApplication.h)
 - [isis/src/base/objs/Plugin/Plugin.cpp](isis/src/base/objs/Plugin/Plugin.cpp)
+- [isis/src/base/objs/PolygonTools/PolygonTools.cpp](isis/src/base/objs/PolygonTools/PolygonTools.cpp)
 - [isis/src/base/objs/Process/Process.cpp](isis/src/base/objs/Process/Process.cpp)
 - [isis/src/base/objs/ProcessExport/ProcessExport.cpp](isis/src/base/objs/ProcessExport/ProcessExport.cpp)
 - [isis/src/base/objs/ProcessExportPds/ProcessExportPds.cpp](isis/src/base/objs/ProcessExportPds/ProcessExportPds.cpp)
@@ -135,12 +140,14 @@
 - [isis/src/control/objs/ControlNetVersioner/ControlNetVersioner.cpp](isis/src/control/objs/ControlNetVersioner/ControlNetVersioner.cpp)
 - [isis/src/core/include/Constants.h](isis/src/core/include/Constants.h)
 - [isis/src/core/include/IString.h](isis/src/core/include/IString.h)
+- [isis/src/core/include/Pvl.h](isis/src/core/include/Pvl.h)
 - [isis/src/core/src/Blob.cpp](isis/src/core/src/Blob.cpp)
 - [isis/src/core/src/FileName.cpp](isis/src/core/src/FileName.cpp)
 - [isis/src/core/src/IException.cpp](isis/src/core/src/IException.cpp)
 - [isis/src/core/src/IString.cpp](isis/src/core/src/IString.cpp)
 - [isis/src/core/src/Pvl.cpp](isis/src/core/src/Pvl.cpp)
 - [isis/src/core/src/PvlKeyword.cpp](isis/src/core/src/PvlKeyword.cpp)
+- [isis/src/core/src/PvlObject.cpp](isis/src/core/src/PvlObject.cpp)
 - [isis/src/hayabusa/apps/amica2isis/AmicaImportFits.cpp](isis/src/hayabusa/apps/amica2isis/AmicaImportFits.cpp)
 - [isis/src/hayabusa/apps/amicacal/main.cpp](isis/src/hayabusa/apps/amicacal/main.cpp)
 - [isis/src/hayabusa/apps/hyb1pds4gen/main.cpp](isis/src/hayabusa/apps/hyb1pds4gen/main.cpp)

@@ -1,5 +1,8 @@
 """Windows-native Unicode arguments, error text and GDAL label ownership."""
 def adapt(f,s,block):
+    if f in ('Pvl.h','Pvl.cpp','PvlObject.cpp'):
+        from pvl_lifetime import adapt as lifetime
+        s=lifetime(f,s)
     if f=='PvlKeyword.cpp':
         # QString's implicit const char* constructor decodes UTF-8. Keep the
         # same encoding and allocate by bytes, including for non-BMP names.

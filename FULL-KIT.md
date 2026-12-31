@@ -1,6 +1,23 @@
 # ISIS 10.0.0 asp_4 的 Windows x64 移植
 
-本目录包含移植源码、构建工具和测试程序。初次运行只需查看交付目录的 README.txt 并在 Windows 中双击 Run-All.cmd。程序以 64 位 Windows PE 文件运行，随附 UCRT 版依赖、Qt 插件和 Python。使用者无需安装 WSL、虚拟机、Wine 或开发工具。
+本目录包含移植源码、构建工具和测试程序。交付目录的 README.txt 介绍专项和完整测试入口。程序以 64 位 Windows PE 文件运行，随附 UCRT 版依赖、Qt 插件和 Python。使用者无需安装 WSL、虚拟机、Wine 或开发工具。
+
+## 第六轮专项
+
+请从 U 盘根目录双击 Run-Precision.cmd。上轮 14 项 REVIEW 和 4 项回归一次完成，无须联网。HiRISE 保持上游默认行为，另在独立子进程中通过 ISIS_HIJITTER_PITCH=rate 验证可选的俯仰角速度换算。原始断言结果和独立核验分列，见 [14 项逐项排查](DIAGNOSIS-14.md) 和 [实机复测说明](USB-HANDOFF.md)。
+
+## 第五轮专项与复核
+
+本轮复测 18 项，见 [逐项说明](PRECISION-18.md)。主程序仍为原生 x64，复测使用包内数据，无须外网。旧版的全流程判定和阈值均保留。用逐项记录的内容摘要、构建和计划标识核验回传，在报告中分别说明 Wine 和 Windows 的实际运行结果。精度诊断的完整性另行检查。
+
+- [角度库和构建说明](third_party/angles/README.md)列出精确计算的适用范围、指令分派和普通调用路径。应用和两份库分别链接，均使用同一版本的 isisangles.dll。
+- `python3 -B tools/angle_check.py` 需要 mpmath。它生成两套独立数值基准，然后可用 `python3 -B tools/materialize.py --scripts` 放入构建目录。发布包已内置生成的数据。
+- `python3 -B tools/precision_probe.py <测试包目录> <输出目录>` 使用当前编译树生成 Windows 和 Linux 两个探针，读取同一批 13 个位置。Windows 测试包使用 tests/precision-probe.exe。Linux 对照和两端程序摘要在 tests/plan.json 的 precision.optics 段。
+- HiRISE 的原有 9 个位置只用于处理结束后的诊断，坐标来自第四轮记录。核对时对每幅原始输出流和控制流分别计算摘要，并直接取出两个整数，保留双方写盘前的坐标、DN 和编码。三条流程共用同一批测点。所有整数像元仍逐一比较。
+- 单独指定 CK 重新运行 spiceinit 时，在本次调用范围内使用生成姿态核所采用的角度计算。自动选择内核、联网选择内核与默认的其他命令保持各自原有设置。对照时将 CK 注释、实际数据段和重读后的 InstrumentPointing 表分开核验。
+- 目录名中的加号会保留。文件名末尾的加号仍可指定波段等属性。可用包内的 Python 运行 `tools/path_attribute_test.py` 并传入一个全新的工作目录，核对中英文路径、加号、斜杠、反斜杠和波段选择下的统计值以及本地选核输出。
+
+可在开发机运行 `tools/precision_followup.py`，依次传入第四轮包、第四轮实机批次、第五轮包、修正地形的 Linux radii.raw。该工具检查 18 项的来源、历史坐标与 2,050 条测试定义是否保留。另用 `tools/radius_stress.py` 做半径压力测试，包含无效像元、仅一个有效点、逆序、常量和微小半径变化。测试程序链接实际 Statistics 实现。
 
 ## 版本和范围
 

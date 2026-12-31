@@ -78,6 +78,14 @@ def inspect(kit,device):
             info['batches'].append(item)
         except (OSError,ValueError,KeyError,TypeError,AttributeError,IndexError) as exc:
             warnings.append('无法解析批次 '+folder.name+'  '+type(exc).__name__)
+    if 'cassis_extra_sha256' in release:
+        from cassis_pixel_return import read
+        info['cassis']=[]
+        for folder in sorted(results.glob('CaSSIS-*')):
+            if folder.is_symlink() or not re.fullmatch(r'CaSSIS-\d{8}-\d{6}Z-[0-9a-f]{8}',folder.name):continue
+            try:info['cassis'].append(read(root,folder))
+            except (ValueError,TypeError,KeyError,OSError,AttributeError) as err:
+                warnings.append('CaSSIS 对照不完整 '+folder.name+' '+str(err)[:125])
     names=[item['id']for item in info['batches']]
     if not names:warnings.append('尚无可读的 Windows 批次')
     elif info['latest'] not in names:warnings.append('未找到最新批次指向的记录')
@@ -100,6 +108,12 @@ def main():
             if item['fatal_log']:print('   此批次包含 fatal.log')
         if obj['launcher_errors']:print('启动日志非空，共',obj['launcher_errors'],'字节')
         for msg in obj['warnings']:print('需检查',msg)
+        for pixels in obj.get('cassis',[]):
+            print('CaSSIS 逐像元对照',pixels['id'],pixels['results'])
+        if current and current.get('terrain'):
+            print('第七轮地形与内存独立复核')
+            for key,rec in current['terrain'].items():
+                print('   ',key,rec['status'],rec['detail'])
         if current and current.get('pixels'):
             print('最新批次栅格',current['pixels'])
             if current.get('modules'):

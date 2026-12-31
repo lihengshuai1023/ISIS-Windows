@@ -42,6 +42,19 @@ def render(meta,records):
         'W- 开头的项目单独验证局部双线性插值，不替代默认算法的结果。',
         '请保留 results 文件夹，安全移除 U 盘后再切换系统。',
     ]
+    if meta.get('diagnosis'):
+        extra=meta['diagnosis']
+        result=extra['counts']
+        if any(r.get('pitch_mode')=='legacy' for r in records):
+            lines+=['','HiRISE 原始用例不设置俯仰模式，验证上游默认行为。']
+            if 'R-hijitter-default' in extra['rows']:
+                lines.append('R-hijitter-default 仅在第二次计算时设置 ISIS_HIJITTER_PITCH=rate。请同时查看独立核验。')
+        lines+=['','本轮专项独立核验，详见 diagnosis.tsv',
+                f"已记录 {len(extra['rows'])} 项，MATCH {result.get('MATCH',0)} 项，CHECK {result.get('CHECK',0)} 项。",
+                'MATCH 表示符合所列独立对照，CHECK 表示有新差异或证据不全。',
+                '原始判定单列。公开旧版 RED4 的差异与绝对测绘精度仍需单独核实。']
+        lines+=[f"    {k}    {r['primary']} / {r['control']}    {r['source']}    {r['note']}"
+                for k,r in extra['rows'].items()]
     if meta.get('precision_notes'):
         lines+=['','专项复核详见 precision.tsv，独立对照不改变原始判定。']
         lines += ['    '+k+'    '+v for k,v in meta['precision_notes'].items()]
@@ -171,6 +184,15 @@ def render(meta,records):
         for name,(linux,actual) in sorted(cpp['differences'].items()):
             lines.append(f"    {name}    Linux {linux}    本次 {actual}")
         if not cpp['differences']:lines.append('    无')
+        followups=[r for r in records if 'control_cpp' in r]
+        if followups:
+            import collections
+            states=collections.Counter(status for r in followups for status in r['control_cpp'].get('cpp',{}).values())
+            raw=sum(len(items) for r in followups for items in r.get('assertions',{}).values())
+            lines+=['','本次附加 C++ 对照，单列统计',
+                    f'记录上游失败断言 {raw} 条，附加测试返回 {sum(states.values())} 项，'
+                    f'通过 {states["PASS"]} 项，失败 {states["FAIL"]} 项，跳过 {states["SKIP"]} 项。',
+                    '完整性核对见 diagnosis.tsv。附加结果不计入上游通过数。']
     import watchdog
     for item in records:
         if item.get('id')==watchdog.GROUP and watchdog.brief(item):

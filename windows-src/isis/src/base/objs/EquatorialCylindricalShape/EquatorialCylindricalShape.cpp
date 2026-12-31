@@ -1,3 +1,5 @@
+#include "DemCrest.h"
+#include "DemRay.h"
 /** This is free and unencumbered software released into the public domain.
 The authors of ISIS do not claim copyright on the contents of this file.
 For more details about the LICENSE terms and the AUTHORS, you will
@@ -75,7 +77,7 @@ namespace Isis {
     delete m_minRadius;
     m_minRadius = NULL;
 
-    delete m_minRadius;
+    delete m_maxRadius;
     m_maxRadius = NULL;
    }
 
@@ -92,6 +94,32 @@ namespace Isis {
    */
   bool EquatorialCylindricalShape::intersectSurface(vector<double> observerBodyFixedPos,
                                                     vector<double> observerLookVectorToTarget) {
+
+    if (!IsisWin::validDemRay(observerBodyFixedPos, observerLookVectorToTarget)) {
+      setHasIntersection(false);
+      return false;
+    }
+
+    double reliefPoint[3];
+    std::optional<IsisWin::CrestGrid> grid;
+    auto exactHeight = [&](const long double *point, double fallback) {
+      if (!grid) grid.emplace(demCube());
+      return grid->height(point,fallback);
+    };
+    auto ground = [&](const double *point) {
+      double rho = std::sqrt(point[0]*point[0] + point[1]*point[1]);
+      double lon = std::atan2(point[1], point[0]) * RAD2DEG;
+      if (lon < 0.0) lon += 360.0;
+      const double lat = std::atan2(point[2], rho) * RAD2DEG;
+      return localRadius(Latitude(lat, Angle::Degrees), Longitude(lon, Angle::Degrees)).kilometers();
+    };
+    auto relief = IsisWin::reliefHit(observerBodyFixedPos, observerLookVectorToTarget,
+                    m_minRadius->kilometers(), m_maxRadius->kilometers(), demScale(), ground, reliefPoint, exactHeight);
+    if (relief.has_value()) {
+      if (*relief) surfaceIntersection()->FromNaifArray(reliefPoint);
+      setHasIntersection(*relief);
+      return *relief;
+    }
 
     // try to intersect the surface using the DemShape method
     // if this is successful, return
@@ -194,7 +222,7 @@ namespace Isis {
         return hasIntersection();
       }
 
-      double d0 = observerdist * cospsi0 - radiusDiff;
+      double d0 = std::max(0.0, observerdist * cospsi0 - radiusDiff);
       double dm = observerdist * cospsi0 + radiusDiff;
 
       // Set the properties at the first test observation point
@@ -258,7 +286,7 @@ namespace Isis {
         // this test.  Now the algorithm produces a jagged limb in phocube.  This may
         // be a function of the very low resolution of the Vesta DEM and could
         // improve in the future
-        if (dd < tolerance) {
+        if (!std::isfinite(dd) || dd < tolerance) {
           setHasIntersection(false);
           return hasIntersection();
         }
@@ -304,15 +332,12 @@ namespace Isis {
             // Calculate the fractional distance "v" to move along the look vector
             // to the intersection point. Check to see if there was a convergence
             // of the solution and the tolerance was too small to detect it.
-            double palt;
-            if ((g2len * r1 / r2 - g1len) == 0.0) {
-              setHasIntersection(true);
-              plen = pradius;
-              palt = 0.0;
-              done = true;
-            }
-            else {
-              double v = (r1 - g1len) / (g2len * r1 / r2 - g1len);
+            // A bracket with a degenerate denominator still permits
+            // bisection. Do not read an uninitialized previous radius.
+            {
+              const double denom = g2len * r1 / r2 - g1len;
+              double v = denom == 0.0 ? 0.5 : (r1 - g1len) / denom;
+              if (!(v >= 0.0 && v <= 1.0)) v = 0.5;
               pB[0] = g1[0] + v * dd * ulookB[0];
               pB[1] = g1[1] + v * dd * ulookB[1];
               pB[2] = g1[2] + v * dd * ulookB[2];
@@ -332,7 +357,7 @@ namespace Isis {
                 setHasIntersection(false);
                 return hasIntersection();
               }
-              palt = plen - pradius;
+              const double palt = plen - pradius;
 
               // The altitude relative to surface is +ve at the observation point,
               // so reset g1=p and r1=pradius
@@ -360,9 +385,6 @@ namespace Isis {
                 // We are within the tolerance, so the solution has converged
               }
               else {
-                setHasIntersection(true);
-                plen = pradius;
-                palt = 0.0;
                 done = true;
               }
             }
@@ -391,23 +413,8 @@ namespace Isis {
         dalpha = std::max(cos(g2lat * DEG2RAD), cmin) / (2.0 * demScale() * RAD2DEG);
       } // end while
 
-      SpiceDouble intersectionPoint[3];
-      SpiceBoolean found;
-
       NaifStatus::CheckErrors();
-      surfpt_c(&observerBodyFixedPos[0], &observerLookVectorToTarget[0], plen, plen, plen,
-               intersectionPoint, &found);
-      NaifStatus::CheckErrors();
-
-      surfaceIntersection()->FromNaifArray(intersectionPoint);
-
-      if (!found) {
-        setHasIntersection(false);
-        return hasIntersection();
-      }
-      else {
-        return hasIntersection();
-      }
+      surfaceIntersection()->FromNaifArray(pB);
 
     }
 

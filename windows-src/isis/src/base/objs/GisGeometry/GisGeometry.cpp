@@ -1,3 +1,4 @@
+#include "OverlayStart.h"
 /** This is free and unencumbered software released into the public domain.
 The authors of ISIS do not claim copyright on the contents of this file.
 For more details about the LICENSE terms and the AUTHORS, you will
@@ -724,6 +725,9 @@ namespace Isis {
     }
 
     GEOSGeometry *geom = GEOSIntersection(m_geom, target.geometry());
+    // GEOS 3.15 capi/geos_ts_c.cpp defines GEOSGeometry as the C++ Geometry.
+    // Both calls use the same libgeos.dll from this distribution.
+    IsisWin::restoreOverlayStart(reinterpret_cast<geos::geom::Geometry *>(geom));
     return (new GisGeometry(geom));
   }
 

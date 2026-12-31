@@ -3,6 +3,9 @@ from layout import *
 import subprocess,re
 
 source=a/'third_party'/'angles'
+trig=('sin','cos','tan','asin','acos','atan','atan2')
+rotation_math=' '.join('-Wl,--wrap='+f for f in (*trig,'hypot'))
+rotation_private='-Xlinker --exclude-symbols='+','.join('__wrap_'+f for f in (*trig,'hypot'))
 
 def build_library():
     d=build/'angles'
@@ -12,17 +15,54 @@ def build_library():
                         '-fuse-ld=lld',*args],cwd=d,check=True)
     objects=[]
     for tag,flags in (('base',[]),('fma',['-mfma','-ffp-contract=fast','-D__FP_FAST_FMA=1'])):
-        for file in ('narrow','tan','atan','atan2'):
+        for file in ('narrow','tan','atan','atan2','inverse'):
             obj=tag+'_'+file+'.o'
             objects.append(obj)
-            names=['-Dplanet_'+v+'='+tag+'_'+v for v in ('sin','cos','atan','tan','atan2')]
+            names=['-Dplanet_'+v+'='+tag+'_'+v for v in trig]
             compile(*flags,*names,'-c',source/(file+'.c'),'-o',obj)
-    compile('-shared',source/'angles.c',source/'table.c',*objects,
+    compile('-fno-builtin','-c',a/'src/rotation_math.c','-o',d/'rotation_math.o')
+    compile('-shared',source/'angles.c',source/'table.c',source/'norm.c',*objects,
             '-Wl,--no-insert-timestamp','-Wl,--gc-sections','-Wl,-s',
             '-Wl,--out-implib,'+str(build/'libisisangles.dll.a'),'-o',out/'bin/isisangles.dll')
     print('Windows angle library built for baseline x86-64 and optional FMA',flush=True)
 
 def adapt(name,text):
+    if name.endswith('/spiceinit/main.cpp'):
+        # A standalone CK reattachment is a different process from the
+        # command that generated the kernel. Use the same rotations when
+        # the caller supplies the pointing kernel explicitly. Automatic
+        # and web selections retain the normal process setting.
+        entry='  UserInterface &ui = Application::GetUserInterface();'
+        assert text.count(entry)==1
+        select='''
+  struct ScopedPointing {
+    int saved;
+    explicit ScopedPointing(bool enabled)
+        : saved(enabled ? angle_local_rotations(1) : -1) {}
+    ~ScopedPointing() {
+      if (saved >= 0) angle_local_rotations(saved);
+    }
+  } pointingScope(ui.WasEntered("CK"));'''
+        text='extern "C" __declspec(dllimport) int angle_local_rotations(int);\n'+text.replace(entry,entry+select)
+    if name.endswith(('/appjit/main.cpp','/spicefit/main.cpp','/hijitter/main.cpp',
+                      '/ringspt/main.cpp','/camstats/main.cpp','/thmbasemap1/main.cpp')):
+        # Apply before opening a camera. The preprocessing commands spawned by
+        # hijitter and thmbasemap1 must inherit the same arithmetic.
+        entry='void IsisMain(){' if name.endswith('/thmbasemap1/main.cpp') else 'void IsisMain() {'
+        assert text.count(entry)==1
+        opt='\n  angle_enable_rotations();'
+        if name.endswith(('/hijitter/main.cpp','/thmbasemap1/main.cpp')):
+            opt+='\n  qputenv("ISIS_PRECISE_ROTATIONS", "1");'
+        text='extern "C" __declspec(dllimport) void angle_enable_rotations(void);\n'+text.replace(entry,entry+opt)
+    if name.endswith('/camstats/camstats.cpp'):
+        entry='void camstats(Cube *icube, UserInterface &ui, Pvl *log) {'
+        assert text.count(entry)==1
+        guard='''
+    struct ScopedRotations {
+      int saved = angle_local_rotations(1);
+      ~ScopedRotations() { angle_local_rotations(saved); }
+    } rotationScope;'''
+        text='extern "C" __declspec(dllimport) int angle_local_rotations(int);\n'+text.replace(entry,entry+guard)
     symbols=()
     if name.endswith('SensorUtilities/src/MathUtils.cpp'):
         symbols=('sin','cos')
@@ -64,10 +104,10 @@ def baseline_test():
     assert code.count('selected = supports_fma();')==1
     update(d/'angles.c',code.replace('selected = supports_fma();','selected = 0;'))
     base=build/'angles'
-    objs=[base/('base_'+name+'.o') for name in ('narrow','tan','atan','atan2')]
-    names=['-Dfma_'+v+'=base_'+v for v in ('sin','cos','tan','atan','atan2')]
+    objs=[base/('base_'+name+'.o') for name in ('narrow','tan','atan','atan2','inverse')]
+    names=['-Dfma_'+v+'=base_'+v for v in trig]
     subprocess.run([cc,*shlex.split(basic),'-std=gnu17','-O2','-I'+str(source),*names,
-        '-fuse-ld=lld','-shared',d/'angles.c',source/'table.c',*objs,'-Wl,--no-insert-timestamp',
+        '-fuse-ld=lld','-shared',d/'angles.c',source/'table.c',source/'norm.c',*objs,'-Wl,--no-insert-timestamp',
         '-Wl,--gc-sections','-Wl,-s','-o',d/'isisangles.dll'],cwd=d,check=True)
     update(d/'check.py',"""import os,sys
 from pathlib import Path

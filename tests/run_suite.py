@@ -29,6 +29,9 @@ def environment(parent,headless=False):
     from data_environment import clear_data_aliases
     env=os.environ.copy()
     env.pop('ISIS_HIJITTER_KEEP_FIRST_PASS',None)
+    env.pop('ISIS_HIJITTER_PITCH',None)
+    env.pop('ISIS_APPJIT_RATE_FROM_HIJITTER',None)
+    env.pop('ISIS_PRECISE_ROTATIONS',None)
     clear_data_aliases(env,ROOT)
     for k in ('PYTHONPATH','PYTHONHOME','QT_PLUGIN_PATH','GDAL_DRIVER_PATH','ISIS_WIN_GUI_TEST','ISIS_WIN_GUI_CASE','ISIS_WIN_IPCE_CONTENT','ISIS_STABLE_WARP',
               'QT_QPA_PLATFORM_PLUGIN_PATH','SPICEQL_REST_URL','SPICEQL_CONFIG_DIR','SPICEQL_REST_URL_ROOT'):
@@ -167,7 +170,9 @@ def execute(c,folder,env,plan,log):
     from driver import process
     if c['kind']=='object-test':
         from class_trials import execute as class_trial
-        response=class_trial(c,ROOT,folder,env,log)
+        response=class_trial(c,ROOT,folder,env,log,
+                             date_control=c['id']=='OBJ-ProcessExportPds4' and
+                             'science_checks' in plan.get('diagnosis',{}))
         if c['id']=='OBJ-ProcessExportPds4':
             import class_dates
             measure=class_dates.analyze(ROOT,{c['id']:response})
@@ -180,7 +185,21 @@ def execute(c,folder,env,plan,log):
             explain_class(c['app'],response,host['text'],log.read_text(encoding='utf8'))
         return response
     if 'steps' in c:
+        # Test the real default with neither public nor internal overrides.
+        # The independent comparison opts in only for its own child process.
+        historical=c['app']=='hijitter' and 'pitch' in plan.get('diagnosis',{})
+        if historical and any(k in env for k in ('ISIS_HIJITTER_PITCH','ISIS_APPJIT_RATE_FROM_HIJITTER')):
+            raise ValueError('Unexpected pitch override in default workflow')
         row=process(c,folder,env,expected=c['reference'],save=log)
+        if historical:
+            row.update(pitch_mode='legacy',pitch_source='unset')
+            if c['id'] in plan['review_ids'] and row['status'] in ('PASS','REVIEW'):
+                text=(folder/'print.prt').read_text(encoding='utf8',errors='replace')
+                if any(k in text for k in ('PitchRateUnit','PitchLinearCoefficient','PitchTimeScaleSeconds')):
+                    raise ValueError('Default workflow unexpectedly used the rate correction')
+                if len(re.findall(r'^[ \t]*PITCHRATE[ \t]*=',text,re.M))!=1:
+                    raise ValueError('Missing PITCHRATE from the default workflow')
+                row['pitch_log']='original'
         from field_checks import evaluate as measure_fields
         measure_fields(plan,row,folder)
         if c['id'] in plan.get('message_cases',[]) and log.is_file():
@@ -386,13 +405,29 @@ def main():
                                         precision_review.capture(ROOT,folder,env,plan,result)
                                     except Exception as exc:
                                         result['precision_error']=type(exc).__name__+' '+str(exc)[:500]
+                                    if plan.get('diagnosis'):
+                                        try:
+                                            import diagnostic_probes
+                                            diagnostic_probes.capture(ROOT,folder,env,plan,result)
+                                            if 'science_checks' in plan['diagnosis'] and c['kind']=='upstream-cpp':
+                                                import science_review
+                                                science_review.capture(ROOT,folder,env,plan,result,logs,c['timeout'])
+                                        except Exception as exc:
+                                            result['diagnosis_error']=type(exc).__name__+' '+str(exc)[:500]
+                                if 'terrain_controls' in plan:
+                                    import terrain_review
+                                    if c['id'] in terrain_review.IDS:
+                                        try:
+                                            terrain_review.capture(ROOT,folder,env,plan,result,logs,c.get('timeout',1800))
+                                        except Exception as exc:
+                                            result['terrain_error']=type(exc).__name__+' '+str(exc)[:300]
                             finally:
                                 if opt.keep_work:
                                     src=cpp_lane.files.base if c['kind']=='upstream-cpp' and hasattr(cpp_lane,'files') else folder
                                     shutil.copytree(src,dest/'artifacts'/c['id'])
                             if logfile.is_file() and (opt.keep_logs or result['status']!='PASS' or
                                     c['kind'] in ('window','network','loopback','integration') or
-                                    c['id']=='CPP-FunctionalTestsRingscam2map'):
+                                    c['id'] in ('CPP-FunctionalTestsRingscam2map','OBJ-ApolloMetricCamera')):
                                 shutil.copyfile(logfile,logs/logfile.name)
                 except Exception as exc:
                     report=traceback.format_exc()
@@ -481,14 +516,29 @@ def main():
             if notes:
                 meta['precision_notes']=notes
                 (dest/'precision.tsv').write_bytes(sheet)
+                if plan.get('diagnosis'):
+                    from diagnosis import evaluate
+                    extra,sheet=evaluate(plan,records)
+                    meta['diagnosis']=extra
+                    (dest/'diagnosis.tsv').write_bytes(sheet)
+                    print('Independent controls',extra['counts'],'| See diagnosis.tsv',flush=True)
         writejson(dest/'run.json',meta)
+        if 'terrain_controls' in plan:
+            import terrain_review
+            extra=terrain_review.save(ROOT,plan,items,records,dest)
+            if extra:
+                meta['terrain']=extra
+                writejson(dest/'run.json',meta)
+                print('Terrain and memory controls',extra,'| See terrain.tsv',flush=True)
         writejson(dest/'summary.json',{k:v for k,v in meta.items() if k!='tests'})
         from run_report import write as write_summary
         write_summary(dest,meta,records)
         print('Raster checks',meta['pixels'],flush=True)
         print('FINISHED',len(records),'/',len(items),dict(counts),flush=True)
         print('Results saved to',dest,flush=True)
-        return int(any(x['status'] in ('FAIL','REVIEW') for x in records))
+        return int(any(x['status'] in ('FAIL','REVIEW') for x in records) or
+                   bool(meta.get('terrain',{}).get('CHECK',0)) or
+                   bool(meta.get('diagnosis',{}).get('counts',{}).get('CHECK',0)))
     except BaseException:
         (dest/'fatal.log').write_text(traceback.format_exc(),encoding='utf8')
         raise

@@ -1,4 +1,16 @@
-# Windows 实机复测与首轮归档
+# Windows 实机复测与历史归档
+
+## 第六轮精度专项
+
+双击 U 盘根目录的 Run-Precision.cmd，完成第五轮的 14 项复核和 4 项回归。HiRISE 先验证不设置覆盖项的上游默认模式，再仅在第二次计算中启用俯仰率修正，无须联网或切换环境。请接通电源，保持 U 盘连接，等待 FINISHED 18 / 18。保留所有结果，安全弹出后切回 Linux。新结果在 ISIS-Full-Test/results 的独立批次下。
+
+先查看 report-zh.txt，再把 diagnosis.tsv 的独立判定与 precision.tsv 的历史对照并排检查。原有用例仍可能显示 REVIEW。核验标准和适用范围见 [14 项逐项说明](DIAGNOSIS-14.md)。本机预检记录与 Windows 实机结果分开保存。
+
+回盘从 Linux 留存的第六轮交付目录使用 save_return.py 保存原始记录并核对版本、清单、逐条摘要和两个 HiRISE 模型。使用 compare_precision.py 比较第五轮实机、第六轮本机及新实机结果。读盘时只使用本地脚本和本地基准。
+
+## 第五轮精度专项
+
+从 U 盘根目录双击 Run-Precision.cmd，只运行 18 项，无须外网。详细内容见 PRECISION-18.md。完整日志保存在 ISIS-Full-Test/results 的独立批次中。旧批次保留于 Previous-Results 开头的目录和 Linux 本地备份。请等到 FINISHED 18 / 18，关闭窗口并安全弹出。下列记录用于回顾先前版本。
 
 ## 第二轮测试
 

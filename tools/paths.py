@@ -105,6 +105,12 @@ def adapt(name,f,s,block):
     if f=='FileName.cpp':
         s=s.replace('*m_originalFileNameString = originalStr;', '*m_originalFileNameString = QDir::fromNativeSeparators(originalStr);')
         s=s.replace('*m_expandedFileNameString = expandedStr;', '*m_expandedFileNameString = QDir::fromNativeSeparators(expandedStr);')
+        # Match FileName::attributes(). A '+' in a directory (including
+        # an expanded HOME) belongs to the path. Only the final component
+        # may carry cube attributes, for example image.cub+1,3.
+        pos='int attributesPos = result.indexOf("+");'
+        assert s.count(pos)==2
+        s=s.replace(pos,'''const auto attributesPos = result.indexOf('+', result.lastIndexOf('/') + 1);''')
         s=block(s,'            char *val;', '\n          }','            varValue = qEnvironmentVariable(varName.toUtf8().constData());')
     if f in ('Pvl.cpp','Blob.cpp','Cube.cpp'):
         s='#include <filesystem>\n'+s

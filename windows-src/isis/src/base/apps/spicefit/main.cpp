@@ -1,3 +1,4 @@
+extern "C" __declspec(dllimport) void angle_enable_rotations(void);
 #include "Isis.h"
 #include "Cube.h"
 #include "Table.h"
@@ -9,6 +10,7 @@ using namespace std;
 using namespace Isis;
 
 void IsisMain() {
+  angle_enable_rotations();
   UserInterface &ui = Application::GetUserInterface();
   try {
     // Open the cube

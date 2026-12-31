@@ -166,17 +166,22 @@ def run_group(exe,workspace,env,db,group,tests,log,timeout=1800,*,disabled_diagn
     if set(rows_by_id)!=set(tests):raise ValueError('Wrong test inventory in '+group)
     status={}
     issues={}
+    assertions={}
     for key,v in rows_by_id.items():
         state=v.get('result')
         if v.get('failures'):
             status[key]='FAIL'
-            issues[key]=v['failures'][0]['failure'][:900]
+            # Keep every assertion, in order. The short description is only
+            # for the console and the backwards-compatible report column.
+            assertions[key]=[entry['failure'] for entry in v['failures']]
+            issues[key]=assertions[key][0][:900]
         elif state in ('SKIPPED','SUPPRESSED') or v['status']=='NOTRUN':
             status[key]='DISABLED' if 'DISABLED_' in key else 'SKIP'
             if v.get('skipped'):issues[key]=str(v['skipped'])[:420]
         elif state=='COMPLETED' and v['status']=='RUN':status[key]='PASS'
         else:raise ValueError('Unexpected test state '+str(state))
     result.update(checks=len(status),cpp=status,issues=issues)
+    if assertions:result['assertions']=assertions
     failed=sum(s=='FAIL' for s in status.values())
     skipped=sum(s=='SKIP' for s in status.values())
     if bool(failed)!=bool(rc['exit']):raise ValueError('Inconsistent process result')

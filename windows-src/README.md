@@ -1,8 +1,8 @@
 # ISIS Windows · 可编辑的 C++ 源码
 
-[367 个应用入口](APPLICATIONS.md) · [首次适配清单](PORT-CHANGES.md) · [编译说明](../BUILD.md)
+[367 个应用入口](APPLICATIONS.md) · [本版适配清单](PORT-CHANGES.md) · [编译说明](../BUILD.md)
 
-这里是 Preview 1 的 ISIS 与 SensorUtilities 运行时源码输入：1,482 个 .cpp、1,178 个头文件。首次导入与原 Windows 构建的 stage 逐字节一致。不是整个上游开发仓库，也不是从 EXE 反编译得到的代码。
+这里是 Preview 2 的 ISIS 与 SensorUtilities 运行时源码输入，共 1,482 个 .cpp 文件和 1,178 个头文件。它们与第七轮构建目录的源码逐字节一致。[本版验证记录](../docs/PREVIEW-2.md)列出实测结果与适用范围。
 
 - [isis/src](isis/src/)：按模块分类；apps 是命令入口和实现，objs 是共用类。以 [spiceinit](isis/src/base/apps/spiceinit/) 为例，main.cpp 负责启动，spiceinit.cpp 包含主要逻辑。
 - [SensorUtilities](SensorUtilities/)：传感器工具库。额外的 Windows 兼容代码在 [../src](../src/)。
@@ -10,7 +10,7 @@
 
 ## 修改与构建
 
-从仓库根目录运行，假设开发附件位于相邻的 Developer-Assets 目录。先参考 [BUILD.md](../BUILD.md) 检查环境及哈希。
+从仓库根目录运行，使用 Preview 2 的开发附件，放在相邻的 Developer-Assets 目录。先参考 [BUILD.md](../BUILD.md) 检查环境及哈希。
 
 ```bash
 export ISIS_PORT_BUILD="$HOME/isis-win64-edited"

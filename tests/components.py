@@ -27,6 +27,60 @@ def supervisor_check():
     require(r['exit']==0 and r['text'].strip()=='42','Could not run a subsequent command')
     return {'timeout_detected':True,'next_command':42}
 
+def rotations(lib):
+    # This runs in the private CHECK-angles process. Verify that ordinary
+    # commands can use the CRT and that switching affects every hooked call.
+    names=('sin','cos','tan','asin','acos','atan','atan2','hypot')
+    direct={}
+    dispatch={}
+    runtime=ctypes.CDLL('ucrtbase.dll')
+    require(not lib.angle_precise_rotations(),'Unexpected rotation override in ordinary process')
+    for name in names:
+        native=getattr(runtime,name)
+        direct[name]=getattr(lib,'angle_'+name)
+        dispatch[name]=getattr(lib,'angle_rotation_'+name)
+        n=2 if name in ('atan2','hypot') else 1
+        for f in (native,direct[name],dispatch[name]):
+            f.argtypes=[ctypes.c_double]*n
+            f.restype=ctypes.c_double
+        for x in (-1.,-0.25,-0.,0.,0.75,1.):
+            args=[x,-1.25][:n]
+            require(dispatch[name](*args).hex()==native(*args).hex(),'CRT dispatch '+name)
+    import threading
+    lib.angle_local_rotations.argtypes=[ctypes.c_int]
+    state=[]
+    def thread_scope():
+        state.extend([lib.angle_precise_rotations(),lib.angle_local_rotations(1),
+                      lib.angle_precise_rotations(),lib.angle_local_rotations(0)])
+    require(lib.angle_local_rotations(1)==0 and lib.angle_local_rotations(1)==1,'Local rotation state')
+    t=threading.Thread(target=thread_scope)
+    t.start()
+    t.join()
+    require(state==[0,0,1,1] and lib.angle_precise_rotations()==1 and lib.angle_local_rotations(0)==1
+            and not lib.angle_precise_rotations(),'Rotation state crossed a thread boundary')
+    lib.angle_enable_rotations.restype=None
+    lib.angle_enable_rotations()
+    require(lib.angle_precise_rotations()==1,'Failed to enable rotation arithmetic')
+    for name in names:
+        f=dispatch[name]
+        for x in (-0.97,-0.,0.,0.423):
+            args=[x,-0.46][:len(f.argtypes)]
+            require(f(*args).hex()==direct[name](*args).hex(),'Rotation dispatch '+name)
+    require(dispatch['asin'](-0.).hex()==(-0.).hex() and dispatch['hypot'](-0.,-0.).hex()==0.0.hex(),
+            'Unexpected sign of zero')
+    require(math.isnan(dispatch['acos'](1.5)) and math.isnan(dispatch['asin'](-2.)) and
+            math.isinf(dispatch['hypot'](math.inf,3.)),'Invalid out-of-domain behaviour')
+    rows=json.loads((root/'tests/rotation-reference.json').read_bytes())['records']
+    require(len(rows)==10550,'Incomplete rotation reference')
+    steps={}
+    for name,*row in rows:
+        *args,expected=map(float.fromhex,row)
+        value=dispatch[name](*args)
+        require(math.isfinite(value) and math.nextafter(expected,-math.inf)<=value<=math.nextafter(expected,math.inf),
+                f'Rotation error at {name}{args}, got {value.hex()} expected {expected.hex()}')
+        steps[name]=steps.get(name,0)+int(value!=expected)
+    return dict(values=len(rows),one_step=steps,ordinary=True,enabled=True)
+
 def angles():
     lib=ctypes.CDLL(str(bin/'isisangles.dll'))
     functions=[]
@@ -50,7 +104,8 @@ def angles():
                 errors+=1
                 require(math.isfinite(actual) and math.nextafter(want,-math.inf)<=actual<=math.nextafter(want,math.inf),
                         'Angle exceeds one adjacent binary64 step at '+str(x))
-    return {'values':5*len(records),'one_step':errors,'fma':bool(lib.angle_fma()),'signed_zero':True}
+    return {'values':5*len(records),'one_step':errors,'fma':bool(lib.angle_fma()),'signed_zero':True,
+            'rotations':rotations(lib)}
 
 def plugins():
     lib=ctypes.CDLL(str(bin/'isis.dll'))

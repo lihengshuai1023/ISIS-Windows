@@ -100,7 +100,7 @@ def populate(dest):
     link='-municode -Wl,--no-insert-timestamp -Wl,--stack,33554432 -Wl,--gc-sections -Wl,-s'
     # MSYS2 GCC includes default-manifest.o automatically for EXE links.
     item(build/'support'/'manifest.o','ucrt64/lib/default-manifest.o')
-    link+=' lib/win_main.o lib/window_probe.o -Llib -lisis -lQt6Widgets -lQt6Gui -lQt6Core -lQt6Core5Compat -lQt6Xml -lQt6Network -lcsm -lcspice -lxerces-c -lwinpthread'
+    link+=' lib/win_main.o lib/window_probe.o -Llib -lisis -lQt6Widgets -lQt6Gui -lQt6Core -lQt6Core5Compat -lQt6Xml -lQt6Network -lcsm -lcspice -lisisangles -lxerces-c -lwinpthread'
     update(dest/'compile.rsp','\n'.join(flags.split())+'\n')
     update(dest/'link.rsp','\n'.join(link.split())+'\n')
     from sdk_apps import stage as add_commands

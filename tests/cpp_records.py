@@ -35,6 +35,15 @@ def verify(case,result):
     if result['exit']!=int(bool(counts['FAIL'])):raise ValueError('Upstream process status mismatch')
     if not set(result['issues']).issubset(ids):raise ValueError('Unknown upstream issue')
     if any(k not in result['issues'] for k,v in reported.items() if v=='FAIL'):raise ValueError('Missing assertion failure')
+    if 'assertions' in result:
+        failures=result['assertions']
+        if set(failures)!={k for k,state in reported.items() if state=='FAIL'}:
+            raise ValueError('Assertion inventory differs from failed tests')
+        for name,entries in failures.items():
+            if (not isinstance(entries,list) or not entries or
+                not all(isinstance(v,str) and v for v in entries) or
+                entries[0][:900]!=result['issues'][name]):
+                raise ValueError('Missing or inconsistent assertion text')
     if result['status']!=('PASS' if counts['PASS']==len(ids) else 'REVIEW'):
         raise ValueError('Unexpected C++ group verdict')
 

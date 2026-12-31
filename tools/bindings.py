@@ -30,6 +30,7 @@ for mod,folder,interface,incl,flags in [
 pyopts=f'-I{ucrt}/include/{pyver} -DPY_SSIZE_T_CLEAN -DPyString_FromString=PyUnicode_FromString -DPyInt_FromLong=PyLong_FromLong -DPyInt_AsLong=PyLong_AsLong'
 opts=(build/'missionopts.txt').read_text().strip()
 baseopts=(build/'opts.txt').read_text().strip()
+from angles import rotation_math,rotation_private
 n=[f'''builddir = build/log/bindings
 rule bind
   command = {cpp} {pyopts} $flags -MMD -MF $out.d -c $in -o $out
@@ -47,8 +48,8 @@ build build/bind/astroset.o: bind build/gen/astroset_wrap.cxx
   flags = {baseopts}
 build build/bind/isiscore.o: bind build/gen/isiscore_wrap.cxx
   flags = {baseopts}
-build install/bin/libcspice.dll: so build/libcspice.a
-  libs = -Wl,--whole-archive build/libcspice.a -Wl,--no-whole-archive -Wl,--out-implib,build/libcspice.dll.a -Wl,--export-all-symbols
+build install/bin/libcspice.dll: so build/angles/rotation_math.o | build/libcspice.a build/libisisangles.dll.a
+  libs = {rotation_math} {rotation_private} -Wl,--whole-archive build/libcspice.a -Wl,--no-whole-archive build/libisisangles.dll.a -Wl,--out-implib,build/libcspice.dll.a -Wl,--export-all-symbols
 build install/lib/{pyver}/site-packages/pyspiceql/_pyspiceql.pyd: so build/bind/pyspiceql.o build/libspiceql.a | install/bin/libcspice.dll
   libs = build/libale.a build/libcspice.dll.a -lhdf5 -lhdf5_cpp -lpython3.14 -lcurl -lfmt -lspdlog -lws2_32 -lwinpthread
 build install/lib/{pyver}/site-packages/astroset/_astroset.pyd: so build/bind/astroset.o build/libisis.dll.a

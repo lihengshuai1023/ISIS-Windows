@@ -241,7 +241,8 @@ namespace Isis {
         gp->findKeyword("SpacecraftPosition").addComment("Spacecraft Information");
 
         // if IsValid
-        const double spacecraftAzi = camera()->SpacecraftAzimuth();
+        const bool onImageRay = camera()->SetImage(camera()->Sample(), camera()->Line());
+        const double spacecraftAzi = onImageRay ? camera()->SpacecraftAzimuth() : Isis::Null;
         if (Isis::IsValidPixel(spacecraftAzi)) {
           gp->findKeyword("SpacecraftAzimuth").setValue(toString(spacecraftAzi));
         }
@@ -269,7 +270,7 @@ namespace Isis {
         gp->findKeyword("SunPosition").addValue(toString(sB[2]), "km");
         gp->findKeyword("SunPosition").addComment("Sun Information");
         
-        const double sunAzi = camera()->SunAzimuth();
+        const double sunAzi = onImageRay ? camera()->SunAzimuth() : Isis::Null;
         if (Isis::IsValidPixel(sunAzi)) {
           gp->findKeyword("SubSolarAzimuth").setValue(toString(sunAzi));
         }

@@ -1,4 +1,5 @@
 extern "C" __declspec(dllimport) double angle_atan2(double,double);
+#include "DemRay.h"
 /** This is free and unencumbered software released into the public domain.
 The authors of ISIS do not claim copyright on the contents of this file.
 For more details about the LICENSE terms and the AUTHORS, you will
@@ -148,6 +149,10 @@ namespace Isis {
     // Initialize the return value
     success = false;
     
+    if (!std::isfinite(t)) {
+      setHasIntersection(false);
+      return -1;
+    }
     // Compute the position along the ray
     for (size_t i = 0; i < 3; i++)
       intersectionPoint[i] = observerPos[i] + t * lookDirection[i];
@@ -156,6 +161,10 @@ namespace Isis {
                                 intersectionPoint[1]*intersectionPoint[1] +
                                 intersectionPoint[2]*intersectionPoint[2]);
      
+    if (!std::isfinite(pointRadiusKm) || pointRadiusKm == 0.0) {
+      setHasIntersection(false);
+      return -1;
+    }
     // The lat/lon calculations are done here by hand for speed & efficiency.
     // With doing it in the SurfacePoint class using p_surfacePoint, there
     // is a 24% slowdown (which is significant in this very tightly looped call).
@@ -172,7 +181,7 @@ namespace Isis {
     Distance surfaceRadiusKm = localRadius(Latitude(latDD, Angle::Degrees),
                                            Longitude(lonDD, Angle::Degrees));
     
-    if (Isis::IsSpecial(surfaceRadiusKm.kilometers())) {
+    if (!std::isfinite(surfaceRadiusKm.kilometers()) || surfaceRadiusKm.kilometers() <= 0.0) {
       setHasIntersection(false);
       success = false;
       return -1; // return something
@@ -200,6 +209,11 @@ namespace Isis {
    */
   bool DemShape::intersectSurface(vector<double> observerPos,
                                   vector<double> lookDirection) {
+
+    if (!IsisWin::validDemRay(observerPos, lookDirection)) {
+      setHasIntersection(false);
+      return false;
+    }
 
     // Find norm of observerPos
     double positionNormKm = 0.0;
@@ -294,7 +308,9 @@ namespace Isis {
     for (int i = 1; i <= 15; i++) {
       
       // Convert to meters and compare with tolerance
-      if (std::abs(f1) * 1000.0 < tol) {
+      // A seed just above the surface can be below the height
+      // tolerance for a grazing ray that never actually hits the terrain.
+      if ((t0 != 0.0 || i > 1 || f1 == 0.0) && std::abs(f1) * 1000.0 < tol) {
         
         // Recompute tolerance at updated surface point and recheck
         surfaceIntersection()->FromNaifArray(intersectionPoint);
@@ -309,7 +325,7 @@ namespace Isis {
       
       // If the function values are large but are equal, there is nothing we can
       // do
-      if (f1 == f0 && std::abs(f1) * 1000.0 >= tol) {
+      if (f1 == f0) {
         converged = false;
         break;
       }
@@ -330,9 +346,12 @@ namespace Isis {
       t1 = t2; f1 = f2;
     }
     
-    // The intersection point must be ahead of the observer
-    if (t0 < 0.0)
-      converged = false;
+    // t0 is the previous iterate. The point stored by the last call to
+    // calcDemErrUpdateIntersection belongs to t1, including on convergence.
+    // A negative root is behind the observer. During the solve we set the
+    // flag to compute resolution, so also clear it on a failed iteration.
+    converged = converged && std::isfinite(t1) && t1 >= 0.0;
+    setHasIntersection(converged);
 
     NaifStatus::CheckErrors();
     

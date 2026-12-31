@@ -6,6 +6,36 @@ from pathlib import Path
 JITTER=('R-hijitter-default','T-hijitter-withCrop','W-T-hijitter-withCrop')
 CAMERAS={'CPP-ClipperPushBroomCameraTests':('Nac','Wac'),'OBJ-DawnVirCamera':('Vir',)}
 
+def encode(z):
+    return int(math.copysign(math.floor(abs(z)+0.5),z))
+
+def check_spots(control,key,name,value):
+    """Check the old sites independently of whether any new differences exist."""
+    expected=control['stable'][key][name]
+    start=expected['first_line']-1
+    sites=control['prior_spots'][name]
+    seen=set()
+    matches=traced=0
+    for pt in value['prior']:
+        xy=(pt['sample'],pt['line']+start)
+        if xy in seen:raise ValueError('Duplicate historical site')
+        seen.add(xy)
+        a,b=pt['integer_codes']
+        if not all(type(code) is int and -32768<=code<=32767 for code in (a,b)):
+            raise ValueError('Bad signed word')
+        matches+=int(a==b)
+        for side,code in [('linux',a),('windows',b)]:
+            v=pt[side]
+            # The trace is intentionally sparse. A future shift outside its
+            # window is reported as missing, never inferred from a neighbour.
+            if v is None and side=='windows':continue
+            if len(v)!=4 or not all(map(math.isfinite,v)) or encode(v[3])!=code:
+                raise ValueError('Rounding inconsistent with sampled raster')
+        traced+=int(pt['windows'] is not None)
+    if len(sites)!=len(seen) or set(map(tuple,sites))!=seen:raise ValueError('Wrong historical sites')
+    if len(seen)-matches>value['over']:raise ValueError('Uncounted pixel difference')
+    return matches,traced
+
 def closure(kit,work,env,control,camera):
     """Forward and inverse the exact same points and latitude pairs as the Linux run."""
     from driver import run_process
@@ -49,6 +79,34 @@ def camera_summary(ref,forward,inverse):
                 linux_closure=maximum(ref['ground'][:-2],ref['points'],0),
                 anchor_shift=maximum(inverse[-2:-1],inverse[-1:],0))
 
+def probe(kit,folder,env,control,task):
+    from driver import run_process
+    program=kit/'tests/precision-probe.exe'
+    if filehash(program)!=control['optics']['native']:raise ValueError('Different diagnostic program')
+    r=run_process([str(program),task],folder,env,150)
+    if r['exit']:raise ValueError(f"Probe {task} exited with {r['exit']} "+r['text'][-250:])
+    return r['text'].strip()
+
+def ray_measurement(ref,rows):
+    baseline=ref['rows']
+    if not rows or len(rows)!=len(baseline):raise ValueError('Wrong number of camera points')
+    for row,b in zip(rows,baseline,strict=True):
+        if len(row)!=6 or row[:2]!=b[:2] or not all(map(math.isfinite,row)):
+            raise ValueError('Unexpected camera point')
+    def error(i):
+        return max(abs(r[j]-b[j]) for r,b in zip(rows,baseline,strict=True) for j in (i,i+1))
+    return dict(rows=rows,angle_deg=error(2),inverse_pixels=error(4),
+                closure=max(abs(r[i+4]-r[i])for r in rows for i in (0,1)))
+
+def rays(kit,folder,env,control,cam):
+    ref=control['optics']['cameras'][cam]
+    if filehash(folder/'frame.cub')!=ref['sha256']:raise ValueError('Changed probe input')
+    with (folder/'measure.txt').open('x',encoding='ascii',newline='\n')as f:
+        for x,y in control['cameras'][cam]['points']:f.write(f'{x} {y}\n')
+    probe(kit,folder,env,control,'camera')
+    rows=[list(map(float,r.split())) for r in (folder/'measure.out').read_text(encoding='ascii').splitlines()]
+    return ray_measurement(ref,rows)
+
 def stable_images(kit,work,control,row):
     """Check every native integer code against an independent area-weight calculation.
     Match the trace only by output coordinates, never by image content.
@@ -80,6 +138,10 @@ def stable_images(kit,work,control,row):
         wh=index(raw.read_bytes()) if raw.is_file()else {}
         maximum=special=over=boundary=0
         sample=[]
+        prior=[]
+        # These are locations only. The producer has already finished, and
+        # both integer values are taken from the rasters being streamed.
+        spots=control.get('prior_spots',{}).get(name,[])
         digest=hashlib.sha256()
         measured=hashlib.sha256()
         source=kit/'validation/pixels' if start else data
@@ -90,6 +152,14 @@ def stable_images(kit,work,control,row):
                 digest.update(ref)
                 measured.update(arr.tobytes())
                 other=np.frombuffer(ref,dtype='<i2').reshape(arr.shape)
+                for col,full_line in spots:
+                    index_y=full_line-start-line-1
+                    if not 0<=index_y<len(arr):continue
+                    if not 1<=col<=width:raise ValueError('Historical column out of range')
+                    loc=(col,full_line)
+                    codes=[int(v[index_y,col-1]) for v in (other,arr)]
+                    prior.append(dict(sample=col,line=full_line-start,linux=lh[loc],
+                                      windows=wh.get(loc),integer_codes=codes))
                 yy,xx=np.nonzero(other!=arr)
                 if not len(xx):continue
                 x=arr[yy,xx].astype('int32')
@@ -103,7 +173,6 @@ def stable_images(kit,work,control,row):
                     w=wh.get((col,at+start))
                     l=lh.get((col,at+start))
                     if not w or not l:continue
-                    def encode(z):return int(math.copysign(math.floor(abs(z)+0.5),z))
                     if (encode(w[3])==x[j] and encode(l[3])==y[j] and
                         abs(w[3]-l[3])<0.004 and min(x[j],y[j])>=-32752):
                         boundary+=1
@@ -114,6 +183,9 @@ def stable_images(kit,work,control,row):
         result[name]=dict(over=over,special=special,max_code=maximum,boundary=boundary,
                           near_half=len(wh),positions=sample,reference=reference['sha256'],
                           measured=original['sha256'])
+        if 'prior_spots' in control:
+            result[name]['prior']=prior
+            check_spots(control,key,name,result[name])
     return result
 
 def capture(kit,work,env,plan,row):
@@ -122,6 +194,11 @@ def capture(kit,work,env,plan,row):
     ctrl=plan['precision']
     if key in CAMERAS:
         row['inverse_camera']={cam:closure(kit,work,env,ctrl,cam)for cam in CAMERAS[key]}
+        if 'optics' in ctrl:
+            row['native_camera']={cam:rays(kit,work/('inverse-'+cam),env,ctrl,cam)for cam in CAMERAS[key]}
+    if key=='OBJ-DatabaseFactory' and 'optics' in ctrl:
+        row['driver_probe']=probe(kit,work,env,ctrl,'driver')
+        if row['driver_probe']!='QMYSQL VALID CLOSED REMOVED':raise ValueError('Qt driver lifecycle not verified')
     if key in JITTER:
         row['stable_images']=stable_images(kit,work,ctrl,row)
 
@@ -132,19 +209,38 @@ def explain(plan,row):
     d=row.get('details',{})
     if row.get('precision_error'):return '诊断异常，见逐条日志'
     if row['status'] not in ('PASS','REVIEW'):return '未完成'
+    if 'science_checks' in plan.get('diagnosis',{}):
+        if key=='OBJ-ProcessExportPds4':
+            from class_dates import replay
+            from inventory import inventory
+            case=next(c for c in inventory(plan) if c['id']==key)
+            return replay(plan['diagnosis']['science_checks']['pds4'],case,row)
+        if key=='CPP-UnitTestImagePolygon':
+            from science_review import assess
+            from inventory import inventory
+            case=next(c for c in inventory(plan) if c['id']==key)
+            return assess(plan,case,row)+'。保留上游轮廓，另测可见地表首个交点'
     if key in JITTER:
         measured=row['stable_images']
         if set(measured)!=set(ctrl['strips']):raise ValueError('Missing CCD')
+        matches=traced=total=0
         for name,v in measured.items():
             if v['reference']!=ctrl['stable'][key][name]['sha256'] or v['measured']!=row['pixels'][name]['sha256']:
                 raise ValueError('Mismatch between measurements')
             if not (0<=v['boundary']<=v['over']<=row['pixels'][name]['samples']):
                 raise ValueError('Invalid difference count')
+            if (v['over']==0)!=(v['reference']==v['measured']):raise ValueError('Pixel count contradicts raster digest')
+            if 'prior_spots' in ctrl:
+                m,t=check_spots(ctrl,key,name,v)
+                matches+=m
+                traced+=t
+                total+=len(v['prior'])
         delta=sum(v['over'] for v in measured.values())
         edge=sum(v['boundary'] for v in measured.values())
         peak=max(v['max_code']for v in measured.values())
         special=sum(v['special']for v in measured.values())
-        return f'局部插值 Linux 对照相差 {delta} 个整数像元，最大差 {peak} 级，特殊值差 {special} 个。已复核跨半整数边界 {edge} 个。'
+        historical=f'上轮差异位置编码一致 {matches}/{total}，量化前记录齐全 {traced}/{total}。' if total else ''
+        return f'局部插值 Linux 对照相差 {delta} 个整数像元，最大差 {peak} 级，特殊值差 {special} 个。已复核跨半整数边界 {edge} 个。'+historical
     if key in CAMERAS:
         probes=row['inverse_camera']
         lines=[]
@@ -152,7 +248,13 @@ def explain(plan,row):
             sample=probes[cam]
             if sample!=camera_summary(ctrl['cameras'][cam],sample['image'],sample['ground']):
                 raise ValueError('Camera round trip inconsistent')
-            lines.append(f"{cam} 反算与 Linux 最大差 {sample['inverse_pixels']:.5g} 像素，往返最大差 {sample['closure']:.5g} 像素")
+            line=f"{cam} CSV 反算与 Linux 最大差 {sample['inverse_pixels']:.5g} 像素，往返最大差 {sample['closure']:.5g} 像素"
+            if 'optics' in ctrl:
+                raw=row['native_camera'][cam]
+                if raw!=ray_measurement(ctrl['optics']['cameras'][cam],raw['rows']):
+                    raise ValueError('Native camera measurement inconsistent')
+                line+=f"，直接调用与 Linux 最大差 {raw['angle_deg']:.5g} 度、{raw['inverse_pixels']:.5g} 像素"
+            lines.append(line)
         return '。'.join(lines)
     if 'dem_pair' in row:
         second=row['dem_pair']
@@ -173,12 +275,20 @@ def explain(plan,row):
     if key.startswith('T-thmbasemap1-'):
         values=plan['themis_radii']['workflows'][key]['two_pass']['values']
         diff=max(abs(a-b)for a,b in zip(values,row['diagnostic_values'],strict=True))
-        return f'半径标准差相对独立两遍计算最大差 {diff:.7g} 米'
+        note=f'半径标准差相对独立两遍计算最大差 {diff:.7g} 米'
+        if 'corrected_radii' in ctrl:
+            fixed=ctrl['corrected_radii']['cases'][key]['values']
+            change=max(abs(a-b)for a,b in zip(fixed,row['diagnostic_values'],strict=True))
+            note+=f'，采用修正地形的两遍对照最大差 {change:.7g} 米'
+        return note
     if row['status']=='PASS':return '原断言通过'
     if key=='CPP-FunctionalTestsCamstats':
         text=next(iter(row['issues'].values()))
         value=float(re.search(r'LocalRadiusStandardDeviation"\) evaluates to ([-+.0-9eE]+)',text)[1])
-        return f"标准差与 Linux 逐点精确求和相差 {abs(value-ctrl['radius']['exact']):.7g} 米"
+        note=f"标准差与 Linux 逐点精确求和相差 {abs(value-ctrl['radius']['exact']):.7g} 米"
+        if 'corrected_radii' in ctrl:
+            note+=f"，采用修正地形的精确对照相差 {abs(value-ctrl['corrected_radii']['stream']['exact']):.7g} 米"
+        return note
     if key=='CPP-FunctionalTestsShadow':
         msg=row['issues']['DemCube.FunctionalTestShadowTime']
         count=int(re.search(r'evaluates to (\d+),',msg)[1])
@@ -190,6 +300,9 @@ def explain(plan,row):
         shape=d['wkb']
         return f"仅环起点变化 {shape['cyclic_only']} 项，其他差异 {shape['others']} 项，字节相同顶点 {shape['identical_ordered_vertices']} 个"
     if key=='OBJ-DatabaseFactory' and d.get('extra_driver')=='mysql':
+        if 'optics' in ctrl:
+            if row['driver_probe']!='QMYSQL VALID CLOSED REMOVED':raise ValueError('Driver diagnostic missing')
+            return '仅多出 MySQL 驱动。已在本地创建并移除有效的 QMYSQL 实例，全程未打开数据库连接'
         return 'Windows 额外提供 MySQL 驱动，未连接外部数据库'
     return '请检查原始日志'
 

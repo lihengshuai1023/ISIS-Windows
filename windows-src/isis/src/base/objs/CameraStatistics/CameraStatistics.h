@@ -30,9 +30,20 @@ namespace Isis {
 #ifdef ISIS_RADIUS_TWO_PASS
         m_radii.push_back(radius);
 #else
-        const long double delta = radius - m_mean;
+        // Keep the running mean close to zero. Updating a 3,400,000 m mean
+        // loses small increments, even with the x86 extended accumulator.
+        if (n == 1) {
+          m_origin = radius;
+          m_mean = m_m2 = m_lost = 0.0L;
+          return;
+        }
+        const long double x = static_cast<long double>(radius) - m_origin;
+        const long double delta = x - m_mean;
         m_mean += delta / n;
-        m_m2 += delta * (radius - m_mean);
+        const long double term = delta * (x - m_mean) - m_lost;
+        const long double next = m_m2 + term;
+        m_lost = (next - m_m2) - term;
+        m_m2 = next;
 #endif
       }
       double Variance() const {
@@ -58,8 +69,10 @@ namespace Isis {
 #ifdef ISIS_RADIUS_TWO_PASS
       std::vector<double> m_radii;
 #else
+      double m_origin = 0.0;
       long double m_mean = 0.0L;
       long double m_m2 = 0.0L;
+      long double m_lost = 0.0L;
 #endif
   };
 

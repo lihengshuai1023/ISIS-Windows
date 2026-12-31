@@ -1,5 +1,7 @@
 # ISIS 的 Windows x64 原生移植说明
 
+> 本文以 Preview 1 为例。查看[最新版本的变更和 Windows 实测](PREVIEW-2.md)及[匹配的编译步骤](../BUILD.md)。
+
 我们在 Linux 上用交叉编译器，把 ISIS 的 C++ 源码编译为 Windows 能直接加载的 EXE 和 DLL。使用者解压后即可运行，无需在 Windows 安装 Linux、WSL、虚拟机或 Wine。
 
 本文对应 [ISIS-Windows 源码](https://github.com/lihengshuai1023/ISIS-Windows/tree/1f58fdf5efee3f9d2e26ab4d7b9080d9c53b6d06) 的 `1f58fdf` 和 [Preview 1 发行包](https://github.com/lihengshuai1023/ISIS-Windows/releases/tag/v10.0.0-win64-preview1)。移植对象是 ISIS 10.0.0 的 `asp_4` 构建。`asp_4` 是版本标记，本次工作不包含整套 Ames Stereo Pipeline（ASP）。

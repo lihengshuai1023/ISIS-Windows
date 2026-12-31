@@ -134,7 +134,7 @@ namespace Isis {
       void readGdal(const QString &file);
 
       ~Pvl() {
-        if(m_internalTemplate) delete m_formatTemplate;
+        if (m_internalTemplate) delete static_cast<Isis::Pvl *>(m_formatTemplate);
       };
 
       void read(const QString &file);

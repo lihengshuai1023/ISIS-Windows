@@ -11,7 +11,7 @@ out=args.destination.resolve()
 here=Path(__file__).resolve().parent
 out.mkdir(parents=True)
 for d in ['bin','lib','etc','3rdParty','appdata','share']:
-    shutil.copytree(src/d,out/d,ignore=shutil.ignore_patterns('spiceqldb.hdf','__pycache__','*.pyc'))
+    shutil.copytree(src/d,out/d,ignore=shutil.ignore_patterns('spiceqldb.hdf','pvl-check.exe','__pycache__','*.pyc'))
 for f in ['IsisPreferences','ale_version.txt','isis_version.txt']:
     shutil.copyfile(src/f,out/f)
 shutil.copyfile(args.notices,out/'Notices.zip')

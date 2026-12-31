@@ -25,6 +25,15 @@ def previous(directory,machine,selected,meta,plan):
                     r=json.loads(line)
                     if r.get('status')!='PASS' or r.pop('digest')!=signature(r):continue
                     key=r['id']
+                    if 'science_checks' in plan.get('diagnosis',{}):
+                        from class_dates import KEY
+                        from science_review import TESTS
+                        # Capture a fresh clock window and supplemental logs in
+                        # this batch. No indirect references to an older run.
+                        if key==KEY or key in TESTS:continue
+                    if 'terrain_controls' in plan:
+                        from terrain_review import IDS
+                        if key in IDS:continue
                     c=ids[key]
                     if c['kind']!=r['kind'] or c['app']!=r['app']:continue
                     from field_checks import verify as verify_fields

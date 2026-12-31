@@ -1,3 +1,5 @@
+extern "C" __declspec(dllimport) void angle_enable_rotations(void);
+#include <cmath>
 #include "Isis.h"
 #include "Cube.h"
 #include "Table.h"
@@ -14,6 +16,7 @@ using namespace std;
 using namespace Isis;
 
 void IsisMain() {
+  angle_enable_rotations();
   UserInterface &ui = Application::GetUserInterface();
   /*Processing steps
   1.  Open and read the jitter table, convert the pixel offsets to angles,
@@ -83,11 +86,39 @@ void IsisMain() {
 
     crot.SetPolynomialDegree(ui.GetInteger("DEGREE"));
     crot.SetAxes(1, 2, 3);
-    if(ui.WasEntered("PITCHRATE")) crot.ResetPitchRate(ui.GetDouble("PITCHRATE"));
-    if(ui.WasEntered("YAW")) crot.ResetYaw(ui.GetDouble("YAW"));
+    const bool perSecond = ui.WasEntered("PITCHRATE") &&
+                           qgetenv("ISIS_APPJIT_RATE_FROM_HIJITTER") == "1";
+    if (!perSecond) {
+      if (ui.WasEntered("PITCHRATE")) crot.ResetPitchRate(ui.GetDouble("PITCHRATE"));
+      if (ui.WasEntered("YAW")) crot.ResetYaw(ui.GetDouble("YAW"));
+    }
     crot.SetPolynomial();
     double baseTime = crot.GetBaseTime();
     double timeScale = crot.GetTimeScale();
+    if (perSecond) {
+      // rtime=(ET-baseTime)/timeScale. For a physical rate p, the term
+      // p*(ET-baseTime) is (p*timeScale)*rtime, including for short strips.
+      // Read the actual fitted camera interval, never a nominal line count.
+      const double rate = ui.GetDouble("PITCHRATE");
+      const double coefficient = rate * timeScale;
+      std::vector<double> roll, pitch, yaw;
+      crot.GetPolynomial(roll, pitch, yaw);
+      if (!(timeScale > 0.) || !std::isfinite(timeScale) || !std::isfinite(coefficient) ||
+          pitch.size() < 2 || yaw.empty()) {
+        throw IException(IException::User, "A finite rate, a valid camera interval and "
+                          "a polynomial of degree at least one are required", _FILEINFO_);
+      }
+      // Explicitly supplied zeros also replace the fitted coefficients.
+      pitch[1] = coefficient;
+      if (ui.WasEntered("YAW")) yaw[0] = ui.GetDouble("YAW");
+      crot.SetPolynomial(roll, pitch, yaw);
+      if (crot.GetBaseTime() != baseTime || crot.GetTimeScale() != timeScale) {
+        throw IException(IException::Programmer, "Camera time basis changed", _FILEINFO_);
+      }
+      gp += PvlKeyword("PitchRateUnit", "RadiansPerSecond");
+      gp += PvlKeyword("PitchTimeScaleSeconds", QString::number(timeScale, 'g', 17));
+      gp += PvlKeyword("PitchLinearCoefficient", QString::number(coefficient, 'g', 17));
+    }
     double fl = cam->FocalLength();
     double pixpitch = cam->PixelPitch();
     std::vector<double> cacheTime = cam->instrumentRotation()->GetFullCacheTime();

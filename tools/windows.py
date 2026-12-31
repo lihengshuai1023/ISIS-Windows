@@ -3,8 +3,10 @@ import re
 
 def edit(basename,name,s,block):
     def adapter(file):return (a/'src'/file).read_text()
-    import appfix,aml_fixes
+    import appfix,aml_fixes,terrain_rays,jitter_rate
     s=aml_fixes.apply(name,appfix.apply(name,s))
+    s=terrain_rays.adapt(name,s)
+    s=jitter_rate.adapt(name,s)
     # All qisis NativeFormat settings constructors receive paths to
     # .config files. NativeFormat selects the registry on Windows.
     if '/qisis/' in name and name.endswith('.cpp'):
@@ -12,6 +14,18 @@ def edit(basename,name,s,block):
     import ipce,angles
     s=ipce.adapt(name,s)
     s=angles.adapt(name,s)
+    if name.endswith('/PolygonTools/PolygonTools.cpp'):
+        old='result = resultAuto->clone().release();'
+        assert s.count(old)==1
+        s='#include "OverlayStart.h"\n'+s.replace(
+            old,'IsisWin::restoreOverlayStart(resultAuto.get());\n        '+old)
+    if name.endswith('/GisGeometry/GisGeometry.cpp'):
+        old='GEOSGeometry *geom = GEOSIntersection(m_geom, target.geometry());'
+        assert s.count(old)==1
+        s='#include "OverlayStart.h"\n'+s.replace(old,old+'''
+    // GEOS 3.15 capi/geos_ts_c.cpp defines GEOSGeometry as the C++ Geometry.
+    // Both calls use the same libgeos.dll from this distribution.
+    IsisWin::restoreOverlayStart(reinterpret_cast<geos::geom::Geometry *>(geom));''')
     import gui_trials
     s=gui_trials.apply(name,s)
     if name.endswith('/FileList/FileList.cpp'):
@@ -183,12 +197,16 @@ def edit(basename,name,s,block):
         assert s.count(original)==1
         s='#include "HueDegrees.h"\n'+s.replace(original,'hue[i] = IsisWin::hueDegrees(rgb);')
     if name.endswith('/ringspt/CameraRingsPointInfo.cpp'):
-        # ComputeAzimuth temporarily moves the camera and restores the image
-        # point. Validate and serialize the same evaluation, with no rounding.
+        # ComputeAzimuth restores a sample/line position even for a ground
+        # query. The upstream second call therefore starts on the image ray,
+        # unlike the first one. Establish that same origin explicitly and
+        # validate the value that will actually be serialized.
         for method,var in [('SpacecraftAzimuth','spacecraftAzi'),('SunAzimuth','sunAzi')]:
             old=f'if (Isis::IsValidPixel(camera()->{method}())) {{\n          double {var} = camera()->{method}();'
             assert s.count(old)==1
-            s=s.replace(old,f'const double {var} = camera()->{method}();\n        if (Isis::IsValidPixel({var})) {{')
+            prefix=('const bool onImageRay = camera()->SetImage(camera()->Sample(), camera()->Line());\n        '
+                    if method=='SpacecraftAzimuth' else '')
+            s=s.replace(old,prefix+f'const double {var} = onImageRay ? camera()->{method}() : Isis::Null;\n        if (Isis::IsValidPixel({var})) {{')
     if name.endswith('/ProcessRubberSheet/ProcessRubberSheet.cpp'):
         from warp import adapt
         s=adapt(s)

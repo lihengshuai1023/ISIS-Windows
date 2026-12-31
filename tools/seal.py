@@ -91,6 +91,7 @@ def audit(root):
     assert sum(c['kind']=='network' for c in alltests)==3
     assert paired==10 and sum(c['kind']=='window' for c in alltests)==15 and plan.get('angle_check')
     assert len(json.loads((root/'tests/angle-reference.json').read_bytes())['records'])==4196
+    assert len(json.loads((root/'tests/rotation-reference.json').read_bytes())['records'])==10550
     assert (root/'bin/isisangles.dll').is_file()
     import watchdog
     assert plan.get('ring_watchdog') and (root/'tests/watchdog.py').is_file()

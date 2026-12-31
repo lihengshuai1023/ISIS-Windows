@@ -2,6 +2,7 @@
 #include <QDir>
 #include <QFile>
 #include <memory>
+extern "C" __declspec(dllimport) void angle_enable_rotations(void);
 /** This is free and unencumbered software released into the public domain.
 
 The authors of ISIS do not claim copyright on the contents of this file.
@@ -89,6 +90,19 @@ const double g_lineOff[11] = {
 void IsisMain() {
   if (qEnvironmentVariableIsEmpty("ISIS_STABLE_WARP")) {
     qputenv("ISIS_STABLE_WARP", "extended");
+  }
+  angle_enable_rotations();
+  qputenv("ISIS_PRECISE_ROTATIONS", "1");
+  // The first pass estimates the geometry. Only the second invocation of
+  // appjit supplies PITCHRATE. Do not alter other APPJIT callers or the
+  // registration equations. The original units remain the default.
+  const QByteArray pitchMode = qgetenv("ISIS_HIJITTER_PITCH").trimmed().toLower();
+  if (!pitchMode.isEmpty() && pitchMode != "rate" && pitchMode != "legacy") {
+    throw IException(IException::User,
+                     "ISIS_HIJITTER_PITCH must be rate or legacy", _FILEINFO_);
+  }
+  if (!qputenv("ISIS_APPJIT_RATE_FROM_HIJITTER", pitchMode == "rate" ? "1" : "0")) {
+    throw IException(IException::Programmer, "Cannot set the APPJIT rate mode", _FILEINFO_);
   }
   // clear global vectors and intitialize global ints
   g_ccdFiles.clear();

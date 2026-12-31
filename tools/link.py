@@ -97,9 +97,10 @@ update(build/'isis.def','LIBRARY isis.dll\nEXPORTS\n'+''.join('  '+sym+desc+'\n'
 update(build/'duplicates.json',json.dumps({k:v for k,v in origin.items() if len(v)>1},indent=1))
 update(build/'libs.rsp',library_tail+'\n')
 link=cpplink+' -Wl,--error-limit=0'
+from angles import rotation_math
 n=[f'''builddir = build/log/link
 rule dll
-  command = {link} -shared @$out.rsp @build/libs.rsp -o $out -Wl,--out-implib,build/libisis.dll.a
+  command = {link} {rotation_math} -shared @$out.rsp @build/libs.rsp -o $out -Wl,--out-implib,build/libisis.dll.a
   rspfile = $out.rsp
   rspfile_content = $in
   description = LIBRARY $out
@@ -108,7 +109,7 @@ rule app
   rspfile = $out.rsp
   rspfile_content = $in
   description = APP $out
-build install/bin/isis.dll | build/libisis.dll.a: dll {' '.join(shared+statics)} build/isis.def | build/libs.rsp {' '.join(imports)}
+build install/bin/isis.dll | build/libisis.dll.a: dll build/angles/rotation_math.o {' '.join(shared+statics)} build/isis.def | build/libs.rsp {' '.join(imports)}
 ''']
 for name,obj in sorted(main.items()):
     appobjs=[obj,*localobj[name]]

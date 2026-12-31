@@ -1,5 +1,6 @@
 #include <filesystem>
 #include <memory>
+#include <memory>
 /** This is free and unencumbered software released into the public domain.
 The authors of ISIS do not claim copyright on the contents of this file.
 For more details about the LICENSE terms and the AUTHORS, you will
@@ -67,8 +68,10 @@ namespace Isis {
 
   //! Copy constructor
   Pvl::Pvl(const Pvl &other) : PvlObject::PvlObject(other) {
-    m_internalTemplate = false;
     m_terminator = other.m_terminator;
+    m_internalTemplate = other.m_internalTemplate;
+    if (m_internalTemplate)
+      m_formatTemplate = new Pvl(*static_cast<const Pvl *>(other.m_formatTemplate));
   }
 
 
@@ -512,16 +515,20 @@ namespace Isis {
 
 
   void Pvl::setFormatTemplate(Isis::Pvl &temp) {
-    if(m_internalTemplate) delete m_formatTemplate;
+    if (m_formatTemplate == &temp) return;
+    if (m_internalTemplate) delete static_cast<Pvl *>(m_formatTemplate);
     m_internalTemplate = false;
     Isis::PvlObject::setFormatTemplate(temp);
   }
 
 
   void Pvl::setFormatTemplate(const QString &file) {
-    if(m_internalTemplate) delete m_formatTemplate;
+    // Parse first. A bad filename must leave the previous template
+    // intact and must not make a borrowed reference appear owned.
+    auto next = std::make_unique<Pvl>(file);
+    if (m_internalTemplate) delete static_cast<Pvl *>(m_formatTemplate);
+    m_formatTemplate = next.release();
     m_internalTemplate = true;
-    m_formatTemplate = new Isis::Pvl(file);
   }
 
 
@@ -611,12 +618,11 @@ namespace Isis {
       for(int j = 0; j < pvl.objects(); j++) {
         if(outTemplate.object(i).name() != pvl.object(j).name()) continue;
         if(numObjects == 0 && pvl.keywords() > 0) os << pvl.format()->formatEOL();
-        pvl.object(j).setIndent(pvl.indent());
-        pvl.object(j).setFormatTemplate(outTemplate.object(i));
-        pvl.object(j).setFormat(pvl.format());
-        os << pvl.object(j) << pvl.format()->formatEOL();
-        pvl.object(j).setFormat(NULL);
-        pvl.object(j).setIndent(0);
+        auto formatted = pvl.object(j);
+        formatted.setIndent(pvl.indent());
+        formatted.setFormatTemplate(outTemplate.object(i));
+        formatted.setFormat(pvl.format());
+        os << formatted << pvl.format()->formatEOL();
         if(++numObjects < pvl.objects()) os << pvl.format()->formatEOL();
       }
     }
@@ -642,12 +648,11 @@ namespace Isis {
         if(outTemplate.group(i).name() != pvl.group(j).name()) continue;
         if((numGroups == 0) &&
             (pvl.objects() > 0 || pvl.keywords() > 0)) os << pvl.format()->formatEOL();
-        pvl.group(j).setIndent(pvl.indent());
-        pvl.group(j).setFormatTemplate(outTemplate.group(i));
-        pvl.group(j).setFormat(pvl.format());
-        os << pvl.group(j) << pvl.format()->formatEOL();
-        pvl.group(j).setFormat(NULL);
-        pvl.group(j).setIndent(0);
+        auto formatted = pvl.group(j);
+        formatted.setIndent(pvl.indent());
+        formatted.setFormatTemplate(outTemplate.group(i));
+        formatted.setFormat(pvl.format());
+        os << formatted << pvl.format()->formatEOL();
         if(++numGroups < pvl.groups()) os << pvl.format()->formatEOL();
       }
     }
@@ -795,10 +800,25 @@ namespace Isis {
 
   //! This is an assignment operator
   const Pvl &Pvl::operator=(const Pvl &other) {
-    this->PvlObject::operator=(other);
-
-    m_internalTemplate = other.m_internalTemplate;
-    m_terminator = other.m_terminator;
+    if (this == &other) return *this;
+    std::unique_ptr<Pvl> next;
+    if (other.m_internalTemplate)
+      next = std::make_unique<Pvl>(*static_cast<const Pvl *>(other.m_formatTemplate));
+    auto *previous = m_formatTemplate;
+    const bool owned = m_internalTemplate;
+    try {
+      PvlObject::operator=(other);
+      m_terminator = other.m_terminator;
+    }
+    catch (...) {
+      m_formatTemplate = previous;
+      throw;
+    }
+    if (next) m_formatTemplate = next.release();
+    // A borrower may reference our own template. Reusing that pointer
+    // must not either delete it or lose its only owner.
+    m_internalTemplate = other.m_internalTemplate || (owned && previous == m_formatTemplate);
+    if (owned && previous != m_formatTemplate) delete static_cast<Pvl *>(previous);
 
     return *this;
   }

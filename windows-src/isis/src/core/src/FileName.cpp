@@ -790,7 +790,7 @@ namespace Isis {
 
 
     if (!includeAttributes) {
-      int attributesPos = result.indexOf("+");
+      const auto attributesPos = result.indexOf('+', result.lastIndexOf('/') + 1);
 
       if (attributesPos != -1)
         result = result.left(attributesPos);
@@ -882,7 +882,7 @@ namespace Isis {
     QString result = *m_expandedFileNameString;
 
     if (!includeAttributes) {
-      int attributesPos = result.indexOf("+");
+      const auto attributesPos = result.indexOf('+', result.lastIndexOf('/') + 1);
 
       if (attributesPos != -1)
         result = result.left(attributesPos);

@@ -1,3 +1,4 @@
+extern "C" __declspec(dllimport) int angle_local_rotations(int);
 #include <filesystem>
 
 #include "camstats.h"
@@ -41,6 +42,10 @@ namespace Isis {
 
 
   void camstats(Cube *icube, UserInterface &ui, Pvl *log) {
+    struct ScopedRotations {
+      int saved = angle_local_rotations(1);
+      ~ScopedRotations() { angle_local_rotations(saved); }
+    } rotationScope;
     Process p;
     p.SetInputCube(icube);
     Camera *cam = icube->camera();

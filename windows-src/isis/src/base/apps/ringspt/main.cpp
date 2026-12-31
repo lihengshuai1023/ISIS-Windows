@@ -1,3 +1,4 @@
+extern "C" __declspec(dllimport) void angle_enable_rotations(void);
 #include <filesystem>
 #include "Isis.h"
 
@@ -16,6 +17,7 @@ using namespace std;
 using namespace Isis;
 
 void IsisMain() {
+  angle_enable_rotations();
   UserInterface &ui = Application::GetUserInterface();
   bool outsideAllowed = ui.GetBoolean("ALLOWOUTSIDE");
 

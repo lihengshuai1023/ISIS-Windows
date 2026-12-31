@@ -1,0 +1,25 @@
+ISIS Windows x64 原生测试盘 · 第七轮
+
+本轮只需双击 U 盘根目录的 Run-Review-13.cmd。
+
+1. 接通电源，不用联网。保留 U 盘连接，系统临时目录所在磁盘建议留出 20 GB。
+2. 第一阶段用两种插值模式各算 4 幅 CaSSIS 图。出现 DIFFERENT 也请继续等待。
+3. 第二阶段等待 FINISHED 13 / 13。CaSSIS 会先跑原始测试组，再做单独投影对照。期间可能较长时间停留在 12 / 13。
+4. 看到 REVIEW 或 Check results 也请等到完成，再按提示退出并安全弹出 U 盘。
+5. 回到 Linux 插回原盘即可。请保留整个 ISIS-Full-Test\results 文件夹。
+
+这 13 项包括新增的 11 项和两种 VIMS 导入，另在其中执行 5 个 C++ 对照和 51 条 PVL 标签检查。预计约 12 至 35 分钟，取决于临时磁盘、U 盘和处理器速度。
+report-zh.txt 显示原标准。terrain.tsv 另列本轮独立判定。MATCH 表示实测符合该项对照，CHECK 表示要复核。即使运行中断，也请保留日志。
+第一阶段另存至 results 下的 CaSSIS-日期时间 文件夹，pixels.tsv 和 8 幅输出会一起保留。默认模式与 extended 高精度模式分别和 Linux 比较。
+第二阶段的两份报告在 ISIS-Full-Test\results 下本次新建的时间戳目录中，LATEST.txt 指向本轮。双击一次即可，无须再跑其他入口。
+
+其他入口
+Run-Precision.cmd 单独运行此前的 16 项复核和 4 项回归。
+ISIS-Full-Test\Run-All.cmd 运行全部 2,050 项，包括三项联网检查。需要联网并预留数小时。
+ISIS-Full-Test\Run-Offline.cmd 运行离线全套，联网项记为跳过。
+日常 hijitter 保留上游默认。仅显式设置 ISIS_HIJITTER_PITCH=rate 时启用俯仰速率换算。
+
+原有 Windows 记录已归档到 Previous-Results-c454758121，历史记录不会混入新批次。请勿从归档目录启动程序。
+逐项说明在 ISIS-Full-Test\validation\evidence\round7\DIAGNOSIS-11.md。
+
+高精度插值仅在第一阶段的 extended 子进程中自动启用。日常试用可在命令提示符中执行 set ISIS_STABLE_WARP=extended，再运行 cam2map。执行 set ISIS_STABLE_WARP= 恢复默认。

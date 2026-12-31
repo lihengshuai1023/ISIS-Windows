@@ -1,3 +1,4 @@
+extern "C" __declspec(dllimport) void angle_enable_rotations(void);
 #include <filesystem>
 /** This is free and unencumbered software released into the public domain.
 
@@ -20,6 +21,8 @@ using namespace std;
 using namespace Isis;
 
 void IsisMain(){
+  angle_enable_rotations();
+  qputenv("ISIS_PRECISE_ROTATIONS", "1");
 
   UserInterface &ui = Application::GetUserInterface();
 

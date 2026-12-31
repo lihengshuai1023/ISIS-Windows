@@ -19,6 +19,7 @@ def dump(p,v,pretty=False):
 def scripts():
     for f in (a/'tests').glob('*.py'):update(tests/f.name,f.read_bytes())
     if (build/'angle-reference.json').is_file():update(tests/'angle-reference.json',(build/'angle-reference.json').read_bytes())
+    if (build/'rotation-reference.json').is_file():update(tests/'rotation-reference.json',(build/'rotation-reference.json').read_bytes())
     if (build/'segment-reference.json').is_file():update(tests/'segment-reference.json',(build/'segment-reference.json').read_bytes())
     for f in (a/'launchers').glob('*.cmd'):
         update(out/f.name,f.read_text().replace('\n','\r\n'))

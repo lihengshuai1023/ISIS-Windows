@@ -608,12 +608,11 @@ namespace Isis {
         if(j == 0 && object.keywords() > 0)
           os << object.format()->formatEOL();
 
-        object.object(j).setIndent(object.indent());
-        object.object(j).setFormatTemplate(outTemplate.object(i));
-        object.object(j).setFormat(object.format());
-        os << object.object(j) << object.format()->formatEOL();
-        object.object(j).setFormat(NULL);
-        object.object(j).setIndent(0);
+        auto formatted = object.object(j);
+        formatted.setIndent(object.indent());
+        formatted.setFormatTemplate(outTemplate.object(i));
+        formatted.setFormat(object.format());
+        os << formatted << object.format()->formatEOL();
 
         if(++numObjects < object.objects())
           os << object.format()->formatEOL();
@@ -649,12 +648,11 @@ namespace Isis {
             (object.objects() > 0 || object.keywords() > 0))
           os << object.format()->formatEOL();
 
-        object.group(j).setIndent(object.indent());
-        object.group(j).setFormatTemplate(outTemplate.group(i));
-        object.group(j).setFormat(object.format());
-        os << object.group(j) << object.format()->formatEOL();
-        object.group(j).setFormat(NULL);
-        object.group(j).setIndent(0);
+        auto formatted = object.group(j);
+        formatted.setIndent(object.indent());
+        formatted.setFormatTemplate(outTemplate.group(i));
+        formatted.setFormat(object.format());
+        os << formatted << object.format()->formatEOL();
         if(++numgroups < object.groups()) os << object.format()->formatEOL();
       }
     }
