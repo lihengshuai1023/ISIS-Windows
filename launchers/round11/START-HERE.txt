@@ -1,0 +1,22 @@
+ISIS 第十一版 · Windows x64 原生全量测试
+
+只需双击 U 盘根目录的 Run-All.cmd，重新运行全部 2,050 项。
+接上电源，保持联网，系统临时盘建议留出 20 GB。请保持 U 盘连接，不要合盖。
+上次全量约 2 小时 8 分钟。本轮增加双模式和实图复核，建议预留 2.5 至 3 小时。
+
+会先校验版本，再自动测试 CaSSIS、影像处理、图形窗口、C++ 和三项联网服务。
+部分投影和 HiRISE 用例需要较长时间。测试窗口会自行关闭。
+运行中的 REVIEW 和上游 C++ 断言按历史标准打印，最终按当前基准重新核验。
+等主窗口显示 FINISHED 2050 / 2050 和 Results saved to 后，按提示退出。
+若程序中断，可双击 ISIS-Full-Test\Resume-Test.cmd 续跑同一版全量测试。
+无论是否有异常，请保留全部结果，安全弹出后切回 Linux 再插回原盘。
+
+中文摘要在 ISIS-Full-Test\results\REPORT.txt。每个批次独立保存，LATEST.txt 指向最新批次。
+baseline.tsv 逐项列出当前与历史判定，attention.txt 只列当前需要检查的项目。
+results.jsonl、results.csv、上游 C++ 原断言、原始对照和公开参考均保留。
+第十轮实机记录及当时独立的边缘试验程序在 Previous-Results-dd0ab39e1d 中。
+
+MOC 前向投影默认启用边缘修正，核验两项 mocproc、mpp 和 rngmap 的 362 个恢复点。
+日常相机投影可在 ISIS 命令窗口输入 set ISIS_MOC_EDGE=legacy 回退，输入 set ISIS_MOC_EDGE= 恢复默认。
+高精度插值仍为默认。HiRISE 保持上游俯仰模式，修正模式仅在独立对照中开启。
+Run-Review-29.cmd 只复测原先的 29 项，本轮无需单独运行。

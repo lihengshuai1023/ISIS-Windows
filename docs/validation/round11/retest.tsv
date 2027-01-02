@@ -1,0 +1,33 @@
+﻿用例	首次实机	本轮	太阳黄经与 SPK 绝对差（度）	逐列数值数	字段变化数	独立核验超差数	原始基准超差像元	修正基准超差像元	地面方位角与切平面复算绝对差（度）
+CPP-BlobTests	FAIL	PASS							
+CPP-GTiffTests	FAIL	PASS							
+OBJ-IsisAml	FAIL	PASS							
+CPP-ClipperPushBroomCameraTests	REVIEW	REVIEW							
+CPP-FunctionalTestsCamstats	REVIEW	REVIEW							
+CPP-FunctionalTestsHist	REVIEW	PASS							
+CPP-FunctionalTestsIsisminer_c935ce0f6686	REVIEW	PASS							
+CPP-FunctionalTestsShadow	REVIEW	REVIEW							
+OBJ-DatabaseFactory	REVIEW	REVIEW							
+OBJ-DawnVirCamera	REVIEW	REVIEW							
+OBJ-ImageOverlapSet	REVIEW	PASS							
+OBJ-ProcessExportPds4	REVIEW	REVIEW							
+OBJ-ProcessMapMosaic	REVIEW	REVIEW							
+R-hijitter-default	REVIEW	REVIEW					946	6979701	
+R-thmproc-vis	REVIEW	REVIEW					826	0	
+S-CTX-caminfo	REVIEW	PASS	1.4495071809506044e-12			0			
+S-CTX-ellipsoid	REVIEW	PASS	1.4495071809506044e-12			0			
+S-CTX-stats-outputs	REVIEW	PASS	1.4495071809506044e-12			0			
+S-CTX-system	REVIEW	PASS	1.4495071809506044e-12			0			
+S-CTX-user	REVIEW	PASS	1.4495071809506044e-12			0			
+S-export-cassis	REVIEW	PASS							
+S-geom-themis-V05642009RDR	REVIEW	PASS				0			1.2163159368583365e-11
+S-network-noproj	REVIEW	REVIEW					535	524	
+T-hijitter-withCrop	REVIEW	REVIEW					764	5079414	
+T-ringspt-imagePosition	REVIEW	PASS		80	0	0			
+T-tgocassismos-default	REVIEW	REVIEW							
+T-thmbasemap1-dayonly	REVIEW	REVIEW							
+T-thmbasemap1-nightonly	REVIEW	REVIEW							
+W-R-thmproc-vis	REVIEW	REVIEW					826	0	
+W-T-hijitter-withCrop	REVIEW	PASS					0	0	
+WEB-Terrain	REVIEW	PASS	1.4495071809506044e-12			0			
+WEB-loopback	REVIEW	PASS	1.4495071809506044e-12			0			

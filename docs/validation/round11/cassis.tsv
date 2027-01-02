@@ -1,0 +1,5 @@
+﻿模式和通道	状态	总像元	变化	超差	最大绝对差
+extended-pan	EXACT	2181970	0	0	
+extended-nir	EXACT	2215437	0	0	
+extended-blu	EXACT	2254966	0	0	
+extended-red	CLOSE	2133580	1	0	7.450580596923828e-09

@@ -1,0 +1,21 @@
+﻿用例	原始判定	原基准超差像元	额外检查，保留原始判定
+S-network-noproj	REVIEW	535	修正地形求交与适用的网格取整后，独立 Linux 对照 REVIEW，像元超差 524
+T-tgocassismos-default	REVIEW		独立取整对照主图、跟踪图、标定与公共区域均一致，原多余行全部为空
+T-ringspt-imagePosition	PASS		核对 80 个数值及文件名、UTC，字段超差 0 个，最大绝对差 0
+T-hijitter-withCrop	REVIEW	764	局部插值 Linux 对照相差 0 个整数像元，最大差 0 级，特殊值差 0 个。已复核跨半整数边界 0 个。上轮差异位置编码一致 9/9，量化前记录齐全 9/9。
+R-hijitter-default	REVIEW	946	局部插值 Linux 对照相差 0 个整数像元，最大差 0 级，特殊值差 0 个。已复核跨半整数边界 0 个。上轮差异位置编码一致 9/9，量化前记录齐全 9/9。
+W-T-hijitter-withCrop	PASS	0	局部插值 Linux 对照相差 0 个整数像元，最大差 0 级，特殊值差 0 个。已复核跨半整数边界 0 个。上轮差异位置编码一致 9/9，量化前记录齐全 9/9。
+W-R-thmproc-vis	REVIEW	826	修正地形求交与适用的网格取整后，独立 Linux 对照 PASS，像元超差 0
+R-thmproc-vis	REVIEW	826	修正地形求交与适用的网格取整后，独立 Linux 对照 PASS，像元超差 0
+T-thmbasemap1-dayonly	REVIEW	0	半径标准差相对独立两遍计算最大差 2.3046e-07 米，采用修正地形的两遍对照最大差 2.320007e-09 米
+T-thmbasemap1-nightonly	REVIEW	0	半径标准差相对独立两遍计算最大差 6.319e-07 米，采用修正地形的两遍对照最大差 2.320007e-09 米
+CPP-UnitTestImagePolygon	REVIEW		原始 7 条失败断言全部复核，独立 C++ 对照 1/1 通过。保留上游轮廓，另测可见地表首个交点
+CPP-FunctionalTestsIsisminer_c935ce0f6686	PASS		原断言通过
+CPP-FunctionalTestsCamstats	REVIEW		标准差与 Linux 逐点精确求和相差 2.700062e-09 米，采用修正地形的精确对照相差 7.105427e-15 米
+CPP-FunctionalTestsShadow	REVIEW		本次求交 10177 次，独立关闭边界缓存的 Linux 对照 10177 次
+OBJ-ProcessMapMosaic	REVIEW		公共区和修正后的 Linux 网格相同，额外边界为空
+OBJ-ProcessExportPds4	REVIEW		25 处日期与运行时段相符，重建整份 97,628 字节输出的 SHA-256 一致
+CPP-ClipperPushBroomCameraTests	REVIEW		Nac CSV 反算与 Linux 最大差 0 像素，往返最大差 1.2793e-05 像素，直接调用与 Linux 最大差 0 度、0 像素。Wac CSV 反算与 Linux 最大差 0 像素，往返最大差 0.00010733 像素，直接调用与 Linux 最大差 0 度、0 像素
+OBJ-DawnVirCamera	REVIEW		Vir CSV 反算与 Linux 最大差 0 像素，往返最大差 1.356e-06 像素，直接调用与 Linux 最大差 0 度、0 像素
+OBJ-DatabaseFactory	REVIEW		仅多出 MySQL 驱动。已在本地创建并移除有效的 QMYSQL 实例，全程未打开数据库连接
+OBJ-ImageOverlapSet	PASS		原断言通过

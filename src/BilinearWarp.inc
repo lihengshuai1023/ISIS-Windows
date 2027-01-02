@@ -9,15 +9,21 @@
     }
     const double xmid = static_cast<double>(quad->ssamp) + dx * 0.5;
     const double ymid = static_cast<double>(quad->sline) + dy * 0.5;
-    auto centre = [extended](const double *v) {
-      if (extended) return double(((static_cast<long double>(v[0])+v[2])+
-                                   (static_cast<long double>(v[1])+v[3]))*0.25L);
-      return std::lerp(std::lerp(v[0], v[2], .5), std::lerp(v[1], v[3], .5), .5);
+    auto centreMismatch = [extended](const double *v, double actual) {
+      if (!extended) {
+        const double centre = std::lerp(std::lerp(v[0], v[2], .5), std::lerp(v[1], v[3], .5), .5);
+        return std::abs(centre - actual) > .5;
+      }
+      // Rounding the mean to double can move a residual just over half a
+      // pixel onto the acceptance boundary and suppress subdivision.
+      const long double centre = ((static_cast<long double>(v[0]) + v[2]) +
+                                  (static_cast<long double>(v[1]) + v[3])) * .25L;
+      return std::abs(centre - actual) > .5L;
     };
     double midSamp, midLine;
     if (!trans.Xform(midSamp, midLine, xmid, ymid) ||
-        std::abs(centre(isamp)-midSamp) > .5 ||
-        std::abs(centre(iline)-midLine) > .5) {
+        centreMismatch(isamp, midSamp) ||
+        centreMismatch(iline, midLine)) {
       if (dy < p_endQuadSize) SlowQuad(quadTree, trans, lineMap, sampMap);
       else SplitQuad(quadTree);
       return;

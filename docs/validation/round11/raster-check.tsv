@@ -1,0 +1,23 @@
+﻿用例	影像	同算法对照	总像元	差异	超差	特殊值变化	最大绝对差	最大ULP	波段	列	行	Linux	本次	整文件SHA256
+T-mocproc-case01	output/mocprocTruth1.cub	EXACT	491520	0	0	0	0	0						a76559cfdea819dc8a0316085f6e4132a5de1fe678188a7a8ded4024cf9d023e
+T-mocproc-case01	output/mocprocTruth2.cub	EXACT	491520	0	0	0	0	0						1e538de58311bda4a1a54be9e07a1a5b4edde6f669ebb2746edb020b56a74ee7
+T-mocproc-case01	output/mocprocTruth3.cub	CLOSE	7243050	5	0	0	7.450580596923828e-09	1	1	744	1360	0.04056231677532196	0.04056231305003166	9e8a92bd63753756673d88df9ca7e2f02599afc95e3a6cedf8a33c61fddf198a
+T-mocproc-case02	output/mocprocTruth1.cub	EXACT	491520	0	0	0	0	0						36b2f7d23e91e53b30f9519898b8006aa7d1cd65fad2acd102208b7493af54f1
+T-mocproc-case02	output/mocprocTruth2.cub	EXACT	491520	0	0	0	0	0						f1a5b79448745ccd04bacdfc8a1a48884b67291c2d6c2b7e1ebfc8dbb8443c91
+T-mocproc-case02	output/mocprocTruth3.cub	CLOSE	6633246	24	0	0	3.725290298461914e-09	1	1	1025	1287	0.00380688882432878	0.003806889057159424	36d23f6d0f0760138f28c302c525ba6f3e50dd2b302250723acc69fd0ca40a50
+T-fx-camera	output/ema.cub	EXACT	12500	0	0	0	0	0						0fb14e7449b2308a993f868581e02bf36a39567fbfa53ca0e2ebcd6ba4045906
+T-fx-camera	output/emac.cub	EXACT	12500	0	0	0	0	0						cff7ae3b5eb66734a9b5cdeb0f3519c5ddadf5ab735c0a69e9845c74664075d3
+T-fx-camera	output/emal.cub	CLOSE	12500	1	0	0	1.9073486328125e-06	1	1	41	62	30.28460121154785	30.284603118896484	6be696d55baf47064a3a2a05d24d2780131e370f8af9ecebdb5d1c5bc96c4f17
+T-fx-camera	output/ina.cub	EXACT	12500	0	0	0	0	0						017b79bd8140b2a9a1e2cb28b7f67c14ad16892d22455324bdabf005231ee04f
+T-fx-camera	output/inac.cub	EXACT	12500	0	0	0	0	0						d236fbde0f7bde2e3585b92abee7b56ee72c79eeb6f8cdb2c6fa4975951b85ca
+T-fx-camera	output/inal.cub	EXACT	12500	0	0	0	0	0						33816acfc46baac34d23e8ab4dc483f710bac8ee14451f332121af7ac5000776
+T-fx-camera	output/lat.cub	EXACT	12500	0	0	0	0	0						e0869fbfa1ab98aa15ff48bdda6bf06122999b1ae2c2f1883c67fedc0ff20bf4
+T-fx-camera	output/lon.cub	EXACT	12500	0	0	0	0	0						fe0373a816553c6f8b460675f2af5e4bb727305d61fa786e35954824afda43f3
+T-fx-camera	output/pha.cub	EXACT	12500	0	0	0	0	0						746ab4cd7ad0af41a33dea00362e69cc32fb59b44ed57ba60934422ac7987531
+T-fx-camera	output/phac.cub	EXACT	12500	0	0	0	0	0						149cbedd618cfba447afb3d07db9075d22f4dac3c48b60a8eedc308a606ee416
+T-fx-camera	output/phal.cub	EXACT	12500	0	0	0	0	0						d8595e9a4ca8c122ad6e505f4bd82fceda700d67296b880b96c52895bb1edab2
+T-fx-camera	output/radius.cub	EXACT	12500	0	0	0	0	0						3924033f81c4416b9e5a1ae80f2dda99669ef02a621f05ce74d0dc82a7bb2205
+T-fx-camera	output/res.cub	EXACT	12500	0	0	0	0	0						10fcb84d0457018ccdb07045421585bdd77ab80b12fe10ce4235805efd9a5096
+T-cam2map-mpp	output/cam2mapCheckRange.cub	EXACT	85239	0	0	0	0	0						7e96ad366d30f85ce8cadaf5afddec3ef9dfffa48770e69576e743cf21010db7
+T-cam2map-mpp	output/cam2mapTruth.cub	EXACT	1358196	0	0	0	0	0						1acd547324eab2417f5bac9774f9a431a776370e37c61b10b32564d456a894db
+T-cam2map-rngmap	output/cam2mapTruth.cub	EXACT	1358196	0	0	0	0	0						5b245ae0bcc09c90fcad6215d0be5f953d2dfb0fe05f9c99a7153d9ab2784bba

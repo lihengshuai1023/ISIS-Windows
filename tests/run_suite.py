@@ -28,6 +28,7 @@ def platform_name():
 def environment(parent,headless=False):
     from data_environment import clear_data_aliases
     env=os.environ.copy()
+    env.pop('ISIS_MOC_EDGE',None)
     env.pop('ISIS_HIJITTER_KEEP_FIRST_PASS',None)
     env.pop('ISIS_HIJITTER_PITCH',None)
     env.pop('ISIS_APPJIT_RATE_FROM_HIJITTER',None)
@@ -257,6 +258,7 @@ def writejson(p,obj):
     os.replace(tmp,p)
 def main():
     parser=argparse.ArgumentParser()
+    parser.add_argument('--cassis-check',action='store_true',help='Also run the full-suite CaSSIS check with a subset')
     parser.add_argument('--offline',action='store_true')
     parser.add_argument('--allow-sleep',action='store_true',help='Do not refresh the Windows idle sleep timer on AC power')
     parser.add_argument('--resume',action='store_true',help='Reuse checked passes from the previous matching run')
@@ -271,6 +273,8 @@ def main():
     parser.add_argument('--keep-logs',action='store_true')
     parser.add_argument('--keep-work',action='store_true',help='Retain working files for a filtered diagnostic run')
     opt=parser.parse_args()
+    os.environ.pop('ISIS_STABLE_WARP',None)
+    os.environ.pop('ISIS_MOC_EDGE',None)
     machine=platform_name()
     ctypes.windll.kernel32.SetErrorMode(0x8003)
     ctypes.windll.kernel32.SetDllDirectoryW('')
@@ -298,11 +302,17 @@ def main():
         ids=None if not opt.ids else set(Path(opt.ids).read_text(encoding='utf-8-sig').splitlines())
         items=[c for c in all_cases if re.search(opt.include,c['id']) and (ids is None or c['id'] in ids)]
         if not items:raise RuntimeError('No cases selected')
+        if opt.ids and ids!=set(c['id'] for c in items):
+            raise ValueError('Some requested case IDs are unknown or excluded')
+        pairs=plan.get('warp_review',{}).get('controls',{})
         if opt.keep_work and len(items)>25:raise ValueError('Narrow --keep-work to at most 25 tests using --include or --ids')
         from package_identity import identity
         release=identity(ROOT,plan_hash,show=True,resuming=opt.resume,progress=on_ac_keep_awake if keep_awake else None)
         meta.update(total=len(all_cases),selected=len(items),full=len(items)==len(all_cases),
                     release=release,plan_sha256=plan_hash,tests=[c['id'] for c in items])
+        if 'baseline_ids' in plan:
+            meta['moc_edge_default']=True
+            print('MOC edge recovery enabled. Progress uses historical checks. Final decisions use the current baselines.',flush=True)
         prior={}
         if opt.resume:
             from resume import previous
@@ -323,6 +333,14 @@ def main():
         os.replace(pointer,dest.parent/'LATEST.txt')
         if not opt.offline and any(c['kind']=='network' for c in items):print('Live checks use the public CTX test label, an MRO orbit interval, and Mars terrain requests to USGS.',flush=True)
         print('Cases:',len(items),' Workers:',opt.jobs,' Close no windows during GUI checks.',flush=True)
+        if plan.get('terrain_controls',{}).get('warp_default')=='extended':
+            meta['warp_default']='extended'
+            meta['warp_double_controls']=[c['id'] for c in items if c.get('stable_warp') and c.get('paired_with')]
+            if meta['full'] or opt.cassis_check or ('warp_review' in plan and 'CPP-TgoCassisModuleTests' in meta['tests']):
+                from default_warp import capture
+                meta['cassis_default']=capture(ROOT,dest,release)
+                print('Supplemental CaSSIS check',meta['cassis_default'],'| Continuing with the selected tests.',flush=True)
+            writejson(dest/'run.json',meta)
         records=[]
         lock=threading.Lock()
         with tempfile.TemporaryDirectory(prefix='is-',ignore_cleanup_errors=True) as area, \
@@ -393,6 +411,12 @@ def main():
                                     trace=c['id'] in ('T-hijitter-withCrop','W-T-hijitter-withCrop','R-hijitter-default')
                                     if trace:env['ISIS_HIJITTER_KEEP_FIRST_PASS']='1'
                                     result.update(execute(c,folder,env,plan,logfile))
+                                    if c['id'] in pairs and result['status'] in ('PASS','REVIEW'):
+                                        try:
+                                            from warp_review import capture as capture_warp
+                                            capture_warp(c,folder,env,result,logs)
+                                        except Exception as exc:
+                                            result['warp_error']=type(exc).__name__+' '+str(exc)[:300]
                                     if trace:
                                         try:
                                             from hirise_trace import capture
@@ -421,11 +445,18 @@ def main():
                                             terrain_review.capture(ROOT,folder,env,plan,result,logs,c.get('timeout',1800))
                                         except Exception as exc:
                                             result['terrain_error']=type(exc).__name__+' '+str(exc)[:300]
+                                if c['id'] in plan.get('moc_default',{}) and result['status'] in ('PASS','REVIEW'):
+                                    try:
+                                        import moc_default
+                                        moc_default.capture(ROOT,folder,plan,result,logs.parent)
+                                    except Exception as exc:
+                                        result['moc_error']=type(exc).__name__+' '+str(exc)[:300]
                             finally:
                                 if opt.keep_work:
                                     src=cpp_lane.files.base if c['kind']=='upstream-cpp' and hasattr(cpp_lane,'files') else folder
                                     shutil.copytree(src,dest/'artifacts'/c['id'])
                             if logfile.is_file() and (opt.keep_logs or result['status']!='PASS' or
+                                    c['id'] in plan.get('baseline_ids',[]) or
                                     c['kind'] in ('window','network','loopback','integration') or
                                     c['id'] in ('CPP-FunctionalTestsRingscam2map','OBJ-ApolloMetricCamera')):
                                 shutil.copyfile(logfile,logs/logfile.name)
@@ -513,7 +544,7 @@ def main():
         if plan.get('precision'):
             from precision_review import table as precision_table
             notes,sheet=precision_table(plan,records)
-            if notes:
+            if notes or set(pairs).intersection(meta['tests']):
                 meta['precision_notes']=notes
                 (dest/'precision.tsv').write_bytes(sheet)
                 if plan.get('diagnosis'):
@@ -523,21 +554,37 @@ def main():
                     (dest/'diagnosis.tsv').write_bytes(sheet)
                     print('Independent controls',extra['counts'],'| See diagnosis.tsv',flush=True)
         writejson(dest/'run.json',meta)
+        terrain_rows={}
         if 'terrain_controls' in plan:
             import terrain_review
-            extra=terrain_review.save(ROOT,plan,items,records,dest)
+            extra=terrain_review.save(ROOT,plan,items,records,dest,terrain_rows)
             if extra:
                 meta['terrain']=extra
                 writejson(dest/'run.json',meta)
                 print('Terrain and memory controls',extra,'| See terrain.tsv',flush=True)
+        if 'warp_review' in plan:
+            from warp_review import report
+            review,sheet=report(plan,meta['tests'],records,dest,meta.get('diagnosis',{}).get('rows',{}),terrain_rows)
+            if review:
+                meta['review29']=review
+                (dest/'review-29.tsv').write_bytes(sheet)
+                writejson(dest/'run.json',meta)
+                print('Independent review',review,'| See review-29.tsv',flush=True)
+        if 'baseline_ids' in plan:
+            import current_baseline
+            counts=current_baseline.save(ROOT,plan,meta,records,dest)
+            writejson(dest/'run.json',meta)
+            print('Historical checks',meta['historical_counts'],'| Current results in baseline.tsv',flush=True)
         writejson(dest/'summary.json',{k:v for k,v in meta.items() if k!='tests'})
         from run_report import write as write_summary
         write_summary(dest,meta,records)
-        print('Raster checks',meta['pixels'],flush=True)
+        print('Historical raster checks',meta['pixels'],flush=True)
         print('FINISHED',len(records),'/',len(items),dict(counts),flush=True)
         print('Results saved to',dest,flush=True)
-        return int(any(x['status'] in ('FAIL','REVIEW') for x in records) or
+        return int(counts.get('FAIL',0)>0 or counts.get('REVIEW',0)>0 or
+                   meta.get('cassis_default',{}).get('status','MATCH')!='MATCH' or
                    bool(meta.get('terrain',{}).get('CHECK',0)) or
+                   bool(meta.get('review29',{}).get('CHECK',0)) or
                    bool(meta.get('diagnosis',{}).get('counts',{}).get('CHECK',0)))
     except BaseException:
         (dest/'fatal.log').write_text(traceback.format_exc(),encoding='utf8')

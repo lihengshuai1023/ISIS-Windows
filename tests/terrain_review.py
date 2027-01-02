@@ -17,6 +17,10 @@ IDS=(*SCENES,FIT,SITE,WRAP,PHOTO,TGO,*VIMS)
 
 def capture(root,folder,env,plan,row,logs,limit):
     key=row['id']
+    refs=plan['terrain_controls'].get('linux_pixels',{}).get(key)
+    if refs:
+        import raster_recheck
+        raster_recheck.capture(root,folder,refs,row,logs.parent)
     if key in (PHOTO,TGO):
         from science_review import capture as control
         control(root,folder,env,plan,row,logs,limit)
@@ -61,6 +65,10 @@ def assess(root,plan,case,row,logs):
         require(count==n==base['fields'] and not changes and not extra,'字段与同算法 Linux 复算不符')
         rasters=row.get('pixels',{})
         require(set(rasters)==set(base['streams']),'影像清单变化')
+        if key in ref.get('linux_pixels',{}):
+            import raster_recheck
+            detail=raster_recheck.assess(key,ref['linux_pixels'][key],row,logs.parent)
+            return f'{n} 个字段与同算法 Linux 复算相符，'+detail
         for name,want in base['streams'].items():
             require(all(rasters[name][k]==v for k,v in want.items()),'像元流变化，需重新逐像元比较 '+name)
         if key=='T-cnettable-append':
@@ -86,9 +94,13 @@ def assess(root,plan,case,row,logs):
         verify(case,row)
         verify_control(plan,row,logs)
         expected=ref['raw_signatures'][key]
-        require(row['assertions']==expected and set(row['issues'])==set(expected) and
+        require(set(row['assertions'])==set(row['issues'])==set(expected) and
                 all(v==('FAIL' if k in expected else 'PASS') for k,v in row['cpp'].items()),
                 '原版失败项或断言数值变化，需复读原始日志')
+        if key==TGO and plan.get('warp_review'):
+            import cassis_assertions
+            return cassis_assertions.assess(root,row,logs)
+        require(row['assertions']==expected,'原版失败项或断言数值变化，需复读原始日志')
         return f'{len(expected)} 个独立 C++ 对照通过，原版 {sum(map(len,expected.values()))} 条差异与历史记录相符'
     require(key in VIMS and row['status']=='PASS','VIMS 原流程未通过')
     if key==VIMS[0]:
@@ -100,10 +112,13 @@ def assess(root,plan,case,row,logs):
         return '校准导入及 51 条 PVL 模板检查通过'
     return '未校准导入通过'
 
-def save(root,plan,items,records,dest):
+def save(root,plan,items,records,dest,details=None):
     rows={r['id']:r for r in records}
     cases={c['id']:c for c in items if c['id'] in IDS}
     if not cases:return {}
+    if plan['terrain_controls'].get('linux_pixels'):
+        import raster_recheck
+        raster_recheck.table(records,dest)
     counts=collections.Counter()
     with (dest/'terrain.tsv').open('w',encoding='utf-8-sig',newline='') as f:
         out=csv.writer(f,delimiter='\t',lineterminator='\r\n')
@@ -118,5 +133,6 @@ def save(root,plan,items,records,dest):
                 verdict='CHECK'
                 msg=type(exc).__name__+' '+str(exc)[:240]
             out.writerow([key,row.get('status','NOT_RUN'),verdict,msg])
+            if details is not None:details[key]=dict(status=verdict,detail=msg)
             counts[verdict]+=1
     return dict(counts)

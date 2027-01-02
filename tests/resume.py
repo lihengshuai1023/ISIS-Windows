@@ -25,6 +25,7 @@ def previous(directory,machine,selected,meta,plan):
                     r=json.loads(line)
                     if r.get('status')!='PASS' or r.pop('digest')!=signature(r):continue
                     key=r['id']
+                    if key in plan.get('warp_review',{}).get('ids',[]) or key in plan.get('baseline_ids',[]):continue
                     if 'science_checks' in plan.get('diagnosis',{}):
                         from class_dates import KEY
                         from science_review import TESTS

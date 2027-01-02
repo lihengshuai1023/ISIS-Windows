@@ -1,0 +1,19 @@
+ISIS Windows x64 原生测试盘 · 第十轮
+
+本次只需双击 U 盘根目录的 Run-Review-29.cmd。全程离线，使用普通用户权限。
+请接通电源，保持 U 盘连接，勿合盖。建议预留 40 至 60 分钟，实际耗时取决于机器性能。
+建议系统临时盘预留 20 GB。U 盘需保留约 1 GB 空间用于结果和影像。
+
+第一阶段会验证程序版本，复测 29 项，自动运行 CaSSIS 四波段、5 个新旧插值对照及 C++ 独立复核。
+HiRISE 单项处理时间较长。REVIEW 或原始 C++ 断言失败会保留，程序会继续执行。
+出现 FINISHED 29 / 29 时请继续等待。程序会自动重投影两幅 MOC 影像，验证独立的边缘修正。
+看到 REVIEW RUN COMPLETE 后按提示退出。如果出现 CHECK REQUIRED，也请保留全部结果。
+等窗口结束后从 Windows 安全弹出 U 盘，回到 Linux 插回原盘即可。
+
+本轮结果在 ISIS-Full-Test\results 的新批次目录。批次名由 LATEST.txt 记录。
+review-29.tsv 是独立复核和历史判定的对照表，MOC-edge\summary.json 另记两幅边缘修正结果。
+MATCH 代表通过独立对照，CHECK 代表需检查。原始 REVIEW 不会因独立对照通过而删除。
+上一轮 2,050 项实机记录保留在 Previous-Results-a6c88664b9。
+
+日常 ISIS 仍默认采用高精度插值，HiRISE 仍使用上游默认俯仰模式。MOC 边缘修正仅用于附加试验。
+本次不需要运行其他入口。Run-All.cmd 仍用于 2,050 项全量和联网验证。

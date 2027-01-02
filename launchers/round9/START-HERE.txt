@@ -1,0 +1,16 @@
+ISIS Windows x64 原生测试盘 · 第九轮
+
+双击 U 盘根目录的 Run-All.cmd，即可从头运行全部 2,050 项。无需单独运行其他脚本。
+
+1. 接通电源和网络，保持 U 盘连接，建议为 Windows 临时目录所在驱动器预留 20 GB。使用普通用户权限。
+2. 程序先检查版本和数据，再自动保存 4 幅 CaSSIS 高精度影像，接着运行主测试。四幅图属于附加记录，不计入 2,050 项。包括 3 项联网检查，请保持联网。窗口会自行开关，请勿手动关闭。
+3. 上一次全套实测约 76 分钟，本次建议预留 1.5 至 2 小时。部分影像处理会持续数分钟。出现 REVIEW、CHECK 或 FAIL 时仍请等待 FINISHED 2050 / 2050。
+4. 按提示结束，使用 Windows 安全弹出功能后拔盘。回到 Linux 后插回原盘即可。请保留整个 ISIS-Full-Test\results 目录，异常中断也请保留。若意外中断，可双击 ISIS-Full-Test\Resume-Test.cmd 续测。
+
+本轮采用扩展精度作为四叉树双线性坐标插值的默认算法。12 项以 W- 开头的专门对照仍使用局部双精度。原始测试清单、基准和容差未改。因算法切换，skymap、noproj、cam2cam、map2map 等有可能显示 REVIEW。请以归盘复核区分计算变化与程序故障。
+
+查看摘要请打开 ISIS-Full-Test\results\REPORT.txt。每批的 CaSSIS-* 子目录含四波段影像与 pixels.tsv。第八轮实机结果已归档到 Previous-Results-28e18db3d6。
+
+日常使用可双击 ISIS-Full-Test\Open-ISIS.cmd。Open-ISIS-Legacy.cmd 仅在新窗口使用上游旧插值，输入 exit 即可退出。Open-ISIS-Extended.cmd 仍可强制启用高精度。hijitter 的俯仰处理保持上游默认，只有显式设置 ISIS_HIJITTER_PITCH=rate 时才启用速率换算。
+
+Run-Review-3.cmd、Run-Review-13.cmd 和 Run-Precision.cmd 是历史专项入口，不能代替 Run-All.cmd。

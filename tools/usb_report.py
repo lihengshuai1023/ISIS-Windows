@@ -25,6 +25,13 @@ def inspect(kit,device):
         if (not p.is_file() or p.is_symlink() or not p.resolve().is_relative_to(disk) or
             p.stat().st_size!=(root/name).stat().st_size or filehash(p)!=filehash(root/name)):
             warnings.append('交付文件不一致或缺失  '+name)
+    if 'edge_sha256' in release:
+        for name in ('control.json','edge_check.py','bin/isis.dll','bin/cam2map.exe'):
+            src='validation/patch-edge/'+name
+            p=disk/src
+            if (not p.is_file() or p.is_symlink() or not p.resolve().is_relative_to(disk) or
+                    p.stat().st_size!=(root/src).stat().st_size or filehash(p)!=filehash(root/src)):
+                warnings.append('边界复核组件缺失或不符  '+src)
     from inventory import inventory
     reference=None
     casefile=root/'validation/evidence/wine-cases.json'
@@ -69,6 +76,19 @@ def inspect(kit,device):
                     reported=0,total=release['test_count'],counts={},finished=False,issues=[])
             else:
                 item=readrun(folder,plan,checksum,release['id'],reference,published,kit=root)
+                if release.get('edge_sha256') and item.get('focused29'):
+                    try:
+                        from edge_return import verify as verify_edges
+                        item['edge']=verify_edges(root,folder)
+                    except Exception as exc:
+                        item['consistency'].append('MOC 边界对照不完整或实图不符 '+str(exc)[:160])
+                if (plan.get('warp_review') and (item.get('focused29') or meta.get('full'))
+                        and (root/'validation/evidence/round10/sky-trace.sha256').is_file()):
+                    try:
+                        from sky_return import verify as verify_sky
+                        item['skymap']=verify_sky(root,folder)
+                    except Exception as exc:
+                        item['consistency'].append('skymap 原始坐标对照或实图不符 '+str(exc)[:160])
                 if plan.get('classes'):
                     from module_report import checked
                     item['modules']=checked(root,plan,item)
@@ -103,7 +123,12 @@ def main():
     if args.json:print(json.dumps(obj,ensure_ascii=False,indent=1))
     else:
         for item in obj['batches']:
-            print('*' if item==current else '-',item['id'],item['platform'],item['reported'],'/',item['total'],item['counts'])
+            print('*' if item==current else '-',item['id'],item['platform'],item['reported'],'/',
+                  item['selected'] if item.get('focused29') else item['total'],item['counts'])
+            if item.get('baseline'):print('   当前基准已重算，历史判定',item['historical_counts'])
+            if item.get('review29'):print('   专项独立复核',item['review29'],'完整计划',item['total'])
+            if item.get('edge'):print('   MOC 边界独立复核',item['edge'])
+            if item.get('skymap'):print('   skymap 逐点复核',item['skymap'])
             for msg in item['consistency']:print('   需检查',msg)
             if item['fatal_log']:print('   此批次包含 fatal.log')
         if obj['launcher_errors']:print('启动日志非空，共',obj['launcher_errors'],'字节')

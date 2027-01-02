@@ -1,0 +1,62 @@
+﻿流程编号	步骤	形状模式	输入影像	用户地形文件	指定姿态核	spiceinit 退出码	启动执行结果	整条流程判定
+T-hijitter-withCrop	2	default	output/red5.cub		output/jitter.bc	0	EXIT_0	REVIEW
+S-LRO-717-system	1	system	scene.cub			0	EXIT_0	PASS
+S-LRO-717-ellipsoid	1	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-LRO-012-system	1	system	scene.cub			0	EXIT_0	PASS
+S-LRO-012-ellipsoid	1	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-Apollo15-system	1	system	scene.cub			0	EXIT_0	PASS
+S-Apollo15-ellipsoid	1	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-ShadowCam-system	1	system	scene.cub			0	EXIT_0	PASS
+S-ShadowCam-ellipsoid	1	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-ShadowCam-user	1	user	scene.cub	@data@/base/dems/ldem_128ppd_Mar2011_clon180_radius_pad.cub		0	EXIT_0	PASS
+S-CTX-system	1	system	scene.cub			0	EXIT_0	PASS
+S-CTX-ellipsoid	1	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-CTX-user	1	user	scene.cub	@data@/base/dems/molaMarsPlanetaryRadius0005.cub		0	EXIT_0	PASS
+S-Apollo15-camrange	1	system	scene.cub			0	EXIT_0	PASS
+S-Apollo15-caminfo	1	system	scene.cub			0	EXIT_0	REVIEW
+S-Apollo15-camstats	1	system	scene.cub			0	EXIT_0	REVIEW
+S-Apollo15-footprintinit	1	system	scene.cub			0	EXIT_0	PASS
+S-Apollo15-cam2map	1	system	scene.cub			0	EXIT_0	PASS
+S-Apollo15-phocube	1	system	scene.cub			0	EXIT_0	PASS
+S-ShadowCam-camrange	1	system	scene.cub			0	EXIT_0	PASS
+S-ShadowCam-caminfo	1	system	scene.cub			0	EXIT_0	PASS
+S-ShadowCam-camstats	1	system	scene.cub			0	EXIT_0	PASS
+S-ShadowCam-footprintinit	1	system	scene.cub			0	EXIT_0	PASS
+S-ShadowCam-cam2map	1	system	scene.cub			0	EXIT_0	PASS
+S-ShadowCam-phocube	1	system	scene.cub			0	EXIT_0	PASS
+S-CTX-camrange	1	system	scene.cub			0	EXIT_0	PASS
+S-CTX-caminfo	1	system	scene.cub			0	EXIT_0	PASS
+S-CTX-camstats	1	system	scene.cub			0	EXIT_0	PASS
+S-CTX-footprintinit	1	system	scene.cub			0	EXIT_0	PASS
+S-CTX-cam2map	1	system	scene.cub			0	EXIT_0	PASS
+S-CTX-phocube	1	system	scene.cub			0	EXIT_0	PASS
+S-ckwriter	1	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-spkwriter	1	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-NAC-full-M181058717LE	2	system	raw.cub			0	EXIT_0	PASS
+S-NAC-full-M181058717LE	8	system	region.cub			0	EXIT_0	PASS
+S-NAC-full-M181073012LE	2	system	raw.cub			0	EXIT_0	PASS
+S-NAC-full-M181073012LE	8	system	region.cub			0	EXIT_0	PASS
+S-ale-ctx	1	ellipsoid	ctx.cub			0	EXIT_0	PASS
+S-geom-MGS	2	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-geom-Viking2	2	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-geom-Viking1	1	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-geom-Hayabusa2	2	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-geom-MDIS-EN0089576657M	1	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-geom-MDIS-EW0031592574E	1	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-geom-MDIS-EW0061073619F	1	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-geom-MDIS-EW0089570936I	1	ellipsoid	scene.cub			0	EXIT_0	PASS
+S-geom-themis-I02343002RDR	2	ellipsoid	product.cub			0	EXIT_0	PASS
+S-geom-themis-V05642009RDR	2	ellipsoid	product.odd.cub			0	EXIT_0	PASS
+S-CTX-stats-outputs	1	system	scene.cub			0	EXIT_0	PASS
+R-hijitter-default	2	default	output/red5.cub		output/jitter.bc	0	EXIT_0	REVIEW
+W-T-hijitter-withCrop	2	default	output/red5.cub		output/jitter.bc	0	EXIT_0	PASS
+W-S-CTX-cam2map	1	system	scene.cub			0	EXIT_0	PASS
+W-S-Apollo15-cam2map	1	system	scene.cub			0	EXIT_0	PASS
+W-S-ShadowCam-cam2map	1	system	scene.cub			0	EXIT_0	PASS
+S-CTX-P01-chain	2	system	raw.cub			0	EXIT_0	PASS
+
+服务检查编号	检查内容	整条流程判定
+WEB-loopback	本机 spiceserver 回环选核	PASS
+WEB-USGS	USGS 远程选核	PASS
+WEB-SpiceQL	SpiceQL 远程查询 MRO 核	PASS
+WEB-Terrain	远程火星 DEM 与地面坐标	PASS

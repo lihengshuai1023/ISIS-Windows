@@ -1,0 +1,15 @@
+ISIS Windows x64 原生测试盘 · 第八轮
+
+本轮只需双击 U 盘根目录的 Run-Review-3.cmd。全程离线。请接通电源，保留 U 盘连接。
+
+1. 先对 CaSSIS 四个波段运行默认和扩展精度两种插值，保存 8 幅图。看到 DIFFERENT 请继续等待。
+2. 接着复测 MOC 的两个场景和 fx 相机角度，共 3 项。保留 19 幅完整影像，含相机附表。
+3. 等到 FINISHED 3 / 3。看到 REVIEW 或 Check results 也请等到结束，按提示退出，再用 Windows 安全弹出 U 盘。
+4. 回到 Linux 后插回原盘。请保留整个 ISIS-Full-Test\results 目录，包括 CaSSIS 子目录。异常中断也请保留记录。
+
+原始判定见 report-zh.txt。独立复核见 terrain.tsv 和 raster-check.tsv。MATCH 表示符合相同地形算法的 Linux 对照，CHECK 表示仍需复核。原始 REVIEW 不会被覆盖。独立复核仍要求特殊值一致，浮点误差必须同时满足原容差且最多相差一个单精度间距。核验依据见 validation\evidence\round8\DIAGNOSIS-3.md。
+
+日常使用请打开 ISIS-Full-Test\Open-ISIS.cmd。若要试用扩展精度，在同目录打开 Open-ISIS-Extended.cmd。只对该窗口和子进程生效，输入 exit 结束。hijitter 继续使用上游默认，仅显式设置 ISIS_HIJITTER_PITCH=rate 时启用俯仰速率换算。
+
+原有 Windows 实测结果归档在 Previous-Results-c829d7bad6。无需重新运行 Run-Review-13.cmd。
+ISIS-Full-Test\Run-All.cmd 保留全部 2,050 项，含三项联网检查。Run-Offline.cmd 运行离线全套。两者均无需在本轮另外运行。

@@ -1,4 +1,4 @@
-"""Optional stable bilinear interpolation, tested against a separate Linux calculation."""
+"""Default extended bilinear interpolation, tested against a separate Linux calculation."""
 from layout import *
 from stage import update
 import subprocess,sys
@@ -27,8 +27,10 @@ def adapt(text,reference=False):
           }''')
     return ('#include <cmath>\n#include <QFile>\n#include <QFileInfo>\n'+text[:start]+trace+
         '    static const auto warpMode = qgetenv("ISIS_STABLE_WARP");\n'
-        '    if (warpMode == "extended" || warpMode == "1") {\n'
-        '    const bool extended = warpMode == "extended";\n'+block+
+        '    // Unset or empty selects extended. "1" keeps the local double control.\n'
+        '    // "0" and "legacy" use the original global determinant below.\n'
+        '    if (warpMode.isEmpty() || warpMode == "extended" || warpMode == "1") {\n'
+        '    const bool extended = warpMode != "1";\n'+block+
         '      delete quad;\n      quadTree.erase(quadTree.begin());\n      return;\n    }\n\n'+text[begin:])
 
 def compile_oracle():

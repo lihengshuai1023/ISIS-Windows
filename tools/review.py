@@ -114,8 +114,12 @@ def readrun(path,plan,expected_hash,release=None,preflight=None,public=None,kit=
     missing=sorted(cases.keys()-records.keys())
     if pending:check.append(f'{len(pending)} selected cases have no report')
     counts=collections.Counter(r['status'] for r in records.values())
-    if dict(counts)!=meta.get('counts') or len(records)!=meta.get('completed'):check.append('Incomplete or inconsistent totals')
-    if unselected:check.append(f'{len(unselected)} package cases were not selected')
+    historical=dict(counts)
+    if dict(counts)!=meta.get('historical_counts' if 'baseline_ids' in plan else 'counts') or len(records)!=meta.get('completed'):check.append('Incomplete or inconsistent totals')
+    focused=bool(plan.get('warp_review')) and set(selected)==set(plan['warp_review']['ids'])
+    if unselected and not focused:check.append(f'{len(unselected)} package cases were not selected')
+    if focused and (meta.get('full') or meta.get('reused') or meta.get('warp_default')!='extended'):
+        check.append('Expected a fresh 29-case run using the library default')
     reused=meta.get('reused_ids',[])
     if len(set(reused))!=len(reused) or any(records.get(key,{}).get('status')!='PASS' for key in reused):
         check.append('Invalid reused case inventory')
@@ -125,7 +129,9 @@ def readrun(path,plan,expected_hash,release=None,preflight=None,public=None,kit=
     from cpp_records import summary as cpp_summary
     cpp=cpp_summary(plan,records.values())
     if cpp and meta.get('cpp')!=cpp:check.append('Inconsistent C++ totals')
-    if plan.get('diagnosis') and meta.get('finished') and set(selected).intersection(plan['review_ids']):
+    extra={}
+    if plan.get('diagnosis') and meta.get('finished') and set(selected).intersection(
+            set(plan['review_ids'])|set(plan.get('warp_review',{}).get('controls',{}))):
         from diagnosis import evaluate
         extra,sheet=evaluate(plan,records.values())
         if 'science_checks' in plan['diagnosis']:
@@ -166,14 +172,31 @@ def readrun(path,plan,expected_hash,release=None,preflight=None,public=None,kit=
     from file_outputs import check as check_files
     if meta.get('finished') and not check_files(path,plan,records.values(),meta.get('file_outputs')):
         check.append('Output file table does not match the journal')
+    current={}
+    if 'baseline_ids' in plan and meta.get('finished') and not pending:
+        from current_baseline import evaluate as acceptance
+        if not kit or meta.get('moc_edge_default') is not True:
+            check.append('Missing original release or MOC default')
+        else:
+            current,tsv=acceptance(kit,plan,selected,records.values(),path,deep=True)
+            table=path/'baseline.tsv'
+            if (meta.get('baseline')!=current or meta.get('counts')!=current['counts'] or
+                    not table.is_file() or table.is_symlink() or table.stat().st_size!=len(tsv)
+                    or table.read_bytes()!=tsv):
+                check.append('Updated baseline results differ from the signed journal or returned images')
+            counts=current['counts']
+            if set(plan['moc_default']).intersection(reused):
+                check.append('Unexpected MOC result reuse')
+    revised=current.get('revised',{})
     groups=collections.defaultdict(collections.Counter)
     evaluated=set()
     launch=set()
     issues=[]
     for key,r in sorted(records.items()):
-        groups[r['kind']][r['status']]+=1
-        if r['status']!='PASS':
-            issues.append(dict(id=key,status=r['status'],reason=r.get('reason',''),detail=r.get('detail','')[-700:],differences=r.get('differences',[])[:4]))
+        decision=revised.get(key,r)
+        groups[r['kind']][decision['status']]+=1
+        if decision['status']!='PASS':
+            issues.append(dict(id=key,status=decision['status'],reason=decision.get('note',r.get('reason','')),detail=r.get('detail','')[-700:],differences=r.get('differences',[])[:4]))
         else:
             if key.startswith('CLI-'):launch.add(r['app'])
             if key in plan['ground']:evaluated.update(['campt','spiceinit'])
@@ -227,8 +250,17 @@ def readrun(path,plan,expected_hash,release=None,preflight=None,public=None,kit=
             if (dict(summary)!=meta.get('terrain') or not item.is_file() or item.is_symlink() or
                     item.stat().st_size!=len(expected) or item.read_bytes()!=expected):
                 check.append('Terrain or memory controls disagree with the journal or original logs')
+    totals29={}
+    if 'warp_review' in plan and meta.get('finished'):
+        from warp_review import report
+        totals29,table29=report(plan,selected,records.values(),path,extra.get('rows',{}),terrain,deep=True)
+        item=path/'review-29.tsv'
+        if (totals29!=meta.get('review29',{}) or (totals29 and
+                (not item.is_file() or item.is_symlink() or item.read_bytes()!=table29))):
+            check.append('Review table disagrees with the returned mode-specific images or logs')
     return dict(terrain=terrain,pds4_modification_date=confirmed,help_parameters=meta.get('help_parameters'),forms=meta.get('forms'),numerics=meta.get('numerics'),official_files=meta.get('official_files'),public_text=meta.get('public_text'),file_outputs=meta.get('file_outputs'),public_images=meta.get('public_images'),public_comparison=external,navigation=navigation,raster_baselines=relations(plan,records),preflight_comparison=delta,id=path.name,release=meta.get('release'),platform=meta.get('platform'),
         total=len(cases),reported=len(records),selected=len(selected),counts=dict(counts),consistency=check,missing=missing,retest=meta.get('retest'),
+        review29=totals29,focused29=focused,baseline=current,historical_counts=historical,
         pending=pending,unselected=unselected,offline=meta.get('offline'),finished=meta.get('finished'),
         resumed_from=meta.get('resumed_from'),reused_ids=reused,
         dem_pairs={k:[r.get('original_status'),r['dem_pair']['status']] for k,r in records.items() if 'dem_pair' in r},

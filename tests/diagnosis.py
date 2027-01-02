@@ -247,6 +247,9 @@ def assess_primary(plan,cases,row):
     if key in REGRESS:require(row['status']=='PASS','原已过项未通过')
     if key in JITTER:return jitter(plan,row,cases)
     if key in REGRESS:return '回归','原断言通过'
+    if key in plan.get('warp_review',{}).get('controls',{}):
+        from warp_review import assess
+        return '插值模式',assess(plan,case,row)
     if key in GEOMETRY:
         ref=case['dem_pair']
         other=row['dem_pair']
@@ -336,15 +339,16 @@ def evaluate(plan,records):
     selected=review_ids(plan)
     require(len(REVIEW)==14 and len(set(selected+REGRESS))==len(selected)+4==len(plan['review_ids']) and
             set(plan['review_ids'])==set(selected+REGRESS),'专项清单有变动')
+    controls=plan.get('warp_review',{}).get('controls',{})
     out=io.StringIO(newline='')
     sheet=csv.writer(out,delimiter='\t',lineterminator='\r\n')
     sheet.writerow(['用例','本轮分组','原标准','独立核验','差异来源','依据或待查原因'])
     rows={}
     for item in records:
         key=item['id']
-        if key not in plan['review_ids']:continue
+        if key not in plan['review_ids'] and key not in controls:continue
         require(key not in rows,'重复记录')
-        group='复核' if key in selected else '回归'
+        group='复核' if key in selected or key in controls else '回归'
         try:
             source,note=assess(plan,cases,item)
             verdict='MATCH'

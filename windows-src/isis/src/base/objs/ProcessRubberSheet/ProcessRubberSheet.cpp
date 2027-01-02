@@ -1,3 +1,26 @@
+#include "cam2map.h"
+#include "Cube.h"
+#include "PvlGroup.h"
+
+namespace {
+  // Only evaluate the label for a near-edge exterior candidate. Other forward
+  // transforms (e.g. ringscam2map), spacecraft and cameras keep ISIS behavior.
+  bool recoverMocEdge(const Isis::Cube &cube, const Isis::Transform &transform) {
+    if (!dynamic_cast<const Isis::cam2mapForward *>(&transform)) return false;
+    const auto mode = qgetenv("ISIS_MOC_EDGE");
+    if (mode == "0" || mode == "legacy") return false;
+    if (!cube.hasGroup("Instrument")) return false;
+    const auto &group = cube.group("Instrument");
+    if (!group.hasKeyword("SpacecraftName") || !group.hasKeyword("InstrumentId")) return false;
+    const auto &mission = group["SpacecraftName"];
+    const auto &camera = group["InstrumentId"];
+    if (mission.size() != 1 || camera.size() != 1) return false;
+    if (mission[0].toUpper().remove(' ') != "MARSGLOBALSURVEYOR") return false;
+    const auto id = camera[0].trimmed().toUpper();
+    return id == "MOC-WA" || id == "MOC-NA";
+  }
+}
+
 #include <cmath>
 #include <QFile>
 #include <QFileInfo>
@@ -505,8 +528,10 @@ namespace Isis {
     }
 
     static const auto warpMode = qgetenv("ISIS_STABLE_WARP");
-    if (warpMode == "extended" || warpMode == "1") {
-    const bool extended = warpMode == "extended";
+    // Unset or empty selects extended. "1" keeps the local double control.
+    // "0" and "legacy" use the original global determinant below.
+    if (warpMode.isEmpty() || warpMode == "extended" || warpMode == "1") {
+    const bool extended = warpMode != "1";
     // The quad is an axis-aligned rectangle. Its four values determine
     // a unique bilinear map; evaluate it in tile coordinates. Avoid the
     // cancellation in solving a global 4x4 system at large line numbers.
@@ -518,15 +543,21 @@ namespace Isis {
     }
     const double xmid = static_cast<double>(quad->ssamp) + dx * 0.5;
     const double ymid = static_cast<double>(quad->sline) + dy * 0.5;
-    auto centre = [extended](const double *v) {
-      if (extended) return double(((static_cast<long double>(v[0])+v[2])+
-                                   (static_cast<long double>(v[1])+v[3]))*0.25L);
-      return std::lerp(std::lerp(v[0], v[2], .5), std::lerp(v[1], v[3], .5), .5);
+    auto centreMismatch = [extended](const double *v, double actual) {
+      if (!extended) {
+        const double centre = std::lerp(std::lerp(v[0], v[2], .5), std::lerp(v[1], v[3], .5), .5);
+        return std::abs(centre - actual) > .5;
+      }
+      // Rounding the mean to double can move a residual just over half a
+      // pixel onto the acceptance boundary and suppress subdivision.
+      const long double centre = ((static_cast<long double>(v[0]) + v[2]) +
+                                  (static_cast<long double>(v[1]) + v[3])) * .25L;
+      return std::abs(centre - actual) > .5L;
     };
     double midSamp, midLine;
     if (!trans.Xform(midSamp, midLine, xmid, ymid) ||
-        std::abs(centre(isamp)-midSamp) > .5 ||
-        std::abs(centre(iline)-midLine) > .5) {
+        centreMismatch(isamp, midSamp) ||
+        centreMismatch(iline, midLine)) {
       if (dy < p_endQuadSize) SlowQuad(quadTree, trans, lineMap, sampMap);
       else SplitQuad(quadTree);
       return;
@@ -1151,6 +1182,72 @@ namespace Isis {
         iportal.SetPosition(isamp, iline, iportal.Band());
         InputCubes[0]->read(iportal);
         double dn = interp.Interpolate(isamp, iline, iportal.DoubleBuffer());
+        // A fitted inverse may place a true edge hit just off the sensor.
+        // Recover only exterior, previously Null samples of overlapping patches.
+        if (dn == Null && m_patchLineIncrement < m_patchLines &&
+            m_patchSampleIncrement < m_patchSamples) {
+          const double right = InputCubes[0]->sampleCount() + 0.5;
+          const double last = InputCubes[0]->lineCount() + 0.5;
+          const bool outside = isamp < 0.5 || isamp >= right || iline < 0.5 || iline >= last;
+          if (outside && isamp > 0 && isamp < right+0.5 && iline > 0 && iline < last+0.5 &&
+              recoverMocEdge(*InputCubes[0], trans)) {
+            constexpr double tol = 1.e-7;
+            constexpr double step = 5.e-5;
+            auto allowed = [&](double x, double y) {
+              return x > 0.5 && x < right && y > 0.5 && y < last &&
+                     x >= ssamp-0.5 && x <= esamp+0.5 && y >= sline-0.5 && y <= eline+0.5 &&
+                     std::abs(x-isamp) <= 0.5 && std::abs(y-iline) <= 0.5;
+            };
+            auto solve = [&](bool local) {
+              // Seed inside the sensor. Neither subsequent iterates nor the
+              // resulting sample may be clamped to the image.
+              double x = std::clamp(isamp, 0.5+2*step, right-2*step);
+              double y = std::clamp(iline, 0.5+2*step, last-2*step);
+              for (int iter = 0; iter < (local ? 10 : 24); ++iter) {
+                if (!allowed(x,y)) return false;
+                double ox, oy;
+                if (!trans.Xform(ox,oy,x,y)) return false;
+                const double u = osamp-ox, v = oline-oy;
+                double dx = A*u+B*v, dy = D*u+E*v;
+                if (local) {
+                  // Use one-sided differences toward the patch centre.
+                  double hx = x <= (ssamp+esamp)/2 ? step : -step;
+                  double hy = y <= (sline+eline)/2 ? step : -step;
+                  if (!allowed(x+hx,y)) hx = -hx;
+                  if (!allowed(x,y+hy)) hy = -hy;
+                  double px, py, qx, qy;
+                  if (!allowed(x+hx,y) || !allowed(x,y+hy) ||
+                      !trans.Xform(px,py,x+hx,y) || !trans.Xform(qx,qy,x,y+hy)) return false;
+                  px -= ox; py -= oy; qx -= ox; qy -= oy;
+                  const double det = px*qy - py*qx;
+                  const double norm2 = px*px + py*py + qx*qx + qy*qy;
+                  if (!(std::abs(det) > 1.e-6*norm2)) return false;
+                  dx = hx * (u*qy-v*qx) / det;
+                  dy = hy * (px*v-py*u) / det;
+                }
+                if (std::abs(u) < tol && std::abs(v) < tol &&
+                    std::abs(dx) < tol && std::abs(dy) < tol) {
+                  if (x > 0.5+tol && x < right-tol && y > 0.5+tol && y < last-tol) {
+                    iportal.SetPosition(x,y,iportal.Band());
+                    InputCubes[0]->read(iportal);
+                    double candidate = interp.Interpolate(x,y,iportal.DoubleBuffer());
+                    if (candidate >= VALID_MIN8 && std::isfinite(candidate)) {
+                      // Preserve any earlier non-Null in overlapping patches,
+                      // even when this was the last Null in the current brick.
+                      foundNull = true;
+                      dn = candidate;
+                    }
+                  }
+                  return true;
+                }
+                x += dx;
+                y += dy;
+              }
+              return false;
+            };
+            if (!solve(false)) solve(true);
+          }
+        }
         oBrick[brickIndex] = dn;
         if (dn == Null) foundNull = true;
         brickIndex++;

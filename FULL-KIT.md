@@ -1,3 +1,7 @@
+# 第十一轮实机验证
+
+[当前全量结果](docs/PREVIEW-3.md) · [本轮基准](BASELINES-11.md)。下文保留早期构建和验证过程。
+
 # ISIS 10.0.0 asp_4 的 Windows x64 移植
 
 本目录包含移植源码、构建工具和测试程序。交付目录的 README.txt 介绍专项和完整测试入口。程序以 64 位 Windows PE 文件运行，随附 UCRT 版依赖、Qt 插件和 Python。使用者无需安装 WSL、虚拟机、Wine 或开发工具。

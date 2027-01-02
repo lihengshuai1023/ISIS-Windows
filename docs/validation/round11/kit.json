@@ -1,0 +1,175 @@
+{
+ "id": "isis-10.0.0-asp4-win64-731d9b0d57f64982a441199a0aa79d741e789c37444e7f3d024373ec03fc4b20",
+ "sample_index": {
+  "files": 1387,
+  "workflows": 951,
+  "inputs": 2070,
+  "used": 987,
+  "sha256": "069c06d5cae8f4ade0585077d33faec6579a132eebe2eebe0a9bafaad4d1a9ac"
+ },
+ "platform": "Windows x86_64 UCRT",
+ "version": "10.0.0 asp_4",
+ "plan_sha256": "1e916bfe73571c10a6cf92ef396bd956c02914fb7eab277cf1c579baf6008be0",
+ "runtime_sha256": "731d9b0d57f64982a441199a0aa79d741e789c37444e7f3d024373ec03fc4b20",
+ "science_data": {
+  "files": 8956,
+  "bytes": 40722787198,
+  "sha256": "e5b179de0c8c4ad6f5deee729ced1c2824d318c6499a977fbd6720a666e8c89c"
+ },
+ "commit": "4f24a9ac5e51c736ba8822f9e3402ea26c721405",
+ "commands": 367,
+ "forms": 358,
+ "parameters": 2908,
+ "manual_names": 365,
+ "scripts": 3,
+ "cpp": {
+  "active": 1744,
+  "groups": 275,
+  "disabled": 4,
+  "sources": 727,
+  "external": 41,
+  "mission_files": 63,
+  "catalogs": 14
+ },
+ "classes": {
+  "total": 358,
+  "registered": 355,
+  "named_inputs": 228,
+  "linux": {
+   "PASS": 357,
+   "REVIEW": 1
+  }
+ },
+ "native_pe": 1278,
+ "imports": {
+  "system_named": 71605,
+  "local_named": 147041
+ },
+ "test_count": 2050,
+ "workflows": 1005,
+ "fixtures": 7810,
+ "images": 1115,
+ "pixels": 4666574630,
+ "published": {
+  "images": 620,
+  "workflows": 410,
+  "samples": 621110641,
+  "legacy_headers": 50,
+  "unique_samples": 577,
+  "inventory_sha256": "e64f051984f036f0038f92cae40095ea235bf931cb4ff048258a0c460bbe3e64",
+  "index_sha256": "a72812e5e521b79d6badf23b8b2fb9e7b32b561a289b9de1625763f78662b4e7"
+ },
+ "file_outputs": {
+  "workflows": 92,
+  "outputs": 138,
+  "kinds": {
+   "CNET": 59,
+   "TEXT": 39,
+   "BINARY": 40
+  },
+  "points": 13219,
+  "measures": 7709,
+  "public": 90,
+  "cnetdiff": 43,
+  "companions": 3
+ },
+ "ancillary": {
+  "workflows": 279,
+  "products": 463,
+  "source_files": 5,
+  "methods": {
+   "textdiff": 455,
+   "cnetdiff": 1,
+   "SHA-256": 7
+  },
+  "linux": {
+   "WITHIN": 273,
+   "LINES": 51,
+   "DIFFERENT": 114,
+   "IDENTICAL": 8,
+   "WORDS": 17
+  }
+ },
+ "official_products": {
+  "methods": {
+   "cubediff": 620,
+   "textdiff": 450,
+   "cnetdiff": 44,
+   "SHA-256": 47,
+   "manual": 10,
+   "messages": 43
+  },
+  "files": 1214,
+  "workflows_with_logs": 110,
+  "archive_folders": 629,
+  "combined_folders": 630,
+  "source_files": 5,
+  "index_sha256": "e05d992608332853f73a565817a22f8cb5f470a97602ffd8ea63725c3c7bb2a1",
+  "source_sha256": "e64f051984f036f0038f92cae40095ea235bf931cb4ff048258a0c460bbe3e64"
+ },
+ "unique_pixel_references": 931,
+ "second_control_workflows": 10,
+ "second_control_images": 35,
+ "second_control_pixels": 290593684,
+ "groups": {
+  "bilinear": 12,
+  "calibration": 16,
+  "decompressor": 2,
+  "import": 45,
+  "integration": 15,
+  "interface": 359,
+  "loopback": 1,
+  "navigation": 43,
+  "negative": 116,
+  "network": 3,
+  "network-fixture": 27,
+  "object-test": 358,
+  "paths": 1,
+  "plugin-api": 14,
+  "science": 138,
+  "script": 3,
+  "sensor-model": 10,
+  "synthetic": 11,
+  "upstream": 586,
+  "upstream-cpp": 275,
+  "window": 15
+ },
+ "base_release": "isis-10.0.0-asp4-win64-c45475812158db08d06a7f8cc31882d2a9551c5a96d68890f56e648c7681ab00",
+ "extra_cpp": 10,
+ "pvl_checks": 51,
+ "round": 11,
+ "cassis_extra_sha256": "c73b9b30b4dbeea9ffae554594b1373399590fe8cd6dd5234b9ca3e7974720af",
+ "previous_release": "isis-10.0.0-asp4-win64-dd0ab39e1d38f3bbdd0923cc54200d330d96459de6ed5dcd63a2ce0064d7df62",
+ "raster_recheck": {
+  "images": 19,
+  "samples": 16004876,
+  "cases": [
+   "T-mocproc-case01",
+   "T-mocproc-case02",
+   "T-fx-camera"
+  ]
+ },
+ "warp_default": "extended",
+ "warp_double_controls": [
+  "W-T-hijitter-withCrop",
+  "W-S-network-skymap",
+  "W-S-network-noproj",
+  "W-S-network-cam2cam",
+  "W-S-maps-map2cam",
+  "W-S-CTX-cam2map",
+  "W-S-Apollo15-cam2map",
+  "W-S-ShadowCam-cam2map",
+  "W-T-cam2map-boundary",
+  "W-T-cam2map-matchmap",
+  "W-R-thmproc-vis",
+  "W-S-ring-plane"
+ ],
+ "moc_edge_default": true,
+ "baseline_count": 31,
+ "moc_points": {
+  "T-mocproc-case01": 142,
+  "T-mocproc-case02": 212,
+  "T-cam2map-mpp": 3,
+  "T-cam2map-rngmap": 5
+ }
+}

@@ -1,0 +1,25 @@
+﻿用例	本轮分组	原标准	独立核验	差异来源	依据或待查原因
+S-network-skymap	复核	REVIEW	MATCH	插值模式	默认高精度和显式旧插值分别与 Linux 同模式的 11,179,040 个像元逐位一致，第 4224 列第 2369 行高精度值与直接相机变换相同
+S-network-noproj	复核	REVIEW	MATCH	插值模式	默认高精度和显式旧插值分别与 Linux 同模式的 2,880,000 个像元逐位一致
+T-tgocassismos-default	复核	REVIEW	MATCH	旧网格取整	主图、来源编号图各 13,595,720 个公共区像元一致，旧图各多一行 4,490 个空值
+T-ringspt-imagePosition	回归	PASS	MATCH	回归	原断言通过
+S-network-cam2cam	复核	REVIEW	MATCH	插值模式	默认高精度和显式旧插值分别与 Linux 同模式的 230,400 个像元逐位一致
+S-maps-map2map	复核	REVIEW	MATCH	插值模式	默认高精度和显式旧插值分别与 Linux 同模式的 373,704 个像元逐位一致
+T-hijitter-withCrop	复核	REVIEW	MATCH	插值算法、俯仰率单位	上游默认模式同算法 59,700,000 个编码一致，历史 9/9，统计量、35 条配准和 1,701 个姿态时刻一致。历史模式对旧版公开 RED4 超差 1,918,969 个，仍单列
+R-hijitter-default	复核	REVIEW	MATCH	插值算法、俯仰率单位	上游默认模式同算法 102,000,000 个编码一致，历史 9/9，统计量、35 条配准和 1,701 个姿态时刻一致。显式启用俯仰率修正后另验 102,000,000 个编码和 1,701 个姿态时刻，两处重叠区配准从 0、0 增至 21、16，独立互相关 35 个高相关点两轴偏移均不超过 1 像元。修正模式对旧公开 RED4 差异 2,941,739 个，其中特殊值 12,121 个。历史模式对旧版公开 RED4 超差 2,575,290 个，仍单列
+W-T-hijitter-withCrop	回归	PASS	MATCH	回归	上游默认模式同算法 59,700,000 个编码一致，历史 9/9，统计量、35 条配准和 1,701 个姿态时刻一致
+W-R-thmproc-vis	复核	REVIEW	MATCH	旧求交实现	修正地形标志及自动网格后与 Linux 的 9 幅栅格逐字节相同
+R-thmproc-vis	复核	REVIEW	MATCH	旧求交实现	修正地形标志及自动网格后与 Linux 的 9 幅栅格逐字节相同
+S-apollo-pan-stitch	复核	REVIEW	MATCH	插值模式	默认高精度和显式旧插值分别与 Linux 同模式的 61,120,400 个像元逐位一致
+T-thmbasemap1-dayonly	复核	REVIEW	MATCH	旧方差算法	影像与修正地形后的 Linux 一致，3 个标准差对精确求和最大差 2.316e-09 米
+T-thmbasemap1-nightonly	复核	REVIEW	MATCH	旧方差算法	影像与修正地形后的 Linux 一致，3 个标准差对精确求和最大差 2.316e-09 米
+CPP-UnitTestImagePolygon	复核	REVIEW	MATCH	地形首交点及旧轮廓基准	原始 7 条失败断言全部复核，独立 C++ 对照 1/1 通过。外接框、质心和 24 条视线符合修正对照
+CPP-FunctionalTestsIsisminer_c935ce0f6686	回归	PASS	MATCH	回归	原断言通过
+CPP-FunctionalTestsCamstats	复核	REVIEW	MATCH	旧方差算法	原始 1 条失败断言全部复核，独立 C++ 对照 1/1 通过。10,000 点精确复算差 2.282e-11 米。另测 50 条射线及 20 个异常向量，火星近地平线 78 命中、30 未命中，交点 Y 坐标最大差 1.376e-06 米。水星 331 条视线，239 命中、92 未命中，首个交点最大差 6.037e-07 米
+CPP-FunctionalTestsShadow	复核	REVIEW	MATCH	旧缓存计数	原始 1 条失败断言全部复核，独立 C++ 对照 1/1 通过。求交 10,177 次，独立重跑同一时间和地形的 10,000 个像元与无缓存 Linux 一致
+OBJ-ProcessMapMosaic	复核	REVIEW	MATCH	旧网格取整	7,243,050 个公共区像元一致，旧图多一行 2,215 个空值
+OBJ-ProcessExportPds4	复核	REVIEW	MATCH	运行日期	25 处日期与运行时段相符，重建整份 97,628 字节输出的 SHA-256 一致
+CPP-ClipperPushBroomCameraTests	复核	REVIEW	MATCH	浮点末位	原始 4 条失败断言全部复核，独立 C++ 对照 2/2 通过。8 个位置的光线、坐标和反算与 Linux 一致，三轴椭球独立复算最大位置差 1.177e-09 米
+OBJ-DawnVirCamera	复核	REVIEW	MATCH	浮点末位	5 个位置的光线、坐标和反算与 Linux 一致，三轴椭球独立复算最大位置差 2.406e-08 米
+OBJ-DatabaseFactory	复核	REVIEW	MATCH	驱动配置	额外提供 MySQL 驱动，未联网。SQLite 内存写入、提交、回滚、读取和释放通过
+OBJ-ImageOverlapSet	回归	PASS	MATCH	回归	原断言通过

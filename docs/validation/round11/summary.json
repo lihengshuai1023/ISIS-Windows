@@ -1,0 +1,1373 @@
+{
+ "id": "20270102-075402Z-9b43d92b",
+ "platform": "Windows 10.0.19045",
+ "started": "2027-01-02T07:54:02.176906+00:00",
+ "finished": true,
+ "offline": false,
+ "headless": false,
+ "jobs": 2,
+ "selected": 2050,
+ "total": 2050,
+ "full": true,
+ "release": "isis-10.0.0-asp4-win64-731d9b0d57f64982a441199a0aa79d741e789c37444e7f3d024373ec03fc4b20",
+ "plan_sha256": "1e916bfe73571c10a6cf92ef396bd956c02914fb7eab277cf1c579baf6008be0",
+ "moc_edge_default": true,
+ "warp_default": "extended",
+ "warp_double_controls": [
+  "W-T-hijitter-withCrop",
+  "W-S-network-skymap",
+  "W-S-network-noproj",
+  "W-S-network-cam2cam",
+  "W-S-maps-map2cam",
+  "W-S-CTX-cam2map",
+  "W-S-Apollo15-cam2map",
+  "W-S-ShadowCam-cam2map",
+  "W-T-cam2map-boundary",
+  "W-T-cam2map-matchmap",
+  "W-R-thmproc-vis",
+  "W-S-ring-plane"
+ ],
+ "cassis_default": {
+  "status": "MATCH",
+  "folder": "CaSSIS-20270102-075536Z-4797fcff",
+  "samples": 8785953,
+  "different": 1,
+  "over": 0,
+  "special": 0,
+  "summary": "295c892d69058ba05f4eac076d42cbae57936c3113adca6faf4e223587fb1b8f"
+ },
+ "large_jobs": 1,
+ "work_profile": {
+  "non_ascii": false,
+  "space": false,
+  "separate_drive": true,
+  "kit_at_drive_root": true
+ },
+ "completed": 2050,
+ "counts": {
+  "PASS": 2050
+ },
+ "pixels": {
+  "images": 1115,
+  "samples": 4666565650,
+  "exact": 1048,
+  "close": 45,
+  "different": 20,
+  "format": 2,
+  "outside": 44061
+ },
+ "seconds": 8181.273,
+ "checks": 1040831,
+ "cpp": {
+  "active": 1744,
+  "reported": 1744,
+  "pending": [],
+  "counts": {
+   "PASS": 1734,
+   "FAIL": 10
+  },
+  "disabled": [
+   "DefaultCube.DISABLED_FunctionalTestNoprojExpand",
+   "EqualizerTest.DISABLED_FunctionalTestEqualizerNoHoldApplyInputStats",
+   "TempTestingFiles.DISABLED_FunctionalTestJitterfitDefault",
+   "TempTestingFiles.DISABLED_UnitTestImageImporterTestJpeg"
+  ],
+  "linux": {
+   "PASS": 1742,
+   "FAIL": 2
+  },
+  "differences": {
+   "CamStats.FunctionalTestCamstatsDefaultParameters": [
+    "PASS",
+    "FAIL"
+   ],
+   "DefaultCube.UnitTestImagePolygonBoundary": [
+    "PASS",
+    "FAIL"
+   ],
+   "DemCube.FunctionalTestShadowTime": [
+    "PASS",
+    "FAIL"
+   ],
+   "Photomet.FunctionalTestPhotometTestAngleSourceDemUseDemFalse": [
+    "PASS",
+    "FAIL"
+   ],
+   "Photomet.FunctionalTestPhotometTestAngleSourceDemUseDemTrue": [
+    "PASS",
+    "FAIL"
+   ],
+   "Photomet.FunctionalTestPhotometTestAngleSourceEllipsoidUseDemFalse": [
+    "PASS",
+    "FAIL"
+   ],
+   "Photomet.FunctionalTestPhotometTestAngleSourceEllipsoidUseDemTrue": [
+    "PASS",
+    "FAIL"
+   ],
+   "TgoCassisModuleKernels.TgoCassisSingleFrameletProjection": [
+    "PASS",
+    "FAIL"
+   ]
+  }
+ },
+ "command_report": {
+  "apps": {
+   "total": 367,
+   "launch": {
+    "PASS": 367
+   },
+   "exercised": 365,
+   "complete": 348
+  },
+  "scripts": {
+   "total": 3,
+   "launch": {
+    "PASS": 3
+   },
+   "exercised": 3,
+   "complete": 3
+  },
+  "sha256": "49c23cfea9125975bab9c6805e2c999048ec28ee3c77ac8a11701c4d3307ec69"
+ },
+ "official_files": {
+  "available": 1214,
+  "manual": 10,
+  "not_run": 0,
+  "checked": 1204,
+  "failed": 0,
+  "pairs": {
+   "WITHIN / WITHIN": 269,
+   "MANUAL / MANUAL": 10,
+   "LINES / LINES": 51,
+   "BODY / BODY": 7,
+   "IDENTICAL / IDENTICAL": 683,
+   "MESSAGES / MESSAGES": 36,
+   "IDENTICAL / DIFFERENT": 4,
+   "DIFFERENT / DIFFERENT": 128,
+   "GRID_MISMATCH / GRID_MISMATCH": 3,
+   "WITHIN / DIFFERENT": 3,
+   "WORDS / WORDS": 17,
+   "DIFFERENT / IDENTICAL": 1,
+   "IDENTICAL / GRID_MISMATCH": 2
+  },
+  "changed": [
+   "isis/src/base/apps/cam2map/tsts/mpp/truth/cam2mapTruth.cub",
+   "isis/src/base/apps/cam2map/tsts/rngmap/truth/cam2mapTruth.cub",
+   "isis/src/control/apps/cnettable/tsts/append/truth/output.txt",
+   "isis/src/galileo/apps/gllssi2isis/tsts/pvlFix/truth/4911s.pvl",
+   "isis/src/mgs/apps/mocproc/tsts/case01/truth/mocprocTruth3.cub",
+   "isis/src/mgs/apps/mocproc/tsts/case02/truth/mocprocTruth3.cub",
+   "isis/src/odyssey/apps/thmproc/tsts/vis/truth/V14093008RDR.even.cub",
+   "isis/src/tgo/apps/tgocassismos/tsts/default/truth/tgocassismos.cub",
+   "isis/src/tgo/apps/tgocassismos/tsts/default/truth/tgocassismos_tracking.cub",
+   "isis/src/tgo/apps/tgocassismos/tsts/default/truth/tgocassismos_tracking.pvl"
+  ],
+  "counts": {
+   "SHA-256": {
+    "IDENTICAL": 47
+   },
+   "cnetdiff": {
+    "DIFFERENT": 8,
+    "IDENTICAL": 36
+   },
+   "cubediff": {
+    "IDENTICAL": 601,
+    "DIFFERENT": 14,
+    "GRID_MISMATCH": 5
+   },
+   "manual": {
+    "MANUAL": 10
+   },
+   "messages": {
+    "BODY": 7,
+    "MESSAGES": 36
+   },
+   "textdiff": {
+    "WITHIN": 269,
+    "LINES": 51,
+    "DIFFERENT": 113,
+    "WORDS": 17
+   }
+  }
+ },
+ "public_text": {
+  "available": 463,
+  "checked": 463,
+  "byte_exact": 223,
+  "same_text": 223,
+  "methods": {
+   "textdiff": {
+    "WITHIN": 270,
+    "LINES": 51,
+    "DIFFERENT": 117,
+    "WORDS": 17
+   },
+   "SHA-256": {
+    "IDENTICAL": 7
+   },
+   "cnetdiff": {
+    "IDENTICAL": 1
+   }
+  },
+  "pairs": {
+   "WITHIN / WITHIN": 270,
+   "LINES / LINES": 51,
+   "DIFFERENT / DIFFERENT": 114,
+   "IDENTICAL / IDENTICAL": 8,
+   "WORDS / WORDS": 17,
+   "WITHIN / DIFFERENT": 3
+  },
+  "snapshot": {
+   "DIFFERENT": 4,
+   "WITHIN": 1
+  }
+ },
+ "help_parameters": {
+  "commands": {
+   "IDENTICAL": 358
+  },
+  "parameters": {
+   "IDENTICAL": 2908
+  },
+  "proxy": {
+   "IDENTICAL": 6
+  },
+  "expected": 2908
+ },
+ "forms": {
+  "expected": 358,
+  "counts": {
+   "PASS": 358
+  }
+ },
+ "numerics": {
+  "LocalRadiusStandardDeviation": {
+   "expected": 6,
+   "measured": 6,
+   "max_stock": 1.5212509993034473e-05,
+   "max_recomputed": 6.3189997945301e-07
+  },
+  "KList": {
+   "expected": 18,
+   "measured": 18,
+   "max_stock": 8.946166007994805e-08,
+   "max_recomputed": 8.902536630106539e-08
+  },
+  "PhaseCurveList": {
+   "expected": 18,
+   "measured": 18,
+   "max_stock": 2.7249530076822737e-08,
+   "max_recomputed": 2.6995242596861146e-08
+  }
+ },
+ "retest": {
+  "counts": {
+   "PASS": 17,
+   "REVIEW": 15
+  },
+  "crashes": {
+   "CPP-BlobTests": "PASS",
+   "CPP-GTiffTests": "PASS",
+   "OBJ-IsisAml": "PASS"
+  },
+  "solar": 8,
+  "max_deg": 1.4495071809506044e-12,
+  "rejected": 0,
+  "ringspt": {
+   "numeric": 80,
+   "maximum": 0,
+   "rejected": 0,
+   "changes": []
+  },
+  "azimuth": 1.2163159368583365e-11,
+  "attitudes": {
+   "R-hijitter-default": [
+    {
+     "rows": 1701,
+     "max_squared_ratio": 0.0,
+     "epoch": 0.0
+    },
+    {
+     "rows": 1701,
+     "max_squared_ratio": 2.312988843462914e-12,
+     "epoch": 0.0
+    }
+   ],
+   "T-hijitter-withCrop": [
+    {
+     "rows": 1701,
+     "max_squared_ratio": 0.0,
+     "epoch": 0.0
+    },
+    {
+     "rows": 1701,
+     "max_squared_ratio": 2.312988843462914e-12,
+     "epoch": 0.0
+    }
+   ],
+   "W-T-hijitter-withCrop": [
+    {
+     "rows": 1701,
+     "max_squared_ratio": 0.0,
+     "epoch": 0.0
+    },
+    {
+     "rows": 1701,
+     "max_squared_ratio": 0.0,
+     "epoch": 0.0
+    }
+   ]
+  }
+ },
+ "navigation": {
+  "scope": "Explicit spiceinit commands in non-negative local workflows. EXIT_0 is a process return code only. Dedicated service tests and full workflow results are reported separately.",
+  "shapes": {
+   "default": {
+    "EXIT_0": 3
+   },
+   "ellipsoid": {
+    "EXIT_0": 18
+   },
+   "system": {
+    "EXIT_0": 32
+   },
+   "user": {
+    "EXIT_0": 2
+   }
+  },
+  "calls": [
+   {
+    "id": "T-hijitter-withCrop",
+    "step": 2,
+    "shape": "default",
+    "input": "output/red5.cub",
+    "model": "",
+    "ck": "output/jitter.bc",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "REVIEW"
+   },
+   {
+    "id": "S-LRO-717-system",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-LRO-717-ellipsoid",
+    "step": 1,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-LRO-012-system",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-LRO-012-ellipsoid",
+    "step": 1,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-Apollo15-system",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-Apollo15-ellipsoid",
+    "step": 1,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-ShadowCam-system",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-ShadowCam-ellipsoid",
+    "step": 1,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-ShadowCam-user",
+    "step": 1,
+    "shape": "user",
+    "input": "scene.cub",
+    "model": "@data@/base/dems/ldem_128ppd_Mar2011_clon180_radius_pad.cub",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-CTX-system",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-CTX-ellipsoid",
+    "step": 1,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-CTX-user",
+    "step": 1,
+    "shape": "user",
+    "input": "scene.cub",
+    "model": "@data@/base/dems/molaMarsPlanetaryRadius0005.cub",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-Apollo15-camrange",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-Apollo15-caminfo",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "REVIEW"
+   },
+   {
+    "id": "S-Apollo15-camstats",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "REVIEW"
+   },
+   {
+    "id": "S-Apollo15-footprintinit",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-Apollo15-cam2map",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-Apollo15-phocube",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-ShadowCam-camrange",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-ShadowCam-caminfo",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-ShadowCam-camstats",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-ShadowCam-footprintinit",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-ShadowCam-cam2map",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-ShadowCam-phocube",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-CTX-camrange",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-CTX-caminfo",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-CTX-camstats",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-CTX-footprintinit",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-CTX-cam2map",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-CTX-phocube",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-ckwriter",
+    "step": 1,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-spkwriter",
+    "step": 1,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-NAC-full-M181058717LE",
+    "step": 2,
+    "shape": "system",
+    "input": "raw.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-NAC-full-M181058717LE",
+    "step": 8,
+    "shape": "system",
+    "input": "region.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-NAC-full-M181073012LE",
+    "step": 2,
+    "shape": "system",
+    "input": "raw.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-NAC-full-M181073012LE",
+    "step": 8,
+    "shape": "system",
+    "input": "region.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-ale-ctx",
+    "step": 1,
+    "shape": "ellipsoid",
+    "input": "ctx.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-geom-MGS",
+    "step": 2,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-geom-Viking2",
+    "step": 2,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-geom-Viking1",
+    "step": 1,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-geom-Hayabusa2",
+    "step": 2,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-geom-MDIS-EN0089576657M",
+    "step": 1,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-geom-MDIS-EW0031592574E",
+    "step": 1,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-geom-MDIS-EW0061073619F",
+    "step": 1,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-geom-MDIS-EW0089570936I",
+    "step": 1,
+    "shape": "ellipsoid",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-geom-themis-I02343002RDR",
+    "step": 2,
+    "shape": "ellipsoid",
+    "input": "product.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-geom-themis-V05642009RDR",
+    "step": 2,
+    "shape": "ellipsoid",
+    "input": "product.odd.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-CTX-stats-outputs",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "R-hijitter-default",
+    "step": 2,
+    "shape": "default",
+    "input": "output/red5.cub",
+    "model": "",
+    "ck": "output/jitter.bc",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "REVIEW"
+   },
+   {
+    "id": "W-T-hijitter-withCrop",
+    "step": 2,
+    "shape": "default",
+    "input": "output/red5.cub",
+    "model": "",
+    "ck": "output/jitter.bc",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "W-S-CTX-cam2map",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "W-S-Apollo15-cam2map",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "W-S-ShadowCam-cam2map",
+    "step": 1,
+    "shape": "system",
+    "input": "scene.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   },
+   {
+    "id": "S-CTX-P01-chain",
+    "step": 2,
+    "shape": "system",
+    "input": "raw.cub",
+    "model": "",
+    "ck": "",
+    "exit": 0,
+    "state": "EXIT_0",
+    "workflow": "PASS"
+   }
+  ],
+  "services": {
+   "WEB-loopback": "PASS",
+   "WEB-USGS": "PASS",
+   "WEB-SpiceQL": "PASS",
+   "WEB-Terrain": "PASS"
+  }
+ },
+ "file_outputs": {
+  "counts": {
+   "CNET": {
+    "CLOSE": 12,
+    "IDENTICAL": 47
+   },
+   "TEXT": {
+    "IDENTICAL": 38,
+    "CLOSE": 1
+   },
+   "BINARY": {
+    "IDENTICAL": 40
+   }
+  },
+  "reference": {
+   "points": 13219,
+   "measures": 7709
+  },
+  "measured": {
+   "points": 13219,
+   "measures": 7709
+  },
+  "raw_exact": 37,
+  "public": 90,
+  "public_counts": {
+   "DIFFERENT": 10,
+   "IDENTICAL": 80
+  },
+  "pairs": {
+   "DIFFERENT / DIFFERENT": 10,
+   "IDENTICAL / IDENTICAL": 80
+  }
+ },
+ "public_images": {
+  "counts": {
+   "EXACT": 549,
+   "DIFFERENT": 24,
+   "CLOSE": 39,
+   "FORMAT": 8
+  },
+  "cubediff": {
+   "IDENTICAL": 601,
+   "DIFFERENT": 14,
+   "GRID_MISMATCH": 5
+  },
+  "images": 620,
+  "samples": 587244947,
+  "over": 5266142,
+  "metadata_differences": 9,
+  "available": 620
+ },
+ "precision_notes": {
+  "S-network-noproj": "修正地形求交与适用的网格取整后，独立 Linux 对照 REVIEW，像元超差 524",
+  "T-tgocassismos-default": "独立取整对照主图、跟踪图、标定与公共区域均一致，原多余行全部为空",
+  "T-ringspt-imagePosition": "核对 80 个数值及文件名、UTC，字段超差 0 个，最大绝对差 0",
+  "T-hijitter-withCrop": "局部插值 Linux 对照相差 0 个整数像元，最大差 0 级，特殊值差 0 个。已复核跨半整数边界 0 个。上轮差异位置编码一致 9/9，量化前记录齐全 9/9。",
+  "R-hijitter-default": "局部插值 Linux 对照相差 0 个整数像元，最大差 0 级，特殊值差 0 个。已复核跨半整数边界 0 个。上轮差异位置编码一致 9/9，量化前记录齐全 9/9。",
+  "W-T-hijitter-withCrop": "局部插值 Linux 对照相差 0 个整数像元，最大差 0 级，特殊值差 0 个。已复核跨半整数边界 0 个。上轮差异位置编码一致 9/9，量化前记录齐全 9/9。",
+  "W-R-thmproc-vis": "修正地形求交与适用的网格取整后，独立 Linux 对照 PASS，像元超差 0",
+  "R-thmproc-vis": "修正地形求交与适用的网格取整后，独立 Linux 对照 PASS，像元超差 0",
+  "T-thmbasemap1-dayonly": "半径标准差相对独立两遍计算最大差 2.3046e-07 米，采用修正地形的两遍对照最大差 2.320007e-09 米",
+  "T-thmbasemap1-nightonly": "半径标准差相对独立两遍计算最大差 6.319e-07 米，采用修正地形的两遍对照最大差 2.320007e-09 米",
+  "CPP-UnitTestImagePolygon": "原始 7 条失败断言全部复核，独立 C++ 对照 1/1 通过。保留上游轮廓，另测可见地表首个交点",
+  "CPP-FunctionalTestsIsisminer_c935ce0f6686": "原断言通过",
+  "CPP-FunctionalTestsCamstats": "标准差与 Linux 逐点精确求和相差 2.700062e-09 米，采用修正地形的精确对照相差 7.105427e-15 米",
+  "CPP-FunctionalTestsShadow": "本次求交 10177 次，独立关闭边界缓存的 Linux 对照 10177 次",
+  "OBJ-ProcessMapMosaic": "公共区和修正后的 Linux 网格相同，额外边界为空",
+  "OBJ-ProcessExportPds4": "25 处日期与运行时段相符，重建整份 97,628 字节输出的 SHA-256 一致",
+  "CPP-ClipperPushBroomCameraTests": "Nac CSV 反算与 Linux 最大差 0 像素，往返最大差 1.2793e-05 像素，直接调用与 Linux 最大差 0 度、0 像素。Wac CSV 反算与 Linux 最大差 0 像素，往返最大差 0.00010733 像素，直接调用与 Linux 最大差 0 度、0 像素",
+  "OBJ-DawnVirCamera": "Vir CSV 反算与 Linux 最大差 0 像素，往返最大差 1.356e-06 像素，直接调用与 Linux 最大差 0 度、0 像素",
+  "OBJ-DatabaseFactory": "仅多出 MySQL 驱动。已在本地创建并移除有效的 QMYSQL 实例，全程未打开数据库连接",
+  "OBJ-ImageOverlapSet": "原断言通过"
+ },
+ "diagnosis": {
+  "counts": {
+   "MATCH": 24
+  },
+  "rows": {
+   "S-network-skymap": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "插值模式",
+    "note": "默认高精度和显式旧插值分别与 Linux 同模式的 11,179,040 个像元逐位一致，第 4224 列第 2369 行高精度值与直接相机变换相同"
+   },
+   "S-network-noproj": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "插值模式",
+    "note": "默认高精度和显式旧插值分别与 Linux 同模式的 2,880,000 个像元逐位一致"
+   },
+   "T-tgocassismos-default": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "旧网格取整",
+    "note": "主图、来源编号图各 13,595,720 个公共区像元一致，旧图各多一行 4,490 个空值"
+   },
+   "T-ringspt-imagePosition": {
+    "group": "回归",
+    "primary": "PASS",
+    "control": "MATCH",
+    "source": "回归",
+    "note": "原断言通过"
+   },
+   "S-network-cam2cam": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "插值模式",
+    "note": "默认高精度和显式旧插值分别与 Linux 同模式的 230,400 个像元逐位一致"
+   },
+   "S-maps-map2map": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "插值模式",
+    "note": "默认高精度和显式旧插值分别与 Linux 同模式的 373,704 个像元逐位一致"
+   },
+   "T-hijitter-withCrop": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "插值算法、俯仰率单位",
+    "note": "上游默认模式同算法 59,700,000 个编码一致，历史 9/9，统计量、35 条配准和 1,701 个姿态时刻一致。历史模式对旧版公开 RED4 超差 1,918,969 个，仍单列"
+   },
+   "R-hijitter-default": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "插值算法、俯仰率单位",
+    "note": "上游默认模式同算法 102,000,000 个编码一致，历史 9/9，统计量、35 条配准和 1,701 个姿态时刻一致。显式启用俯仰率修正后另验 102,000,000 个编码和 1,701 个姿态时刻，两处重叠区配准从 0、0 增至 21、16，独立互相关 35 个高相关点两轴偏移均不超过 1 像元。修正模式对旧公开 RED4 差异 2,941,739 个，其中特殊值 12,121 个。历史模式对旧版公开 RED4 超差 2,575,290 个，仍单列"
+   },
+   "W-T-hijitter-withCrop": {
+    "group": "回归",
+    "primary": "PASS",
+    "control": "MATCH",
+    "source": "回归",
+    "note": "上游默认模式同算法 59,700,000 个编码一致，历史 9/9，统计量、35 条配准和 1,701 个姿态时刻一致"
+   },
+   "W-R-thmproc-vis": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "旧求交实现",
+    "note": "修正地形标志及自动网格后与 Linux 的 9 幅栅格逐字节相同"
+   },
+   "R-thmproc-vis": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "旧求交实现",
+    "note": "修正地形标志及自动网格后与 Linux 的 9 幅栅格逐字节相同"
+   },
+   "S-apollo-pan-stitch": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "插值模式",
+    "note": "默认高精度和显式旧插值分别与 Linux 同模式的 61,120,400 个像元逐位一致"
+   },
+   "T-thmbasemap1-dayonly": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "旧方差算法",
+    "note": "影像与修正地形后的 Linux 一致，3 个标准差对精确求和最大差 2.316e-09 米"
+   },
+   "T-thmbasemap1-nightonly": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "旧方差算法",
+    "note": "影像与修正地形后的 Linux 一致，3 个标准差对精确求和最大差 2.316e-09 米"
+   },
+   "CPP-UnitTestImagePolygon": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "地形首交点及旧轮廓基准",
+    "note": "原始 7 条失败断言全部复核，独立 C++ 对照 1/1 通过。外接框、质心和 24 条视线符合修正对照"
+   },
+   "CPP-FunctionalTestsIsisminer_c935ce0f6686": {
+    "group": "回归",
+    "primary": "PASS",
+    "control": "MATCH",
+    "source": "回归",
+    "note": "原断言通过"
+   },
+   "CPP-FunctionalTestsCamstats": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "旧方差算法",
+    "note": "原始 1 条失败断言全部复核，独立 C++ 对照 1/1 通过。10,000 点精确复算差 2.282e-11 米。另测 50 条射线及 20 个异常向量，火星近地平线 78 命中、30 未命中，交点 Y 坐标最大差 1.376e-06 米。水星 331 条视线，239 命中、92 未命中，首个交点最大差 6.037e-07 米"
+   },
+   "CPP-FunctionalTestsShadow": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "旧缓存计数",
+    "note": "原始 1 条失败断言全部复核，独立 C++ 对照 1/1 通过。求交 10,177 次，独立重跑同一时间和地形的 10,000 个像元与无缓存 Linux 一致"
+   },
+   "OBJ-ProcessMapMosaic": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "旧网格取整",
+    "note": "7,243,050 个公共区像元一致，旧图多一行 2,215 个空值"
+   },
+   "OBJ-ProcessExportPds4": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "运行日期",
+    "note": "25 处日期与运行时段相符，重建整份 97,628 字节输出的 SHA-256 一致"
+   },
+   "CPP-ClipperPushBroomCameraTests": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "浮点末位",
+    "note": "原始 4 条失败断言全部复核，独立 C++ 对照 2/2 通过。8 个位置的光线、坐标和反算与 Linux 一致，三轴椭球独立复算最大位置差 1.177e-09 米"
+   },
+   "OBJ-DawnVirCamera": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "浮点末位",
+    "note": "5 个位置的光线、坐标和反算与 Linux 一致，三轴椭球独立复算最大位置差 2.406e-08 米"
+   },
+   "OBJ-DatabaseFactory": {
+    "group": "复核",
+    "primary": "REVIEW",
+    "control": "MATCH",
+    "source": "驱动配置",
+    "note": "额外提供 MySQL 驱动，未联网。SQLite 内存写入、提交、回滚、读取和释放通过"
+   },
+   "OBJ-ImageOverlapSet": {
+    "group": "回归",
+    "primary": "PASS",
+    "control": "MATCH",
+    "source": "回归",
+    "note": "原断言通过"
+   }
+  }
+ },
+ "terrain": {
+  "MATCH": 13
+ },
+ "review29": {
+  "MATCH": 29
+ },
+ "baseline": {
+  "counts": {
+   "PASS": 2050
+  },
+  "revised": {
+   "T-cam2map-mpp": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "193 个字段符合 Linux 修正版，3 个边缘恢复点逐个符合独立反算，2 幅共 1443435 个像元，差异 0，最大 0 ULP，超差与特殊值变化均为 0"
+   },
+   "T-cam2map-rngmap": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "65 个字段符合 Linux 修正版，5 个边缘恢复点逐个符合独立反算，1 幅共 1358196 个像元，差异 0，最大 0 ULP，超差与特殊值变化均为 0"
+   },
+   "T-fx-camera": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "Linux 同算法地形，546 个字段，13 幅图。546 个字段与同算法 Linux 复算相符，13 幅共 162500 个像元，差异 1，最大 1 ULP，超差与特殊值变化均为 0"
+   },
+   "T-cnettable-append": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "Linux 同算法地形，5,335 个字段，0 幅图。5335 个字段与同算法 Linux 复算相符，0 幅影像与逐像元核验记录一致"
+   },
+   "T-mocproc-case01": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "161 个字段符合 Linux 修正版，142 个边缘恢复点逐个符合独立反算，3 幅共 8226090 个像元，差异 5，最大 1 ULP，超差与特殊值变化均为 0"
+   },
+   "T-mocproc-case02": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "161 个字段符合 Linux 修正版，212 个边缘恢复点逐个符合独立反算，3 幅共 7616286 个像元，差异 24，最大 1 ULP，超差与特殊值变化均为 0"
+   },
+   "T-hijitter-withCrop": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "Linux 同算法与上游俯仰模式，9,031 个字段，4 幅图。上游默认模式同算法 59,700,000 个编码一致，历史 9/9，统计量、35 条配准和 1,701 个姿态时刻一致。历史模式对旧版公开 RED4 超差 1,918,969 个，仍单列"
+   },
+   "T-thmbasemap1-dayonly": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "独立半径标准差与 Linux 地形，279 个字段，1 幅图。影像与修正地形后的 Linux 一致，3 个标准差对精确求和最大差 2.316e-09 米"
+   },
+   "T-thmbasemap1-nightonly": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "独立半径标准差与 Linux 地形，279 个字段，1 幅图。影像与修正地形后的 Linux 一致，3 个标准差对精确求和最大差 2.316e-09 米"
+   },
+   "T-tgocassismos-default": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "精确网格与公共区，107 个字段，2 幅图。主图、来源编号图各 13,595,720 个公共区像元一致，旧图各多一行 4,490 个空值"
+   },
+   "S-Apollo15-caminfo": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "Linux 同算法地形，177 个字段，1 幅图。177 个字段与同算法 Linux 复算相符，1 幅影像与逐像元核验记录一致"
+   },
+   "S-Apollo15-camstats": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "Linux 同算法地形，175 个字段，1 幅图。175 个字段与同算法 Linux 复算相符，1 幅影像与逐像元核验记录一致"
+   },
+   "S-network-cam2cam": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "Linux 高精度插值，43 个字段，1 幅图。默认高精度和显式旧插值分别与 Linux 同模式的 230,400 个像元逐位一致"
+   },
+   "S-network-skymap": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "Linux 高精度插值，68 个字段，1 幅图。默认高精度和显式旧插值分别与 Linux 同模式的 11,179,040 个像元逐位一致，第 4224 列第 2369 行高精度值与直接相机变换相同"
+   },
+   "S-network-noproj": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "Linux 高精度插值，39 个字段，1 幅图。默认高精度和显式旧插值分别与 Linux 同模式的 2,880,000 个像元逐位一致"
+   },
+   "S-maps-map2map": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "Linux 高精度插值，69 个字段，1 幅图。默认高精度和显式旧插值分别与 Linux 同模式的 373,704 个像元逐位一致"
+   },
+   "S-apollo-pan-stitch": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "Linux 高精度插值，35 个字段，1 幅图。默认高精度和显式旧插值分别与 Linux 同模式的 61,120,400 个像元逐位一致"
+   },
+   "R-hijitter-default": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "Linux 同算法与上游俯仰模式，9,001 个字段，4 幅图。上游默认模式同算法 102,000,000 个编码一致，历史 9/9，统计量、35 条配准和 1,701 个姿态时刻一致。显式启用俯仰率修正后另验 102,000,000 个编码和 1,701 个姿态时刻，两处重叠区配准从 0、0 增至 21、16，独立互相关 35 个高相关点两轴偏移均不超过 1 像元。修正模式对旧公开 RED4 差异 2,941,739 个，其中特殊值 12,121 个。历史模式对旧版公开 RED4 超差 2,575,290 个，仍单列"
+   },
+   "R-thmproc-vis": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "Linux 地形与网格修正，669 个字段，9 幅图。修正地形标志及自动网格后与 Linux 的 9 幅栅格逐字节相同"
+   },
+   "W-R-thmproc-vis": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "Linux 地形与网格修正，669 个字段，9 幅图。修正地形标志及自动网格后与 Linux 的 9 幅栅格逐字节相同"
+   },
+   "OBJ-ApolloMetricCamera": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "独立复算 LOLA 交点，经纬度各在 1e-10 度内，其余日志一致"
+   },
+   "OBJ-DatabaseFactory": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "额外提供 MySQL 驱动，未联网。SQLite 内存写入、提交、回滚、读取和释放通过"
+   },
+   "OBJ-DawnVirCamera": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "5 个位置的光线、坐标和反算与 Linux 一致，三轴椭球独立复算最大位置差 2.406e-08 米"
+   },
+   "OBJ-ProcessExportPds4": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "25 处日期与运行时段相符，重建整份 97,628 字节输出的 SHA-256 一致"
+   },
+   "OBJ-ProcessMapMosaic": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "7,243,050 个公共区像元一致，旧图多一行 2,215 个空值"
+   },
+   "CPP-ClipperPushBroomCameraTests": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "原始 4 条失败断言全部复核，独立 C++ 对照 2/2 通过。8 个位置的光线、坐标和反算与 Linux 一致，三轴椭球独立复算最大位置差 1.177e-09 米"
+   },
+   "CPP-FunctionalTestsCamstats": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "原始 1 条失败断言全部复核，独立 C++ 对照 1/1 通过。10,000 点精确复算差 2.282e-11 米。另测 50 条射线及 20 个异常向量，火星近地平线 78 命中、30 未命中，交点 Y 坐标最大差 1.376e-06 米。水星 331 条视线，239 命中、92 未命中，首个交点最大差 6.037e-07 米"
+   },
+   "CPP-FunctionalTestsPhotomet": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "四组 Photomet 统计量通过 Linux 首交点基准。4 个独立 C++ 对照通过，原版 10 条差异与历史记录相符"
+   },
+   "CPP-FunctionalTestsShadow": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "原始 1 条失败断言全部复核，独立 C++ 对照 1/1 通过。求交 10,177 次，独立重跑同一时间和地形的 10,000 个像元与无缓存 Linux 一致"
+   },
+   "CPP-TgoCassisModuleTests": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "四波段有效数及求和通过高精度基准。独立 C++ 对照通过，PAN、RED 实图复现原始 4 条失败断言，四波段共 8785953 个像元，差异 1，超差和特殊值变化均为 0"
+   },
+   "CPP-UnitTestImagePolygon": {
+    "status": "PASS",
+    "original": "REVIEW",
+    "note": "原始 7 条失败断言全部复核，独立 C++ 对照 1/1 通过。外接框、质心和 24 条视线符合修正对照"
+   }
+  }
+ },
+ "historical_counts": {
+  "PASS": 2019,
+  "REVIEW": 31
+ }
+}

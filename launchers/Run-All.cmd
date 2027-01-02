@@ -2,6 +2,10 @@
 setlocal DisableDelayedExpansion
 pushd "%~dp0" || exit /b 2
 echo Native Windows x64 ISIS test suite
+set "ISIS_STABLE_WARP="
+set "ISIS_MOC_EDGE="
+echo MOC edge recovery is on. Read the final results in REPORT.txt and baseline.tsv.
+echo ISIS quad interpolation defaults to extended precision. W- cases are double controls.
 echo Keep this drive connected until FINISHED. The GUI checks close themselves.
 echo Live checks use the public CTX label, an MRO time range, and USGS Mars elevation data.
 echo For a fully offline run use Run-Offline.cmd.

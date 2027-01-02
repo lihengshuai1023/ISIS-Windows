@@ -32,14 +32,20 @@ def output_files(w):
 def params(env):
     return {'@data@':env['ISISDATA'].replace('\\','/'),'@root@':env['ISISROOT'].replace('\\','/'),
             '@samples@':env['ISIS_SAMPLES'].replace('\\','/')}
-def process(case,cwd,env,expected=None,save=None,linux_replay=None):
+def process(case,cwd,env,expected=None,save=None,linux_replay=None,*,legacy_control=False):
     for d in ['input','output','tmp','home/.Isis','cache']:
         (cwd/d).mkdir(parents=True,exist_ok=True)
     env=env.copy()
     env.pop('ISIS_STABLE_WARP',None)
+    if legacy_control:
+        if not WIN or case.get('stable_warp') or case.get('paired_with'):
+            raise ValueError('Legacy control requires an unpaired Windows workflow')
+        env['ISIS_STABLE_WARP']='legacy'
     if case.get('stable_warp'):
         if WIN:
-            env['ISIS_STABLE_WARP']='1'
+            # Only the paired W- trials intentionally exercise local double.
+            # A normal HiRISE science run should use the same precision as hijitter.
+            env['ISIS_STABLE_WARP']='1' if case.get('paired_with') else 'extended'
         else:
             # Only the opt-in reference trials load this locally built calculation.
             oracle=Path(env['ISIS_VALIDATION_FIXED_BIN'])/'bilinear/libreferencewarp.so'

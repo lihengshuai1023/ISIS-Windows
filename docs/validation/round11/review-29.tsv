@@ -1,0 +1,30 @@
+﻿用例	历史原判	独立复核	历史基准超差数	高精度像元流	旧模式像元流	依据
+S-network-skymap	REVIEW	MATCH	32118	EXACT	EXACT	默认高精度和显式旧插值分别与 Linux 同模式的 11,179,040 个像元逐位一致，第 4224 列第 2369 行高精度值与直接相机变换相同
+S-network-cam2cam	REVIEW	MATCH	9	EXACT	EXACT	默认高精度和显式旧插值分别与 Linux 同模式的 230,400 个像元逐位一致
+S-network-noproj	REVIEW	MATCH	535	EXACT	EXACT	默认高精度和显式旧插值分别与 Linux 同模式的 2,880,000 个像元逐位一致
+S-maps-map2map	REVIEW	MATCH	121	EXACT	EXACT	默认高精度和显式旧插值分别与 Linux 同模式的 373,704 个像元逐位一致
+S-apollo-pan-stitch	REVIEW	MATCH	62	EXACT	EXACT	默认高精度和显式旧插值分别与 Linux 同模式的 61,120,400 个像元逐位一致
+R-thmproc-vis	REVIEW	MATCH	826			修正地形标志及自动网格后与 Linux 的 9 幅栅格逐字节相同
+W-R-thmproc-vis	REVIEW	MATCH	826			修正地形标志及自动网格后与 Linux 的 9 幅栅格逐字节相同
+T-thmbasemap1-dayonly	REVIEW	MATCH	0			影像与修正地形后的 Linux 一致，3 个标准差对精确求和最大差 2.316e-09 米
+T-thmbasemap1-nightonly	REVIEW	MATCH	0			影像与修正地形后的 Linux 一致，3 个标准差对精确求和最大差 2.316e-09 米
+T-tgocassismos-default	REVIEW	MATCH				主图、来源编号图各 13,595,720 个公共区像元一致，旧图各多一行 4,490 个空值
+OBJ-ProcessMapMosaic	REVIEW	MATCH				7,243,050 个公共区像元一致，旧图多一行 2,215 个空值
+R-hijitter-default	REVIEW	MATCH	946			上游默认模式同算法 102,000,000 个编码一致，历史 9/9，统计量、35 条配准和 1,701 个姿态时刻一致。显式启用俯仰率修正后另验 102,000,000 个编码和 1,701 个姿态时刻，两处重叠区配准从 0、0 增至 21、16，独立互相关 35 个高相关点两轴偏移均不超过 1 像元。修正模式对旧公开 RED4 差异 2,941,739 个，其中特殊值 12,121 个。历史模式对旧版公开 RED4 超差 2,575,290 个，仍单列
+T-hijitter-withCrop	REVIEW	MATCH	764			上游默认模式同算法 59,700,000 个编码一致，历史 9/9，统计量、35 条配准和 1,701 个姿态时刻一致。历史模式对旧版公开 RED4 超差 1,918,969 个，仍单列
+CPP-FunctionalTestsCamstats	REVIEW	MATCH				原始 1 条失败断言全部复核，独立 C++ 对照 1/1 通过。10,000 点精确复算差 2.282e-11 米。另测 50 条射线及 20 个异常向量，火星近地平线 78 命中、30 未命中，交点 Y 坐标最大差 1.376e-06 米。水星 331 条视线，239 命中、92 未命中，首个交点最大差 6.037e-07 米
+CPP-FunctionalTestsShadow	REVIEW	MATCH				原始 1 条失败断言全部复核，独立 C++ 对照 1/1 通过。求交 10,177 次，独立重跑同一时间和地形的 10,000 个像元与无缓存 Linux 一致
+OBJ-DatabaseFactory	REVIEW	MATCH				额外提供 MySQL 驱动，未联网。SQLite 内存写入、提交、回滚、读取和释放通过
+CPP-ClipperPushBroomCameraTests	REVIEW	MATCH				原始 4 条失败断言全部复核，独立 C++ 对照 2/2 通过。8 个位置的光线、坐标和反算与 Linux 一致，三轴椭球独立复算最大位置差 1.177e-09 米
+OBJ-DawnVirCamera	REVIEW	MATCH				5 个位置的光线、坐标和反算与 Linux 一致，三轴椭球独立复算最大位置差 2.406e-08 米
+CPP-UnitTestImagePolygon	REVIEW	MATCH				原始 7 条失败断言全部复核，独立 C++ 对照 1/1 通过。外接框、质心和 24 条视线符合修正对照
+OBJ-ProcessExportPds4	REVIEW	MATCH				25 处日期与运行时段相符，重建整份 97,628 字节输出的 SHA-256 一致
+T-mocproc-case01	REVIEW	MATCH	4412			161 个字段与同算法 Linux 复算相符，3 幅共 8226090 个像元，差异 5，最大 1 ULP，超差与特殊值变化均为 0
+T-mocproc-case02	REVIEW	MATCH	3035			161 个字段与同算法 Linux 复算相符，3 幅共 7616286 个像元，差异 24，最大 1 ULP，超差与特殊值变化均为 0
+T-fx-camera	REVIEW	MATCH	399			546 个字段与同算法 Linux 复算相符，13 幅共 162500 个像元，差异 1，最大 1 ULP，超差与特殊值变化均为 0
+S-Apollo15-camstats	REVIEW	MATCH	0			175 个字段与同算法 Linux 复算相符，1 幅影像与逐像元核验记录一致
+S-Apollo15-caminfo	REVIEW	MATCH	0			177 个字段与同算法 Linux 复算相符，1 幅影像与逐像元核验记录一致
+T-cnettable-append	REVIEW	MATCH				5335 个字段与同算法 Linux 复算相符，0 幅影像与逐像元核验记录一致
+OBJ-ApolloMetricCamera	REVIEW	MATCH				独立复算 LOLA 交点，经纬度各在 1e-10 度内，其余日志一致
+CPP-FunctionalTestsPhotomet	REVIEW	MATCH				4 个独立 C++ 对照通过，原版 10 条差异与历史记录相符
+CPP-TgoCassisModuleTests	REVIEW	MATCH				独立 C++ 对照通过，PAN、RED 实图复现原始 4 条失败断言，四波段共 8785953 个像元，差异 1，超差和特殊值变化均为 0

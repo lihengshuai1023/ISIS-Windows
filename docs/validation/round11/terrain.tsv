@@ -1,0 +1,14 @@
+﻿用例	原标准	独立核验	说明
+T-mocproc-case01	REVIEW	MATCH	161 个字段与同算法 Linux 复算相符，3 幅共 8226090 个像元，差异 5，最大 1 ULP，超差与特殊值变化均为 0
+T-mocproc-case02	REVIEW	MATCH	161 个字段与同算法 Linux 复算相符，3 幅共 7616286 个像元，差异 24，最大 1 ULP，超差与特殊值变化均为 0
+T-fx-camera	REVIEW	MATCH	546 个字段与同算法 Linux 复算相符，13 幅共 162500 个像元，差异 1，最大 1 ULP，超差与特殊值变化均为 0
+S-Apollo15-camstats	REVIEW	MATCH	175 个字段与同算法 Linux 复算相符，1 幅影像与逐像元核验记录一致
+S-Apollo15-caminfo	REVIEW	MATCH	177 个字段与同算法 Linux 复算相符，1 幅影像与逐像元核验记录一致
+T-cnettable-append	REVIEW	MATCH	5335 个字段与同算法 Linux 复算相符，0 幅影像与逐像元核验记录一致
+T-phoempglobal-case01	PASS	MATCH	18 个相角与独立最小化结果相符，原文本差异仍单列
+OBJ-ApolloMetricCamera	REVIEW	MATCH	独立复算 LOLA 交点，经纬度各在 1e-10 度内，其余日志一致
+OBJ-UpturnedEllipsoidTransverseAzimuthal	PASS	MATCH	与原值相符或仅有同一经线的正负 180 度表示差异
+CPP-FunctionalTestsPhotomet	REVIEW	MATCH	4 个独立 C++ 对照通过，原版 10 条差异与历史记录相符
+CPP-TgoCassisModuleTests	REVIEW	MATCH	独立 C++ 对照通过，PAN、RED 实图复现原始 4 条失败断言，四波段共 8785953 个像元，差异 1，超差和特殊值变化均为 0
+T-vims2isis-calibrated	PASS	MATCH	校准导入及 51 条 PVL 模板检查通过
+T-vims2isis-uncalibrated	PASS	MATCH	未校准导入通过

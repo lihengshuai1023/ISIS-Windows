@@ -1,0 +1,304 @@
+﻿ISIS 10.0.0 Windows x64 测试报告
+实机 Windows  |  Windows 10.0.19045  |  包含联网检查
+批次  20270102-075402Z-9b43d92b
+版本  isis-10.0.0-asp4-win64-731d9b0d57f64982a441199a0aa79d741e789c37444e7f3d024373ec03fc4b20
+四叉树插值默认使用扩展精度。选中的 12 项 W- 对照保留局部双精度，历史基准不变。
+CaSSIS 默认模式附加复核（单列）  MATCH    详见本批次 CaSSIS 子目录和 cassis-default.log
+本次完成 2050/2050 项。完整计划 2050 项，本次范围外 0 项。
+默认开启 MOC 相机前向投影边缘修正。高精度插值与上游俯仰默认模式不变。
+本次选中 31 项更新基准，其中 0 项需检查。原始判定见 results.jsonl 和 results.csv。
+    T-cam2map-mpp    PASS    193 个字段符合 Linux 修正版，3 个边缘恢复点逐个符合独立反算，2 幅共 1443435 个像元，差异 0，最大 0 ULP，超差与特殊值变化均为 0
+    T-cam2map-rngmap    PASS    65 个字段符合 Linux 修正版，5 个边缘恢复点逐个符合独立反算，1 幅共 1358196 个像元，差异 0，最大 0 ULP，超差与特殊值变化均为 0
+    T-mocproc-case01    PASS    161 个字段符合 Linux 修正版，142 个边缘恢复点逐个符合独立反算，3 幅共 8226090 个像元，差异 5，最大 1 ULP，超差与特殊值变化均为 0
+    T-mocproc-case02    PASS    161 个字段符合 Linux 修正版，212 个边缘恢复点逐个符合独立反算，3 幅共 7616286 个像元，差异 24，最大 1 ULP，超差与特殊值变化均为 0
+当前基准结果，逐项依据见 baseline.tsv
+通过 2050 项，待复核 0 项，失败 0 项，跳过 0 项
+总耗时 136.4 分钟，已核实并复用 0 项同版本记录
+
+历史基准原判    {'PASS': 2019, 'REVIEW': 31}。以下栅格统计、上游断言和原始日志保留历史判定。
+栅格检查覆盖 1115 幅输出，共 4,666,565,650 个波段像元
+像元字节完全相同 1048 幅，容差内 45 幅，超差 20 幅，格式不同 2 幅
+可逐点比较的输出中共有 44,061 个超差像元
+
+PASS 表示该用例的检查通过。命令启动检查和交互窗口检查各有范围。
+REVIEW 包含 Linux 基准或独立类输出差异、上游 C++ 测试的断言失败和跳过。
+FAIL 包含执行失败、超时、服务异常和预期产物缺失等情况。
+SKIP 表示跳过。离线时跳过三项外网检查，本机选核服务仍会运行。
+W- 开头的项目单独验证局部双线性插值，不替代默认算法的结果。
+请保留 results 文件夹，安全移除 U 盘后再切换系统。
+
+专项独立复核，MATCH 29 项，CHECK 0 项。详见 review-29.tsv。
+原始结果与独立复核分别计数。旧基准差异仍显示 REVIEW。双模式影像见 warp 目录。
+
+HiRISE 原始用例不设置俯仰模式，验证上游默认行为。
+R-hijitter-default 仅在第二次计算时设置 ISIS_HIJITTER_PITCH=rate。请同时查看独立核验。
+
+本轮专项独立核验，详见 diagnosis.tsv
+已记录 24 项，MATCH 24 项，CHECK 0 项。
+MATCH 表示符合所列独立对照，CHECK 表示有新差异或证据不全。
+原始判定单列。公开旧版 RED4 的差异与绝对测绘精度仍需单独核实。
+    S-network-skymap    REVIEW / MATCH    插值模式    默认高精度和显式旧插值分别与 Linux 同模式的 11,179,040 个像元逐位一致，第 4224 列第 2369 行高精度值与直接相机变换相同
+    S-network-noproj    REVIEW / MATCH    插值模式    默认高精度和显式旧插值分别与 Linux 同模式的 2,880,000 个像元逐位一致
+    T-tgocassismos-default    REVIEW / MATCH    旧网格取整    主图、来源编号图各 13,595,720 个公共区像元一致，旧图各多一行 4,490 个空值
+    T-ringspt-imagePosition    PASS / MATCH    回归    原断言通过
+    S-network-cam2cam    REVIEW / MATCH    插值模式    默认高精度和显式旧插值分别与 Linux 同模式的 230,400 个像元逐位一致
+    S-maps-map2map    REVIEW / MATCH    插值模式    默认高精度和显式旧插值分别与 Linux 同模式的 373,704 个像元逐位一致
+    T-hijitter-withCrop    REVIEW / MATCH    插值算法、俯仰率单位    上游默认模式同算法 59,700,000 个编码一致，历史 9/9，统计量、35 条配准和 1,701 个姿态时刻一致。历史模式对旧版公开 RED4 超差 1,918,969 个，仍单列
+    R-hijitter-default    REVIEW / MATCH    插值算法、俯仰率单位    上游默认模式同算法 102,000,000 个编码一致，历史 9/9，统计量、35 条配准和 1,701 个姿态时刻一致。显式启用俯仰率修正后另验 102,000,000 个编码和 1,701 个姿态时刻，两处重叠区配准从 0、0 增至 21、16，独立互相关 35 个高相关点两轴偏移均不超过 1 像元。修正模式对旧公开 RED4 差异 2,941,739 个，其中特殊值 12,121 个。历史模式对旧版公开 RED4 超差 2,575,290 个，仍单列
+    W-T-hijitter-withCrop    PASS / MATCH    回归    上游默认模式同算法 59,700,000 个编码一致，历史 9/9，统计量、35 条配准和 1,701 个姿态时刻一致
+    W-R-thmproc-vis    REVIEW / MATCH    旧求交实现    修正地形标志及自动网格后与 Linux 的 9 幅栅格逐字节相同
+    R-thmproc-vis    REVIEW / MATCH    旧求交实现    修正地形标志及自动网格后与 Linux 的 9 幅栅格逐字节相同
+    S-apollo-pan-stitch    REVIEW / MATCH    插值模式    默认高精度和显式旧插值分别与 Linux 同模式的 61,120,400 个像元逐位一致
+    T-thmbasemap1-dayonly    REVIEW / MATCH    旧方差算法    影像与修正地形后的 Linux 一致，3 个标准差对精确求和最大差 2.316e-09 米
+    T-thmbasemap1-nightonly    REVIEW / MATCH    旧方差算法    影像与修正地形后的 Linux 一致，3 个标准差对精确求和最大差 2.316e-09 米
+    CPP-UnitTestImagePolygon    REVIEW / MATCH    地形首交点及旧轮廓基准    原始 7 条失败断言全部复核，独立 C++ 对照 1/1 通过。外接框、质心和 24 条视线符合修正对照
+    CPP-FunctionalTestsIsisminer_c935ce0f6686    PASS / MATCH    回归    原断言通过
+    CPP-FunctionalTestsCamstats    REVIEW / MATCH    旧方差算法    原始 1 条失败断言全部复核，独立 C++ 对照 1/1 通过。10,000 点精确复算差 2.282e-11 米。另测 50 条射线及 20 个异常向量，火星近地平线 78 命中、30 未命中，交点 Y 坐标最大差 1.376e-06 米。水星 331 条视线，239 命中、92 未命中，首个交点最大差 6.037e-07 米
+    CPP-FunctionalTestsShadow    REVIEW / MATCH    旧缓存计数    原始 1 条失败断言全部复核，独立 C++ 对照 1/1 通过。求交 10,177 次，独立重跑同一时间和地形的 10,000 个像元与无缓存 Linux 一致
+    OBJ-ProcessMapMosaic    REVIEW / MATCH    旧网格取整    7,243,050 个公共区像元一致，旧图多一行 2,215 个空值
+    OBJ-ProcessExportPds4    REVIEW / MATCH    运行日期    25 处日期与运行时段相符，重建整份 97,628 字节输出的 SHA-256 一致
+    CPP-ClipperPushBroomCameraTests    REVIEW / MATCH    浮点末位    原始 4 条失败断言全部复核，独立 C++ 对照 2/2 通过。8 个位置的光线、坐标和反算与 Linux 一致，三轴椭球独立复算最大位置差 1.177e-09 米
+    OBJ-DawnVirCamera    REVIEW / MATCH    浮点末位    5 个位置的光线、坐标和反算与 Linux 一致，三轴椭球独立复算最大位置差 2.406e-08 米
+    OBJ-DatabaseFactory    REVIEW / MATCH    驱动配置    额外提供 MySQL 驱动，未联网。SQLite 内存写入、提交、回滚、读取和释放通过
+    OBJ-ImageOverlapSet    PASS / MATCH    回归    原断言通过
+
+专项复核详见 precision.tsv，独立对照不改变原始判定。
+    S-network-noproj    修正地形求交与适用的网格取整后，独立 Linux 对照 REVIEW，像元超差 524
+    T-tgocassismos-default    独立取整对照主图、跟踪图、标定与公共区域均一致，原多余行全部为空
+    T-ringspt-imagePosition    核对 80 个数值及文件名、UTC，字段超差 0 个，最大绝对差 0
+    T-hijitter-withCrop    局部插值 Linux 对照相差 0 个整数像元，最大差 0 级，特殊值差 0 个。已复核跨半整数边界 0 个。上轮差异位置编码一致 9/9，量化前记录齐全 9/9。
+    R-hijitter-default    局部插值 Linux 对照相差 0 个整数像元，最大差 0 级，特殊值差 0 个。已复核跨半整数边界 0 个。上轮差异位置编码一致 9/9，量化前记录齐全 9/9。
+    W-T-hijitter-withCrop    局部插值 Linux 对照相差 0 个整数像元，最大差 0 级，特殊值差 0 个。已复核跨半整数边界 0 个。上轮差异位置编码一致 9/9，量化前记录齐全 9/9。
+    W-R-thmproc-vis    修正地形求交与适用的网格取整后，独立 Linux 对照 PASS，像元超差 0
+    R-thmproc-vis    修正地形求交与适用的网格取整后，独立 Linux 对照 PASS，像元超差 0
+    T-thmbasemap1-dayonly    半径标准差相对独立两遍计算最大差 2.3046e-07 米，采用修正地形的两遍对照最大差 2.320007e-09 米
+    T-thmbasemap1-nightonly    半径标准差相对独立两遍计算最大差 6.319e-07 米，采用修正地形的两遍对照最大差 2.320007e-09 米
+    CPP-UnitTestImagePolygon    原始 7 条失败断言全部复核，独立 C++ 对照 1/1 通过。保留上游轮廓，另测可见地表首个交点
+    CPP-FunctionalTestsIsisminer_c935ce0f6686    原断言通过
+    CPP-FunctionalTestsCamstats    标准差与 Linux 逐点精确求和相差 2.700062e-09 米，采用修正地形的精确对照相差 7.105427e-15 米
+    CPP-FunctionalTestsShadow    本次求交 10177 次，独立关闭边界缓存的 Linux 对照 10177 次
+    OBJ-ProcessMapMosaic    公共区和修正后的 Linux 网格相同，额外边界为空
+    OBJ-ProcessExportPds4    25 处日期与运行时段相符，重建整份 97,628 字节输出的 SHA-256 一致
+    CPP-ClipperPushBroomCameraTests    Nac CSV 反算与 Linux 最大差 0 像素，往返最大差 1.2793e-05 像素，直接调用与 Linux 最大差 0 度、0 像素。Wac CSV 反算与 Linux 最大差 0 像素，往返最大差 0.00010733 像素，直接调用与 Linux 最大差 0 度、0 像素
+    OBJ-DawnVirCamera    Vir CSV 反算与 Linux 最大差 0 像素，往返最大差 1.356e-06 像素，直接调用与 Linux 最大差 0 度、0 像素
+    OBJ-DatabaseFactory    仅多出 MySQL 驱动。已在本地创建并移除有效的 QMYSQL 实例，全程未打开数据库连接
+    OBJ-ImageOverlapSet    原断言通过
+
+spiceinit 与地形服务，逐步结果见 spiceinit.tsv。
+本地处理流程显式调用 spiceinit，正常退出 55/55 次。default 3/3，ellipsoid 18/18，system 32/32，user 2/2。
+该计数只检查命令退出码。影像、标定及后续步骤的判定以整条流程为准。
+    本机 spiceserver 回环选核    PASS
+    USGS 远程选核    PASS
+    SpiceQL 远程查询 MRO 核    PASS
+    远程火星 DEM 与地面坐标    PASS
+
+公开参考文件总表见 official-files.tsv。相同文件在这里仅计一次。
+共 1,214 份，已比对 1,204 份，未执行 0 份，异常 0 份，手工操作或占位说明 10 份。
+本次与 Linux 各自对照公开文件，状态类别不同的有 10 份。类别相同仍可能有数值差异。
+按出现顺序比较错误及警告行，消息一致 36 份，内容不同 7 份，条数或类别不同 0 份。
+文件对照与用例结果分别记录。命令参数、数据版本、核文件和原测试的后处理可能不同。
+
+USGS 公开通用参考影像，独立复核
+共 620 幅，已核对 620 幅，未返回或未选择 0 幅。
+像元字节一致 549 幅，容差内 39 幅，超差 24 幅，尺寸或类型不同 8 幅。
+同尺寸和类型的 587,244,947 个像元中，5,266,142 个超差。有 9 幅的尺寸、仿射变换或标定不同。
+按用例规定的 DN 绝对容差另行调用 ISIS cubediff，符合 601 幅，有差异 14 幅，尺寸不匹配 5 幅，执行异常或无产物 0 幅。
+公开样例的核文件、处理参数和生成版本可能不同。上述数值差异单独列示。若 cubediff 运行异常则标记执行失败。
+逐幅对照见本批次的 published.tsv。
+
+文件内容核对，逐份结果见 outputs.tsv。
+原始数据和独立 IMG 文件与 Linux 对照，一致 40，容差内 0，差异 0，未核对 0。
+控制网解析结果与 Linux 对照，一致 47，容差内 12，差异 0，未核对 0。
+文本、列表和标签与 Linux 对照，一致 38，容差内 1，差异 0，未核对 0。
+读取控制点 13,219 个、量测 7,709 条。同一控制点可能出现在不同产物中。
+另按公开参考复核 90 份。一致 80，差异 10，未核对 0。
+控制网的公开核对使用 cnetdiff，其他文件用原始字节的 SHA-256。公开结果单列。
+
+Python 接口读回阿波罗 15 号标签。CUB 转 GeoTIFF 再转回后，10,000 个像元全部相同。
+另检查中文参数、异常信息、投影比例与错误分辨率处理。
+
+下载脚本通过 7 组本地文件筛选，另核对列表、大小、同步预览及空筛选拒绝。外部选核结果单列。
+下载接口通过默认配置、中文文件名、内存配置及目录不存在时报错和清理临时文件的检查。
+
+火星 CTX 原始影像与标定复算
+    P01_001473_2479_XI_67N185W   每行 4,080 个成像像元，合计 65,536 个暗像元。
+    每阶段核对 16,711,680 个像元。导入有 0 个差异，默认平场 0，P01 平场 0，奇偶列校正 0。
+    投影大小 1,160 × 1,107，每像元 25 米，有效像元 989,840。
+    整个流程的判定为 PASS。投影、相机和栅格对照另列。
+
+JPEG 与匀色补充检查，单独记录上游停用状态。
+JPEG 的文件头和立方体均为 200×200×3，与 GDAL 解码和 Linux 对照的 120,000 个波段像元全部相同。
+三幅 THEMIS 影像每个波段仅有两组有效重叠，不指定固定影像时按预期拒绝求解。
+另用六幅 KAGUYA 影像和六组有效重叠测试匀色，90 个校正系数的最大绝对差为 1.8e-12。
+分步计算、一次计算、独立公式和 Linux 结果逐像元一致，含 11,840,311 个有效值和 905,689 个空值。
+
+可选文件与波段检查
+jitterfit 配准共 60 次，成功 42 次。核对了配准表、统计文件、拟合系数、影像标签和残差。
+lronacpho 直接读取三层和从四层中指定顺序读取时，各有 160,000 个像元与标定公式一致。
+另核对了 8 种无效输入的退出码和错误提示。
+附加的 TGOCaSSIS_BSQ.tpl 已从 XML 和 CUB 分别回读 18,585 个像元，整幅样例和裁剪样例均一致。
+未指定模板时，自动导出的标签和像元也与 Linux 上显式选择 BSQ 模板的结果一致。
+指定随包 TGOCaSSIS.tpl 的整幅和裁剪样例也通过双读回检查。同名自定义模板按用户内容输出。
+
+附加的公开标签、表格及文件对照，见 ancillary.tsv。
+共 463 份，实际核对 463 份，原始字节相同 223 份。
+上游 textdiff 数值和结构检查符合 270 份，超差 117 份，行数或字段数差异 68 份，数值类型冲突 0 份。
+其中文本统一换行后逐字节相同 223 份。textdiff 会略过部分非数字字段。
+包含源码快照单独提供的 5 份文件，数值和结构检查符合 1 份，未核对 0 份。
+源码快照与通用档案各自保存 HiRISE 默认流程的姿态表和统计文件，内容不同，分别对照。
+公开文件的对照可能与其他清单重叠。上述诊断不单独计入测试总数。
+
+命令帮助中的参数名、默认值和选项与 Linux 一致 2,908/2,908 项。isisui 转发 stats 帮助另有 6 项一致。详见 parameters.tsv。
+
+Qt 离屏参数窗通过 358/358，失败 0，未运行 0。详情见 forms.tsv。
+
+首次 Windows 实测的 32 项问题，本轮结果见 retest.tsv。
+    PASS 17    REVIEW 15    FAIL 0    SKIP 0    NOT_RUN 0
+    上次异常退出的三项    CPP-BlobTests PASS    CPP-GTiffTests PASS    OBJ-IsisAml PASS
+    CTX 太阳黄经独立核验 8/8 次，直接从 SPK 计算的最大绝对差为 1.4495e-12°，限值为 1e-8°。
+    ringspt 核对 80 个数值、文件名和 UTC。变化 0 项，超差 0 项。
+    THEMIS 星下点地面方位角与独立向量复算相差 1.2163e-11°，限值为 1e-8°。
+    R-hijitter-default    1701 个姿态，历元最大相差 0 秒，相对原始与修正 Linux 计算的最大转角分别为 0 和 1.25479 角秒。
+    T-hijitter-withCrop    1701 个姿态，历元最大相差 0 秒，相对原始与修正 Linux 计算的最大转角分别为 0 和 1.25479 角秒。
+    W-T-hijitter-withCrop    1701 个姿态，历元最大相差 0 秒，相对原始与修正 Linux 计算的最大转角分别为 0 和 0 角秒。
+    独立复核保留原始比对结论。NOT_RUN 表示本轮未取得记录。
+
+独立数值复核见 numerics.tsv。下列最大绝对差不改变原用例判定。
+THEMIS 局部半径标准差（米），已核对 6/6 项，对 Linux 原值 1.52125e-05，对独立复算 6.319e-07。
+Minnaert 的 K 系数，已核对 18/18 项，对 Linux 原值 8.94617e-08，对独立复算 8.90254e-08。
+归一化相位曲线，已核对 18/18 项，对 Linux 原值 2.72495e-08，对独立复算 2.69952e-08。
+
+按命令查看结果，请打开本批次的 commands.tsv。
+367 个应用中，367 个通过启动检查，365 个还通过至少一项相关检查，348 个通过启动和全部相关检查。
+3 个脚本中，3 个通过启动检查，3 个还通过至少一项相关检查，3 个通过启动和全部相关检查。
+相关检查包括处理流程、窗口或服务。一次流程可涉及多个应用，故障原因须结合日志判断。
+预期拒绝检查另列。NOT_RUN 表示未运行，包括本次没有选择的项目。
+
+独立类测试，每个 OBJ- 项均在各自的临时目录运行。
+共记录 358 项，通过 353 项。
+对照上游数值和字段数符合 354 项，对照 Linux 输出含文本符合 354 项。
+数值容差和排除项见 validation/class-index.json。两种比较结果分别保存在 results.jsonl。
+
+上游 C++ 测试按源文件分组，Jigsaw 和 Isisminer 逐例隔离。每组计入上方总数一次。
+有效用例 1,744 项，返回 1,744 项，缺少结果 0 项
+通过 1,734 项，断言失败 10 项，跳过 0 项
+上游默认禁用 4 项，不计入有效用例
+逐项记录见 results.jsonl 和 summary.json。以下仅列出与 Linux 状态不同的已返回用例。
+    CamStats.FunctionalTestCamstatsDefaultParameters    Linux PASS    本次 FAIL
+    DefaultCube.UnitTestImagePolygonBoundary    Linux PASS    本次 FAIL
+    DemCube.FunctionalTestShadowTime    Linux PASS    本次 FAIL
+    Photomet.FunctionalTestPhotometTestAngleSourceDemUseDemFalse    Linux PASS    本次 FAIL
+    Photomet.FunctionalTestPhotometTestAngleSourceDemUseDemTrue    Linux PASS    本次 FAIL
+    Photomet.FunctionalTestPhotometTestAngleSourceEllipsoidUseDemFalse    Linux PASS    本次 FAIL
+    Photomet.FunctionalTestPhotometTestAngleSourceEllipsoidUseDemTrue    Linux PASS    本次 FAIL
+    TgoCassisModuleKernels.TgoCassisSingleFrameletProjection    Linux PASS    本次 FAIL
+
+本次附加 C++ 对照，单列统计
+记录上游失败断言 27 条，附加测试返回 10 项，通过 10 项，失败 0 项，跳过 0 项。
+完整性核对见 diagnosis.tsv。附加结果不计入上游通过数。
+
+土星环默认投影用例等待 42.933 秒。原 300 秒等待未超时，进程已结束。最终断言结果为 PASS。
+
+同一批输出的两组 Linux 对照
+每项只运行一次。第二组仅修正 DEM 接口参数宽度，THEMIS 流程还修正了空边界的舍入。
+上面的栅格统计只计第一组。任意一组超差都会保留 REVIEW 标记。
+项目    第一组    修正后    超差像元数量（第一组 / 修正后）
+R-hijitter-default    REVIEW    REVIEW    946 / 6,979,701
+R-thmproc-vis    REVIEW    PASS    826 / 0
+S-maps-map2cam    PASS    PASS    0 / 0
+S-network-cam2cam    REVIEW    REVIEW    9 / 9
+S-network-camtest    PASS    PASS    0 / 0
+S-network-noproj    REVIEW    REVIEW    535 / 524
+T-hijitter-withCrop    REVIEW    REVIEW    764 / 5,079,414
+W-R-thmproc-vis    REVIEW    PASS    826 / 0
+W-S-network-noproj    PASS    PASS    0 / 0
+W-T-hijitter-withCrop    PASS    PASS    0 / 0
+
+历史基准差异与执行异常，当前状态见 baseline.tsv
+REVIEW   CPP-ClipperPushBroomCameraTests   2 upstream tests failed, 0 skipped
+    FAIL    ClipperPbCube.ClipperPushBroomCameraNacTest
+    FAIL    ClipperPbCube.ClipperPushBroomCameraWacTest
+REVIEW   CPP-FunctionalTestsCamstats   1 upstream tests failed, 0 skipped
+    FAIL    CamStats.FunctionalTestCamstatsDefaultParameters
+REVIEW   CPP-FunctionalTestsPhotomet   4 upstream tests failed, 0 skipped
+    FAIL    Photomet.FunctionalTestPhotometTestAngleSourceDemUseDemFalse
+    FAIL    Photomet.FunctionalTestPhotometTestAngleSourceEllipsoidUseDemFalse
+    FAIL    Photomet.FunctionalTestPhotometTestAngleSourceEllipsoidUseDemTrue
+    FAIL    Photomet.FunctionalTestPhotometTestAngleSourceDemUseDemTrue
+REVIEW   CPP-FunctionalTestsShadow   1 upstream tests failed, 0 skipped
+    FAIL    DemCube.FunctionalTestShadowTime
+REVIEW   CPP-TgoCassisModuleTests   1 upstream tests failed, 0 skipped
+    FAIL    TgoCassisModuleKernels.TgoCassisSingleFrameletProjection
+REVIEW   CPP-UnitTestImagePolygon   1 upstream tests failed, 0 skipped
+    FAIL    DefaultCube.UnitTestImagePolygonBoundary
+REVIEW   OBJ-ApolloMetricCamera   Linux output DIFFERENT (2 fields or lengths)
+    Linux对照首次差异在第 24 行，预期 Latitude OK，实际 Known latitude: 12.5300329489725897 Calculated latitude: 12.5300329547458542 difference: 0.0000000057732645。
+    上游对照首次差异在第 24 行，预期 Latitude OK，实际 Known latitude: 12.5300329489725897 Calculated latitude: 12.5300329547458542 difference: 0.0000000057732645。
+REVIEW   OBJ-DatabaseFactory   Linux output DIFFERENT (1 fields or lengths)
+    仅有 MySQL 驱动可用性一项不同。Windows 检测到此驱动，Linux 未检测到。没有连接外部数据库。
+    Linux对照首次差异在第 8 行，预期 0，实际 1。
+    上游对照首次差异在第 8 行，预期 0，实际 1。
+REVIEW   OBJ-DawnVirCamera   Upstream numerical truth differs
+    Linux对照符合。
+    上游对照首次差异在第 28 行，预期 Latitude OK，实际 Latitude off by: -0.0000000000080878。
+REVIEW   OBJ-ProcessExportPds4   Linux output DIFFERENT (25 fields or lengths)
+    ProcessExportPds4 的 25 处 modification_date 从 2026-12-28 变为 2027-01-02。仅替换该日期即可复现整份 97,628 字节输出的 SHA-256，仍保留 REVIEW。
+    Linux对照首次差异在第 20 行，预期 <modification_date>2026-12-28</modification_date>，实际 <modification_date>2027-01-02</modification_date>。
+    上游对照符合。
+REVIEW   OBJ-ProcessMapMosaic   Linux output DIFFERENT (1 fields or lengths)
+    用相同输入运行 automos。Linux 输出 2215 × 3271，本次输出 2215 × 3270。
+    公共区域 7,243,050 个像元的原始字节及六个仿射变换参数完全相同。两端额外边缘均只有空值，Linux 2,215 个，本次 0 个。
+    Linux对照首次差异在第 510 行，预期 3271，实际 3270。
+    上游对照首次差异在第 510 行，预期 3271，实际 3270。
+REVIEW   R-hijitter-default   Mismatch in /files/output/red5.stats.pvl/numbers/skew
+    output/PSP_007556_2010_RED4.balance.cropped.cub   超差 166/34,000,000   特殊像元差异 0   最大 DN 差 4.57882446e-05
+    output/PSP_007556_2010_RED5.balance.cropped.cub   超差 443/34,000,000   特殊像元差异 0   最大 DN 差 0.000389200079
+    output/PSP_007556_2010_RED6.balance.cropped.cub   超差 337/34,000,000   特殊像元差异 0   最大 DN 差 0.000160258856
+    修正后  output/PSP_007556_2010_RED4.balance.cropped.cub   超差 2,212,462/34,000,000   特殊像元差异 42   最大 DN 差 0.00455593034
+    修正后  output/PSP_007556_2010_RED5.balance.cropped.cub   超差 2,205,944/34,000,000   特殊像元差异 100   最大 DN 差 0.00521985989
+    修正后  output/PSP_007556_2010_RED6.balance.cropped.cub   超差 2,561,295/34,000,000   特殊像元差异 99   最大 DN 差 0.00986736672
+REVIEW   R-thmproc-vis   Mismatch in /files/output/V01001002EDR.cub/pixels
+    output/V01001002EDR.cub   超差 826/4,790,550   特殊像元差异 0
+REVIEW   S-Apollo15-caminfo   Mismatch in /files/report.pvl/numbers/obliquesampleresolutionaverage
+REVIEW   S-Apollo15-camstats   Mismatch in /files/report.pvl/numbers/obliquesampleresolutionminimum
+REVIEW   S-apollo-pan-stitch   Mismatch in /files/reduced8.cub/pixels
+    reduced8.cub   超差 62/61,120,400   特殊像元差异 0
+REVIEW   S-maps-map2map   Mismatch in /files/resampled.cub/raster/bands/1/stats/0
+    resampled.cub   超差 121/373,704   特殊像元差异 0
+REVIEW   S-network-cam2cam   Mismatch in /files/registered.cub/pixels
+    registered.cub   超差 9/230,400   特殊像元差异 0
+    修正后  registered.cub   超差 9/230,400   特殊像元差异 0
+REVIEW   S-network-noproj   Mismatch in /files/camera.cub/pixels
+    camera.cub   超差 535/2,880,000   特殊像元差异 0
+    修正后  camera.cub   超差 524/2,880,000   特殊像元差异 0
+REVIEW   S-network-skymap   Mismatch in /files/sky.cub/raster/bands/1/points/9209
+    sky.cub   超差 32,118/11,179,040   特殊像元差异 0
+REVIEW   T-cam2map-mpp   Mismatch in /files/output/cam2mapTruth.cub/raster/bands/1/count
+    output/cam2mapTruth.cub   超差 3/1,358,196   特殊像元差异 3
+REVIEW   T-cam2map-rngmap   Mismatch in /files/output/cam2mapTruth.cub/raster/bands/1/count
+    output/cam2mapTruth.cub   超差 5/1,358,196   特殊像元差异 5
+REVIEW   T-cnettable-append   Mismatch in /files/output/cnetstats.txt/content/records/2/126
+REVIEW   T-fx-camera   Mismatch in /files/output/emal.cub/raster/bands/1/points/6249
+    output/emal.cub   超差 197/12,500   特殊像元差异 0
+    output/inal.cub   超差 128/12,500   特殊像元差异 0
+    output/res.cub   超差 74/12,500   特殊像元差异 0
+REVIEW   T-hijitter-withCrop   Mismatch in /files/output/red5.stats.pvl/numbers/skew
+    output/PSP_007556_2010_RED4.balance.cropped.cub   超差 113/19,900,000   特殊像元差异 0   最大 DN 差 4.57882446e-05
+    output/PSP_007556_2010_RED5.balance.cropped.cub   超差 383/19,900,000   特殊像元差异 0   最大 DN 差 0.000389200079
+    output/PSP_007556_2010_RED6.balance.cropped.cub   超差 268/19,900,000   特殊像元差异 0   最大 DN 差 0.000160258856
+    修正后  output/PSP_007556_2010_RED4.balance.cropped.cub   超差 1,783,141/19,900,000   特殊像元差异 2   最大 DN 差 0.00455593034
+    修正后  output/PSP_007556_2010_RED5.balance.cropped.cub   超差 1,404,515/19,900,000   特殊像元差异 2   最大 DN 差 0.00521985989
+    修正后  output/PSP_007556_2010_RED6.balance.cropped.cub   超差 1,891,758/19,900,000   特殊像元差异 2   最大 DN 差 0.00986736672
+REVIEW   T-mocproc-case01   Mismatch in /files/output/mocprocTruth3.cub/raster/bands/1/count
+    output/mocprocTruth3.cub   超差 4,412/7,243,050   特殊像元差异 156
+REVIEW   T-mocproc-case02   Mismatch in /files/output/mocprocTruth3.cub/raster/bands/1/count
+    output/mocprocTruth3.cub   超差 3,035/6,633,246   特殊像元差异 211
+REVIEW   T-tgocassismos-default   Mismatch in /files/output/tgocassismos.cub/raster/shape/1
+    output/tgocassismos.cub   影像尺寸或像元类型不同
+      仿射变换和标定相同。公共区域 13,595,720 个像元，原始字节不同 0 个。Linux 下边缘多 4,490 个像元，其中空值 4,490 个。
+    output/tgocassismos_tracking.cub   影像尺寸或像元类型不同
+      仿射变换和标定相同。公共区域 13,595,720 个像元，原始字节不同 0 个。Linux 下边缘多 4,490 个像元，其中空值 4,490 个。
+REVIEW   T-thmbasemap1-dayonly   Mismatch in /stdout/numbers/localradiusstandarddeviation/1
+REVIEW   T-thmbasemap1-nightonly   Mismatch in /stdout/numbers/localradiusstandarddeviation
+REVIEW   W-R-thmproc-vis   Mismatch in /files/output/V01001002EDR.cub/pixels
+    output/V01001002EDR.cub   超差 826/4,790,550   特殊像元差异 0

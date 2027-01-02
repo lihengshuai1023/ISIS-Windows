@@ -27,10 +27,16 @@ def render(meta,records):
         f"{mode}  |  {meta['platform']}  |  {policy}",
         f"批次  {meta['id']}",
         f"版本  {meta['release']}",
+        *([f"四叉树插值默认使用扩展精度。选中的 {len(meta['warp_double_controls'])} 项 W- 对照保留局部双精度，历史基准不变。"]
+          if meta.get('warp_default')=='extended' else []),
+        *([f"CaSSIS 默认模式附加复核（单列）  {meta['cassis_default']['status']}    详见本批次 CaSSIS 子目录和 cassis-default.log"]
+          if 'cassis_default' in meta else []),
         f"本次完成 {done}/{meta.get('selected',total)} 项。完整计划 {total} 项，本次范围外 {total-meta.get('selected',total)} 项。",
+        *(['当前基准结果，逐项依据见 baseline.tsv'] if 'baseline' in meta else []),
         f"通过 {counts.get('PASS',0)} 项，待复核 {counts.get('REVIEW',0)} 项，失败 {counts.get('FAIL',0)} 项，跳过 {counts.get('SKIP',0)} 项",
         f"总耗时 {meta['seconds']/60:.1f} 分钟，已核实并复用 {meta.get('reused',0)} 项同版本记录",
         '',
+        *([f"历史基准原判    {meta['historical_counts']}。以下栅格统计、上游断言和原始日志保留历史判定。"] if 'baseline' in meta else []),
         f"栅格检查覆盖 {px['images']} 幅输出，共 {px['samples']:,} 个波段像元",
         f"像元字节完全相同 {px['exact']} 幅，容差内 {px['close']} 幅，超差 {px['different']} 幅，格式不同 {px['format']} 幅",
         f"可逐点比较的输出中共有 {px['outside']:,} 个超差像元",
@@ -42,6 +48,17 @@ def render(meta,records):
         'W- 开头的项目单独验证局部双线性插值，不替代默认算法的结果。',
         '请保留 results 文件夹，安全移除 U 盘后再切换系统。',
     ]
+    if 'baseline' in meta:
+        changes=meta['baseline']['revised']
+        open_items=[k for k,v in changes.items() if v['status']!='PASS']
+        lines[7:7]=['默认开启 MOC 相机前向投影边缘修正。高精度插值与上游俯仰默认模式不变。',
+                    f'本次选中 {len(changes)} 项更新基准，其中 {len(open_items)} 项需检查。原始判定见 results.jsonl 和 results.csv。']
+        lines[9:9]=[f"    {k}    {changes[k]['status']}    {changes[k]['note']}" for k in changes
+                    if k in open_items or k.startswith(('T-mocproc-','T-cam2map-'))]
+    if meta.get('review29'):
+        review=meta['review29']
+        lines+=['',f"专项独立复核，MATCH {review.get('MATCH',0)} 项，CHECK {review.get('CHECK',0)} 项。详见 review-29.tsv。",
+                '原始结果与独立复核分别计数。旧基准差异仍显示 REVIEW。双模式影像见 warp 目录。']
     if meta.get('diagnosis'):
         extra=meta['diagnosis']
         result=extra['counts']
@@ -215,7 +232,7 @@ def render(meta,records):
                 return f"{sum(v.get('over',0) for v in r['pixels'].values()):,}"
             lines.append(f"{row['id']}    {row['original_status']}    {pair['status']}    {over(row)} / {over(pair)}")
     attention=[s for s in records if s['status']!='PASS']
-    if attention:lines+=['','需要查看的项目']
+    if attention:lines+=['','历史基准差异与执行异常，当前状态见 baseline.tsv' if 'baseline' in meta else '需要查看的项目']
     for row in sorted(attention,key=lambda r:r['id']):
         lines.append(f"{row['status']}   {row['id']}   {row.get('reason','')[:240]}")
         if row.get('isolated'):

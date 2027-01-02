@@ -1,4 +1,4 @@
-# Preview 2 · 与上游不同的 245 个 C++ 文件
+# Preview 3 · 与上游不同的 245 个 C++ 文件
 
 以固定提交 `4f24a9ac5e51c736ba8822f9e3402ea26c721405` 为基准。清单来自本版自动适配构建的 inventory.json。移植层另见 [src](../src/) 和 [tools](../tools/)。
 

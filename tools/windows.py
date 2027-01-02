@@ -209,7 +209,8 @@ def edit(basename,name,s,block):
             s=s.replace(old,prefix+f'const double {var} = onImageRay ? camera()->{method}() : Isis::Null;\n        if (Isis::IsValidPixel({var})) {{')
     if name.endswith('/ProcessRubberSheet/ProcessRubberSheet.cpp'):
         from warp import adapt
-        s=adapt(s)
+        from forward_edge import refine
+        s=refine(adapt(s))
     if name.endswith('/ProcessMapMosaic/ProcessMapMosaic.h'):
         # Do not change explicitly requested bounds or the dimensions of a
         # legacy single-cube projection. Round only a computed union of grids.
@@ -227,8 +228,8 @@ def edit(basename,name,s,block):
             assert s.count(old)==2
             s=s.replace(old,'p_mergingImages ? IsisWin::mosaicPixelSpan('+extent+') : '+old,1)
     if name.endswith('/hijitter/main.cpp'):
-        # Limit the local-coordinate solver to this pipeline and its children.
-        # Leave the operator's explicit warp selection intact.
+        # Keep this pipeline's explicit extended setting consistent with the
+        # library default. Pass through the operator's explicit selection.
         entry='void IsisMain() {'
         assert s.count(entry)==1
         s=s.replace(entry,entry+'''
